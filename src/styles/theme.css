@@ -42,6 +42,7 @@
 	--guide-link: #e8a13a;
 	--guide-link-hover: #f4eee2;
 	--guide-mark: #e8a13a; /* the current item, focus */
+	--guide-arrow-hover: #e8a13a; /* Previous and Next's arrow, hovered */
 	--guide-square: #dc7028; /* the logo's square */
 	--guide-dash: #4a4238; /* the rule over a section */
 	--guide-field: #2e2822; /* the search field, the selects */
@@ -96,6 +97,7 @@
 	--guide-link: #1e1a16;
 	--guide-link-hover: #a15717;
 	--guide-mark: #d66a20;
+	--guide-arrow-hover: #a15717; /* a hovered link's amber: 3.7:1 on the hovered card */
 	--guide-square: #d66a20;
 	--guide-dash: #cdbfa6;
 	--guide-field: #ede4d3;
@@ -185,6 +187,36 @@ starlight-toc a[aria-current='true'],
 starlight-toc a[aria-current='true']:hover {
 	color: var(--sl-color-white);
 	box-shadow: -3px 0 0 var(--guide-mark);
+}
+
+/* Previous and Next under the page: filled as the search field is, with no outline or
+   shadow; hovered, a tone deeper and the arrow amber, and, unless the system asks for
+   less motion, the arrow a step further out. */
+.pagination-links a {
+	border-color: transparent;
+	background-color: var(--guide-field);
+	box-shadow: none;
+}
+.pagination-links a:hover {
+	border-color: transparent;
+	background-color: var(--sl-color-gray-5);
+}
+.pagination-links a:hover svg {
+	color: var(--guide-arrow-hover);
+}
+@media (prefers-reduced-motion: no-preference) {
+	.pagination-links a {
+		transition: background-color 150ms ease;
+	}
+	.pagination-links svg {
+		transition: transform 150ms ease, color 150ms ease;
+	}
+	.pagination-links a[rel='prev']:hover svg {
+		transform: translateX(-0.25rem);
+	}
+	.pagination-links a[rel='next']:hover svg {
+		transform: translateX(0.25rem);
+	}
 }
 
 /* The title: Fraunces at its softest. */
