@@ -1,9 +1,8 @@
 #!/bin/sh
 # Builds every version of the Guide into one site, site-build/, as GitHub Pages serves it
 # (decision 97): main as /development/, each release-X.Y branch as /X.Y/, the newest
-# release as /latest/ and the site's root, and site/'s own files at the root: the 404 page
-# every missing path gets, a page not written yet under a version and language, and
-# CNAME.
+# release as /latest/ and the site's root, and at the root the 404 page every missing
+# path gets, a page not written yet under a version and language among them, and CNAME.
 #
 # Usage: tools/build-site.sh        (from the repository's root, its branches fetched)
 set -eu
@@ -34,7 +33,18 @@ done
 versions='"development"'
 for version in $releases; do versions="\"$version\",$versions"; done
 versions="[$versions]"
-sed -e "s|__VERSIONS__|$versions|" -e "s|__LATEST__|$latest|" site/404.html > "$out/404.html"
+# The site's 404 page: the newest version's, which Starlight builds from
+# src/content/docs/404.mdx with the theme and the sidebar, with site/404.js added before
+# </body>, the versions in place of its placeholders.
+sed -e "s|__VERSIONS__|$versions|" -e "s|__LATEST__|$latest|" site/404.js > "$work/404.js"
+awk -v file="$work/404.js" '
+  BEGIN { while ((getline line < file) > 0) js = js line "\n" }
+  !done && (at = index($0, "</body>")) {
+    $0 = substr($0, 1, at - 1) "<script>\n" js "</script>" substr($0, at)
+    done = 1
+  }
+  { print }
+' "$out/$latest/404.html" > "$out/404.html"
 cp site/CNAME "$out/CNAME"
 
 # The root and /latest/ go to the newest release's start page, in English.

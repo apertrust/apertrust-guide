@@ -1,0 +1,20 @@
+---
+title: This page isn't here
+description: Perhaps it doesn't exist, or isn't written yet.
+template: doc
+editUrl: false
+pagefind: false
+tableOfContents: false
+---
+
+{/*
+  The site's 404 page, built by Starlight with the Guide's theme and sidebar, for any
+  address the site does not have, a Help topic no page claims yet among them.
+  tools/build-site.sh serves the newest version's as the whole site's 404 page and adds
+  site/404.js, which says it in the reader's language and sends /latest/ and a language
+  the Guide does not have on.
+*/}
+
+<p id="guide-404-body">Perhaps it doesn't exist, or isn't written yet.</p>
+
+<p><a id="guide-404-start" href={`${import.meta.env.BASE_URL}en/`}>Go to the start page</a></p>
