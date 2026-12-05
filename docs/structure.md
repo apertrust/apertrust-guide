@@ -2,7 +2,7 @@
 
 How the Guide is organised, how the app reaches its pages, and what each kind of page holds. Read it before adding or moving a page. The site's rules (topics, versions, screenshots, the theme, the names the app uses) are in [AGENTS.md](../AGENTS.md) and [README.md](../README.md); the app's side is its decision 97, [Help topics and the Apertrust Guide](https://github.com/apertrust/apertrust/blob/main/docs/decisions/0097-help-topics-and-the-apertrust-guide.md).
 
-Most of the pages below are still to be written. A topic with no page yet lands on the 404 page, which says the page is not written yet.
+Most of the pages below are still to be written. A topic with no page yet lands on the 404 page, which says the page may not exist or not be written yet, with the sidebar and a link to the start page.
 
 ## How the app reaches the Guide
 
