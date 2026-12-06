@@ -240,11 +240,12 @@ A heading the app or another page may link to has a fixed id, written in the pag
 ## Exposure {#exposure}
 ```
 
-Starlight otherwise makes a heading's id from its words, so a translated page's ids differ from the English page's and an anchor such as `tools-panel#hidden-tools` finds nothing in Ukrainian or Polish. This needs a remark plugin for `{#id}` and a check that each translation keeps the English page's ids (to build). It also lets Help on a single control or setting land on its heading later.
+An `.mdx` page, which reads `{…}` as an expression, writes it `## Exposure \{#exposure}`.
+
+Starlight otherwise makes a heading's id from its words, so a translated page's ids differ from the English page's and an anchor such as `tools-panel#hidden-tools` finds nothing in Ukrainian or Polish. `src/plugins/heading-ids.mjs`, a plugin of Astro's Markdown processor, gives a heading its `{#id}` and drops it from the words; `npm run heading-ids`, in CI after the build, fails on a malformed id, where a translation lacks a fixed id its English page has, and where two headings of a built page share an id, fixed or made from their words. It also lets Help on a single control or setting land on its heading later.
 
 ## Order of work
 
 1. **The structure:** the tools intro at `tools`; Exposure's page and the how-to with `tab` and `goal`; the Tools and How-to's groups by `tab` and `goal`. The app's group is built, with `tools-panel`, which claims `workspaces`.
-2. **Heading ids:** the plugin and the check.
-3. **A stub for every page above,** each with its kind's headings, so every topic lands on its own page.
-4. **The content,** the tutorial and Learn's six how-to's first, then the tool pages of the default workspace, then the rest.
+2. **A stub for every page above,** each with its kind's headings, so every topic lands on its own page.
+3. **The content,** the tutorial and Learn's six how-to's first, then the tool pages of the default workspace, then the rest.

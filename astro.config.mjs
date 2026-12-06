@@ -3,6 +3,10 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import { existsSync, readdirSync } from "node:fs";
 import { basename } from "node:path";
+// Astro's own Markdown processor, at the version Astro pins: updating Astro updates it
+// in package.json too.
+import { satteri } from "@astrojs/markdown-satteri";
+import headingIds from "./src/plugins/heading-ids.mjs";
 
 // Each version of the Guide is built on a base of its own (tools/build-site.sh):
 // /development/ from main, /X.Y/ from release-X.Y. A plain `npm run build` or
@@ -36,6 +40,8 @@ export default defineConfig({
   site: "https://guide.apertrust.org",
   base,
   trailingSlash: "always",
+  // A heading's fixed id, `## Exposure {#exposure}` (src/plugins/heading-ids.mjs).
+  markdown: { processor: satteri({ hastPlugins: [headingIds] }) },
   integrations: [
     starlight({
       title: {
