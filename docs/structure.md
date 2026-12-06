@@ -248,4 +248,4 @@ Starlight otherwise makes a heading's id from its words, so a translated page's 
 
 1. **The structure:** the tools intro at `tools`; Exposure's page and the how-to with `tab` and `goal`; the Tools and How-to's groups by `tab` and `goal`. The app's group is built, with `tools-panel`, which claims `workspaces`.
 2. **A stub for every page above,** each with its kind's headings, so every topic lands on its own page.
-3. **The content,** the tutorial and Learn's six how-to's first, then the tool pages of the default workspace, then the rest.
+3. **The content,** the reference pages first: the app's (the Browser, the Viewer, the Toolbar, the Tools panel, Import, Settings and its pages), then the utility tools'. The processing tools' pages wait until their tools settle; the tutorial and Learn's six how-to's follow the reference.
