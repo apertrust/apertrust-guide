@@ -1,9 +1,10 @@
 name: Check
 
 # A pull request builds the Guide as its branch's version, and its pages' topics are
-# read, so a page that breaks the build, two pages claiming one topic or a page claiming
-# another page's path never merge. The app has no Help yet, so its topics, and those no
-# page claims, are not checked until `apertrust --list-help-topics` exists.
+# read, so a page that breaks the build, two pages claiming one topic, a page claiming
+# another page's path, a translation losing a heading's fixed id or a page using one id
+# twice never merge. The app has no Help yet, so its topics, and those no page claims,
+# are not checked until `apertrust --list-help-topics` exists.
 on:
   pull_request:
 
@@ -30,3 +31,4 @@ jobs:
       - run: npm ci --no-fund --no-audit
       - run: npm run topics
       - run: npm run build
+      - run: npm run heading-ids
