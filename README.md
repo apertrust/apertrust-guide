@@ -11,6 +11,7 @@ npm run build     # the development version into dist/
 npm run topics    # the Help topics the pages claim
 npm run heading-ids   # after a build: translations keep the fixed heading ids, no page has an id twice
 tools/build-site.sh   # every version into site-build/, as GitHub Pages serves it
+tools/screenshots.sh APP   # the few screenshots the Apertrust checkout APP renders, beside their pages
 ```
 
 Astro needs Node.js 22.23.4 or later.
