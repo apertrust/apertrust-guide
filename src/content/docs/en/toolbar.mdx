@@ -1,0 +1,175 @@
+---
+title: Toolbar
+description: The actions you use most, along the top of the window.
+---
+
+import Screenshot from "../../../components/Screenshot.astro";
+import shot from "./toolbar.png";
+
+The Toolbar runs along the top of the window. It holds the actions you use most, the cursors that decide what a click on the photo does, and signs of work going on in the background. It is also the window's title bar: drag an empty part of it to move the window, or double-click it as you would a title bar.
+
+<Screenshot
+  src={shot}
+  alt="The Toolbar on Linux with a photo open: the menu button, Browser, Import, Export, Reset, Undo and Redo, the cursors, Guides, Copy edit and Apply edit, and the window's buttons."
+  caption="The Toolbar on Linux, as Apertrust first shows it"
+/>
+
+From left to right, as Apertrust first shows it:
+
+1. **Menu**, on Windows and Linux
+2. **Browser**
+3. **Import**
+4. **Export**
+5. **Reset**
+6. **Undo** and **Redo**
+7. The cursors
+8. Jobs, while a job runs
+9. Save state, while a save is slow or has failed
+10. **Guides**
+11. **Copy edit** and **Apply edit**
+12. The window's buttons, on Windows and Linux
+
+On a Mac the window's own buttons come first and there is no Menu button: the menus are in the Mac's menu bar.
+
+Each action shows its word under its icon, and its tooltip gives its name and key. An action that can't run now is greyed out, and its tooltip says why.
+
+The Toolbar is the same whichever tab the Tools panel shows. Each workspace keeps its own Toolbar, so arranging it in one workspace leaves the others as they are.
+
+## Menu \{#menu-button}
+
+On Windows and Linux, the button at the start of the Toolbar opens the app's menus: File, Edit, Photo, Select, View and Help. F10 opens it too.
+
+Settings › General › Interface › **Menu button** chooses how it looks: the Apertrust icon, the default, or **Menu**, three lines.
+
+## Browser \{#browser}
+
+Hides or shows the Browser, the thumbnails of the folder you are in, to give the photo more room. Its icon shows where the Browser sits: at the left, the right or the bottom.
+
+When you show it again, the Browser comes back as it was, the same size and order. While it is hidden, the next and previous photo keys still move through the folder. **View › Panels › Browser** does the same.
+
+## Import \{#import}
+
+Opens Import, to bring photos in from a memory card or a folder.
+
+While a card with photos you have not imported is connected, a dot marks the button, and its tooltip names the card and how many new photos it holds. Import then opens with that card chosen.
+
+Settings › Import › **When a card is connected** chooses what happens:
+
+- **Do nothing:** no dot.
+- **Mark Import,** the default: the dot.
+- **Open Import:** Import opens by itself as the card comes in, unless a dialog is open; then the card is only marked.
+
+## Export \{#export}
+
+Opens the Export tool in the Tools panel, where you choose the format, size and folder, and export.
+
+## Reset \{#reset}
+
+Resets the edit of the photo you are working on, and only that photo: every tool goes back to how it is on a new photo. The reset is one step in the photo's history, so **Undo** brings the edit back. It has no key.
+
+## Undo and Redo \{#undo-redo}
+
+**Undo** takes back the last change to the photo's edit, one step at a time. **Redo** makes it again.
+
+## The cursors \{#cursors}
+
+The cursor decides what a click or a drag on the photo does. One is chosen at a time, and its button is highlighted. The cursors sit in a sunken strip, one button for each group:
+
+- **Select,** the default. A click or a drag on the photo itself does nothing, so the photo never moves by accident.
+- **Pan:** drag to move a zoomed photo. Hold A to pan with whatever cursor is chosen. Scrolling pans with every cursor too.
+- **Pick:** the pickers of White balance, [Exposure](../tools/processing/exposure/), Colour calibration and Colour balance RGB. Choosing one turns that tool's picker on, as the picker button in the tool does, and it picks at once from the area it last used; click a spot on the photo, or drag over an area, to pick again. Click the button again, or press Esc, to turn the picker off.
+- **Geometry:** Straighten, from Rotate and perspective. While it is chosen the photo shows uncropped. Drag on the photo to rotate it, or right-drag (Control-drag on a Mac) along a line that should be level or upright. In Original format, a drag inside the crop area moves the crop area instead.
+
+The small arrow beside Pick opens its list: every picker, with its key where it has one, the one the button shows ticked. The button shows the picker last chosen, or the one that is on, however you turned it on.
+
+Esc goes back to Select from any cursor. The cursors are greyed out until a photo is open.
+
+## Jobs \{#jobs}
+
+A spinner shows here while a job runs in the background, such as an export, an import or a folder being read. Click it to open the Jobs window, which lists each job with its progress, and lets you cancel one.
+
+If a job fails, a warning sign stays here until you dismiss the job, or try it again, in the Jobs window. **View › Jobs** opens the window at any time.
+
+## Save state \{#save-state}
+
+Your edits are saved as you make them, in a file beside the photo, so this place is usually empty.
+
+- **Saving…** shows while a save is taking more than about two seconds, as it can on a slow network folder.
+- **Not saved**, in the warning colour, means the last save failed. Click it to see why, and to try again.
+
+## Guides \{#guides}
+
+Turns guide lines over the photo on or off, to help you frame it. The guides are off each time Apertrust starts.
+
+Right-click **Guides** to choose which guide it draws: Grid, Rules of thirds (the default), Metering, Perspective, Diagonal method, Harmonious triangles, Golden sections, Golden spiral, Golden spiral sections or Golden mean (all guides). Choosing one turns the guides on. **Flip** mirrors harmonious triangles and the golden guides.
+
+The same choices are in **View › Guides**.
+
+## Copy edit and Apply edit \{#copy-edit}
+
+**Copy edit** copies the edit of the photo you are working on. **Apply edit** applies it to every selected photo, in one step that **Undo** takes back.
+
+Apply edit's tooltip says which photo the edit was copied from and how many tools it holds.
+
+## The window's buttons \{#window-buttons}
+
+On Windows and Linux, the end of the Toolbar holds **Minimise**, **Maximise** (**Restore** while the window is maximised) and **Close**.
+
+If your desktop needs its own title bar, as some tiling window managers do, turn on Settings › General › Interface › **Use the system's title bar**: the system's title bar and buttons then show above the Toolbar.
+
+## In a narrow window \{#narrow}
+
+When the window is too narrow for everything, the actions move under **»** (More actions) at the end of the Toolbar, one at a time, from the end: Apply edit first, Undo and Redo last. Before Undo and Redo go, Saving… shortens to … and Not saved to its warning sign. **»** lists the actions it holds with their keys.
+
+The cursors, the jobs spinner, the save state and the Menu button stay on the Toolbar at every width.
+
+## Keys \{#keys}
+
+| Action | Windows and Linux | Mac |
+| --- | --- | --- |
+| Browser | Ctrl+Shift+B | Shift+Cmd+B |
+| Import | Ctrl+I | Cmd+I |
+| Export | Ctrl+E | Cmd+E |
+| Reset | none | none |
+| Undo | Ctrl+Z | Cmd+Z |
+| Redo | Ctrl+Shift+Z or Ctrl+Y | Shift+Cmd+Z |
+| Select | Esc | Esc |
+| Pan, while held | A | A |
+| White balance picker | K | K |
+| Jobs window | Ctrl+Shift+J | Shift+Cmd+J |
+| Guides | G | G |
+| Copy edit | Ctrl+Shift+C | Shift+Cmd+C |
+| Apply edit | Ctrl+Shift+V | Shift+Cmd+V |
+| Menu | F10 | none |
+
+F6 moves the keyboard focus from one part of the window to the next, the Toolbar among them; then Tab moves between its buttons. Shift+F10, or the Menu key, opens the right-click menu of the focused button.
+
+## Customise the Toolbar \{#customise}
+
+Right-click an empty part of the Toolbar, or most of its buttons (Control-click on a Mac), for its menu:
+
+- **Toolbar labels:** the words under the icons, on or off. Off, the Toolbar is shorter and shows icons alone. In Touch mode the labels always show.
+- **Customise toolbar…:** arrange the Toolbar.
+- **Help:** opens this page.
+
+Toolbar labels and Customise toolbar… are in **View › Panels** too, and Toolbar labels in Settings › General › Interface.
+
+To arrange the Toolbar:
+
+1. Choose **Customise toolbar…**. The rest of the window dims, and the items on the Toolbar wiggle once.
+2. Drag an item to move it.
+3. Right-click an item, or an empty space, for more:
+   - **Move left** and **Move right**
+   - **Remove from toolbar**
+   - **Add**: what the Toolbar does not hold yet, such as Open…, Settings, Full screen, Zoom to fit, Next photo, a tool's actions (Orientation's Rotate 90° clockwise, say), the cursors, the jobs or the save state, and **Space** and **Flexible space** to group items apart.
+   - **Reset toolbar**: back to the default arrangement.
+   - **Toolbar labels**
+4. Click **Done**, or press Enter, to save the Toolbar for the workspace shown. Esc leaves without saving.
+
+With the keyboard, ← and → choose an item, Alt+← and Alt+→ (Option on a Mac) move it, and Delete removes it.
+
+Removing the cursors, the jobs or the save state loses nothing you need: a cursor's key still works, and so does a picker's button in its tool; a failed job and a failed save still show.
+
+## See also \{#see-also}
+
+- [Tools panel](../tools-panel/): its tabs, and the workspaces that hold each Toolbar.
