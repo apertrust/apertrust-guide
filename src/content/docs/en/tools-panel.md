@@ -9,6 +9,6 @@ topics:
 
 This page is being written. It will explain the Tools panel: its tabs, how a workspace arranges them, and its ⋮ menu.
 
-## Hidden tools
+## Hidden tools {#hidden-tools}
 
 A tool you remove from a workspace's tabs is hidden, not deleted: its edit stays on the photo. Show Hidden Tools, in the Tools panel's ⋮ menu, shows them all.

@@ -9,6 +9,7 @@ npm ci
 npm run dev
 npm run build
 npm run topics
+npm run heading-ids
 tools/build-site.sh
 ```
 
