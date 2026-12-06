@@ -9,7 +9,9 @@ npm ci            # install the pinned dependencies
 npm run dev       # the development version at http://localhost:4321/development/en/
 npm run build     # the development version into dist/
 npm run topics    # the Help topics the pages claim
+npm run heading-ids   # after a build: translations keep the fixed heading ids, no page has an id twice
 tools/build-site.sh   # every version into site-build/, as GitHub Pages serves it
+tools/screenshots.sh APP   # the screenshots, rendered by the Apertrust checkout APP, beside their pages
 ```
 
 Astro needs Node.js 22.23.4 or later.
@@ -17,7 +19,7 @@ Astro needs Node.js 22.23.4 or later.
 ## How it is organised
 
 - **Pages** are Markdown in `src/content/docs/<language>/`, English (`en`, in British English) the source. A page missing in Ukrainian (`uk`) or Polish (`pl`) shows the English page with a note saying so.
-- **Four kinds of page**, after [Diátaxis](https://diataxis.fr/): `getting-started/`, `how-to/`, `tools/` and `concepts/`. Tools are split by kind: processing tools in `tools/processing/`, such as `tools/processing/exposure`, and utility tools, which edit nothing of their own, in `tools/utility/`, such as `tools/utility/export`.
+- **Four kinds of page**, after [Diátaxis](https://diataxis.fr/): tutorials in `getting-started/`, how-to's in `how-to/`, reference, and explanations in `concepts/`. Reference is the tools' pages in `tools/` and the app's places at the topics their Help opens, `browser`, `viewer`, `toolbar`, `tools-panel`, `import` and `settings/<page>`. Tools are split by kind: processing tools in `tools/processing/`, such as `tools/processing/exposure`, and utility tools, which edit nothing of their own, in `tools/utility/`, such as `tools/utility/export`.
 - **Help topics:** the app opens `/{version}/{language}/{topic}/`, and a topic is a page's own path, so `tools/processing/exposure` is the Exposure page. A page's front matter lists the topics it answers, its own path implied, a path it had before it moved among them; the build makes a page at each topic that is not its own path, sending the reader on:
 
   ```yaml
