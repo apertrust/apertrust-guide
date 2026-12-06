@@ -244,7 +244,7 @@ Starlight otherwise makes a heading's id from its words, so a translated page's 
 
 ## Order of work
 
-1. **The structure:** `concepts/workspaces` moved to `tools-panel`, claiming `workspaces`; the tools intro at `tools`; Exposure's page and the how-to with `tab` and `goal`; the sidebar's groups.
+1. **The structure:** the tools intro at `tools`; Exposure's page and the how-to with `tab` and `goal`; the Tools and How-to's groups by `tab` and `goal`. The app's group is built, with `tools-panel`, which claims `workspaces`.
 2. **Heading ids:** the plugin and the check.
 3. **A stub for every page above,** each with its kind's headings, so every topic lands on its own page.
 4. **The content,** the tutorial and Learn's six how-to's first, then the tool pages of the default workspace, then the rest.

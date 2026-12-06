@@ -20,6 +20,18 @@ const group = (label, translations, directory) => {
   return pages ? [{ label, translations, items: [{ autogenerate: { directory } }] }] : [];
 };
 
+// The pages of the app's places, in this order, those written yet: each lives at the
+// Help topic the app opens, `browser` or `tools-panel` at the top of the pages, so the
+// group lists them by name. Settings is `settings/index`, with a page for each of the
+// Settings window's pages beside it, `settings/storage`. Read once as the config loads:
+// `npm run dev` shows a new one after a restart.
+const place = (path) =>
+  [".md", ".mdx", "/index.md", "/index.mdx"].some((ending) =>
+    existsSync(new URL(`./src/content/docs/en/${path}${ending}`, import.meta.url)),
+  );
+const places = ["browser", "viewer", "toolbar", "tools-panel", "import"].filter(place);
+const settings = place("settings") ? [{ autogenerate: { directory: "settings" } }] : [];
+
 export default defineConfig({
   site: "https://guide.apertrust.org",
   base,
@@ -75,6 +87,11 @@ export default defineConfig({
           items: [{ autogenerate: { directory: "how-to" } }],
         },
         {
+          label: "The app",
+          translations: { uk: "Застосунок", pl: "Aplikacja" },
+          items: [...places, ...settings],
+        },
+        {
           label: "Tools",
           translations: { uk: "Інструменти", pl: "Narzędzia" },
           // A tool's page by its kind: processing tools edit the photo, utility tools edit
@@ -84,11 +101,7 @@ export default defineConfig({
             ...group("Utility tools", { uk: "Допоміжні інструменти", pl: "Narzędzia pomocnicze" }, "tools/utility"),
           ],
         },
-        {
-          label: "Concepts",
-          translations: { uk: "Поняття", pl: "Pojęcia" },
-          items: [{ autogenerate: { directory: "concepts" } }],
-        },
+        ...group("Concepts", { uk: "Поняття", pl: "Pojęcia" }, "concepts"),
       ],
     }),
   ],

@@ -1,12 +1,13 @@
 ---
-title: Workspaces
-description: Choose which tools you see, and where.
+title: Tools panel
+description: The tools, in tabs, beside the photo.
 topics:
+  - concepts/workspaces
   - workspaces
   - workspaces/hidden-tools#hidden-tools
 ---
 
-This page is being written. It will explain how a workspace arranges the Tools panel's tabs, and how to switch between workspaces.
+This page is being written. It will explain the Tools panel: its tabs, how a workspace arranges them, and its ⋮ menu.
 
 ## Hidden tools
 
