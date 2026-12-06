@@ -6,3 +6,6 @@ site-build/
 *.log
 AGENTS.local.md
 .versions/
+
+# The sample photos tools/screenshots.sh renders the screenshots with.
+.samples/
