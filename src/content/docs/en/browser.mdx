@@ -1,0 +1,199 @@
+---
+title: Browser
+description: The thumbnails of the folder you are in, to open, select, rate and label photos.
+---
+
+import Screenshot from "../../../components/Screenshot.astro";
+import shot from "./browser.png";
+
+The Browser shows the thumbnails of the folder you are in, or of the photos you opened on their own. Use it to open a photo in the Viewer, to select several, and to rate and label them. It sits in a column at the left of the window until you move it.
+
+<Screenshot
+  src={shot}
+  alt="The Browser on Windows and Linux with the sample photos open: the browser bar at its top with Sort, the count 1/15 and Zoom; under it a column of thumbnails, each with its reject mark, five stars, a colour label circle and its file name underneath. The bread, DSC3697.NEF, is the open photo, ringed in grey, with a pencil at its corner."
+  caption="The Browser on Windows and Linux, with the bread open"
+  areas={[
+    { label: "1", x: 3.4, y: 0, w: 23.5, h: 4.5, tag: { x: 15.2, y: 6.4 } },
+    { label: "2", x: 33.4, y: 0, w: 31.7, h: 4.5, tag: { x: 49.3, y: 6.4 } },
+    { label: "3", x: 72.4, y: 0, w: 23.5, h: 4.5, tag: { x: 84.1, y: 6.4 } },
+    { label: "4", x: 0, y: 58.0, w: 94.1, h: 13.4, tag: { x: 10.3, y: 56.7 } },
+    { label: "5", x: 70.3, y: 67.0, w: 19.3, h: 3.7, tag: { x: 80, y: 65.1 } },
+    { label: "6", x: 1.4, y: 70.8, w: 91.7, h: 5.6, tag: { x: 10.3, y: 77 } },
+  ]}
+/>
+
+## At a glance \{#at-a-glance}
+
+The numbers match the picture:
+
+1. **Sort** chooses the order of the thumbnails.
+2. **The count** shows how many photos are selected, of those shown.
+3. **Zoom** sets the size of the thumbnails.
+4. **The open photo** has a thick ring. A photo that is selected but not open has a thin one.
+5. **The pencil** marks a photo you have edited.
+6. **The caption** gives the photo's reject mark, its rating and its colour labels, then its file name.
+
+## The browser bar \{#browser-bar}
+
+The browser bar runs across the top of the Browser. With the Browser along the bottom of the window, it becomes a narrow column at the Browser's left end.
+
+### Sort \{#sort}
+
+Click **Sort** to choose the order:
+
+- **Capture time**, the default: when each photo was taken.
+- **File name**: numbers in names count as numbers, so IMG_2 comes before IMG_10.
+- **Edited**: photos with no edit first, then the edited ones.
+- **Rating**: rejected photos first, then no stars, then 1 to 5 stars.
+
+Then choose **Ascending** or **Descending**. Photos that sort the same stay in the order they were taken. The button's icon shows the direction, and its tooltip names the order. **View › Sort By** holds the same choices.
+
+### The count \{#count}
+
+The count shows how many photos are selected, then how many the Browser shows: **3/120** means 3 of 120. With one photo open it shows **1/120**, as the open photo is always selected. With none selected it shows the number of photos alone. Hover over it to read it in words.
+
+### Zoom \{#zoom}
+
+Click **Zoom** to choose the size of the thumbnails: **Small**, **Medium** (the default), **Large** or **Extra large**. **View › Thumbnail Size** holds the same choices. The Browser keeps its number of rows or columns, so it grows and shrinks with the thumbnails, up to half the window.
+
+### Options \{#options}
+
+Right-click the browser bar for its options:
+
+- **Show labels:** the captions under the thumbnails, on or off. Off, the thumbnails take less room, and the pencil and the other corner marks still show. **View › Show Labels** does the same.
+- **Position:** **Left**, **Right** or **Bottom**. See [Move the Browser](../the-window/#position).
+- **Help:** opens this page.
+
+## A thumbnail \{#thumbnail}
+
+Each photo shows whole, its shape kept, with its caption under it. Until Apertrust has a thumbnail ready, the camera's own preview from the raw file stands in. Where the file holds none Apertrust can read, a plain plate says **No preview yet**, and the photo's picture comes once you open it.
+
+To have every thumbnail fill a square, cut evenly at its longer sides, turn on **Square thumbnails** in Settings › Photos › Thumbnails.
+
+### The rings \{#rings}
+
+The open photo has a thick grey ring. Every other selected photo has a thin one. A photo that is not selected has no ring.
+
+### The corner marks \{#corner-marks}
+
+At the bottom right of the picture, whether captions show or not:
+
+- **The pencil:** the photo has an edit.
+- **A lock:** the photo opens for viewing only, as its edit was written by a newer version of Apertrust, or it is on a camera card.
+- **A warning sign:** the photo's edit could not be read. Its tooltip says why.
+
+### The caption \{#caption}
+
+The first line, from left to right:
+
+- **The reject mark.** Click it to reject the photo; it turns red and the stars dim. Click again to clear the reject.
+- **The rating,** five stars. Click a star to give the photo that many stars.
+- **The colour labels,** in one circle: filled with one label's colour, split into segments for several, an empty ring for none. Click it for the list of the five labels, Red, Yellow, Green, Blue and Purple, each with its key, and **Clear labels**.
+
+The second line is the file name. A long name is cut in its middle, keeping its extension.
+
+A click on the marks rates or labels the photo without opening it. If the photo is one of several selected, the click changes them all.
+
+## Open a photo \{#open}
+
+Click a thumbnail to open its photo in the Viewer. Double-click, or Enter on a focused thumbnail, does the same.
+
+If the photo is one of several selected, the selection stays, so you can click from one selected photo to the next. Clicking any other photo selects it alone.
+
+## Select several photos \{#select}
+
+Rating, labels, **Apply edit** and **Export** act on every selected photo at once.
+
+- **Ctrl-click** (Cmd-click on a Mac) a photo to add it to the selection, or to take it out. The open photo stays open.
+- **Shift-click** a photo to select every photo from the open one to it. The open photo stays open, so the Viewer does not jump.
+- **Ctrl+Space** (Cmd+Space or Control+Space on a Mac) adds the focused thumbnail's photo, or takes it out, as Ctrl-click does.
+- **Click an empty space** in the Browser, between or after the thumbnails, to select nothing. The open photo closes, its edit saved.
+
+Taking the open photo out of the selection closes it and opens the nearest selected photo, if there is one.
+
+The **Select** menu holds the rest:
+
+- **Select all** (Ctrl+A): every photo shown.
+- **Select none** (Ctrl+Shift+A): no photo. The open photo closes.
+- **Invert selection** (Ctrl+Shift+I): the photos not selected instead.
+- **Select unedited:** the photos with no edit.
+- **Previous selection** (Ctrl+Shift+D): the selection as it was before its last change, with the photo that was open. Use it to get back a large selection after a stray click. Choose it again to go forward.
+
+Among photos you opened on their own, rather than a folder, Ctrl-click, Shift-click and Ctrl+Space do nothing yet.
+
+## Move through the photos \{#move}
+
+Wherever the focus is, → or Space opens the next photo, and ← or Backspace the previous one. With several photos selected, they move through the selection and keep it. With one, they move through the folder, selecting each photo alone. With no photo open, they open the first or the last.
+
+With a thumbnail focused, the arrow keys move the focus as the thumbnails lie, Home and End go to the first and last photo, and Enter or Space opens the photo focused. F6 moves the focus between the parts of the window; the Browser comes last.
+
+## Rate and label photos \{#rate}
+
+The keys rate and label every selected photo:
+
+- **0 to 5:** no stars, or 1 to 5 stars, on the number row or the keypad.
+- **R:** reject, or clear the reject.
+- **F1 to F5:** the red, yellow, green, blue or purple label, on or off.
+
+The same choices are in **Photo › Rating** and **Photo › Colour Label**, and on the thumbnail's caption. With several selected, the reject and a label follow the open photo: R rejects them all unless the open photo is rejected, when it clears the reject on all. One **Undo** takes the change back on every photo.
+
+On a Mac, F1 to F5 are the system's brightness and other keys unless you hold Fn, or turn on the standard function keys in the Mac's keyboard settings.
+
+## Right-click menus \{#menus}
+
+Right-click a thumbnail (Control-click on a Mac) for its menu. It opens that photo first, unless it is open already, and acts on the selection:
+
+- **Reset:** resets the photo's edit. It is hidden while several photos are selected.
+- **Rating** and **Colour Label**, as in the Photo menu.
+- **Export…** opens the Export tool. With several selected it names their number, as in **Export 3 Photos…**.
+
+Right-click an empty space in the Browser for its own menu: **Select all**, **Select none**, then the browser bar's options, **Show labels**, **Position** and **Help**.
+
+With the keyboard, Shift+F10 or the Menu key opens the focused thumbnail's menu.
+
+## Arrange the Browser \{#arrange}
+
+- **Move it** to the left, the right or along the bottom: see [Move the Browser or the Tools panel](../the-window/#position).
+- **Change its size** by dragging its edge, in whole rows or columns of thumbnails: see [Change their size](../the-window/#size).
+- **Hide it** with **Browser** on the Toolbar, or Ctrl+Shift+B: see [Hide the Browser or the Tools panel](../the-window/#hide).
+
+## With no photos \{#empty}
+
+With no folder open, the Browser is empty. A folder with no raw files shows **No photos available**. If it has subfolders, it adds **Choose a subfolder in Collections.**
+
+## In Touch mode \{#touch-mode}
+
+In [Touch mode](../the-window/#touch-mode) the browser bar is deeper, with larger buttons, and holds **Select** after Sort. Turn it on to select with a finger:
+
+- **Tap a thumbnail** to add its photo to the selection, or to take it out.
+- **Slide** from one thumbnail across others to select them all.
+- **The batch bar** along the bottom of the Viewer says how many are selected, and holds **Rating**, **Colour Label** and **Export…**, each acting on every selected photo.
+
+Turn **Select** off, or tap **Done** on the batch bar, to stop selecting; the selection stays.
+
+A long press on a thumbnail opens its menu, as a right-click does.
+
+When the window is taller than wide, the Browser runs along the bottom, above the Tools panel.
+
+## Keys \{#keys}
+
+| Action | Windows and Linux | Mac |
+| --- | --- | --- |
+| Next photo | → or Space | → or Space |
+| Previous photo | ← or Backspace | ← or Backspace |
+| Add or take out the focused photo | Ctrl+Space | Cmd+Space or Control+Space |
+| Select all | Ctrl+A | Cmd+A |
+| Select none | Ctrl+Shift+A | Shift+Cmd+A |
+| Invert selection | Ctrl+Shift+I | Shift+Cmd+I |
+| Previous selection | Ctrl+Shift+D | Shift+Cmd+D |
+| No stars, 1 to 5 stars | 0 to 5 | 0 to 5 |
+| Reject | R | R |
+| Red, yellow, green, blue, purple label | F1 to F5 | F1 to F5 |
+| Hide or show the Browser | Ctrl+Shift+B | Shift+Cmd+B |
+
+Sort, Zoom and Show labels have no keys.
+
+## See also \{#see-also}
+
+- [The window](../the-window/): the Browser's place among the other parts.
+- [Toolbar](../toolbar/): **Browser**, **Copy edit** and **Apply edit**.
