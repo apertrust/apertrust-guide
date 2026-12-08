@@ -1,0 +1,111 @@
+---
+title: The window
+description: Apertrust's window, its parts and how to arrange them.
+---
+
+import Screenshot from "../../../components/Screenshot.astro";
+import shot from "./the-window.png";
+
+Apertrust works in one window. Its parts stay where they are while you choose photos, edit one or export.
+
+<Screenshot
+  src={shot}
+  alt="Apertrust's window on Windows and Linux with the bread photo open: the Toolbar along the top, from the menu button to Learn, Tools and the window's buttons; the Browser's thumbnails in a column at the left; the photo in the Viewer in the middle, with its file name, rating, labels and exposure under it; and the Tools panel at the right with its tabs, Scopes and the tools of the Adjust tab."
+  caption="The window on Windows and Linux, as Apertrust first shows it"
+  areas={[
+    { label: "1", x: 0, y: 0, w: 100, h: 7.7, tag: { x: 54.7, y: 3.85 } },
+    { label: "2", x: 0, y: 7.9, w: 11.3, h: 92.1, tag: { x: 5.65, y: 15 } },
+    { label: "3", x: 11.4, y: 7.9, w: 63.6, h: 92.1, tag: { x: 43.2, y: 15 } },
+    { label: "4", x: 75.2, y: 7.9, w: 24.8, h: 92.1, tag: { x: 87.6, y: 15 } },
+  ]}
+/>
+
+## At a glance \{#at-a-glance}
+
+The numbers match the picture:
+
+1. **The Toolbar** runs along the top. It holds the actions you use most.
+2. **The Browser** is a column at the left, with the thumbnails of the folder you are in.
+3. **The Viewer** fills the middle and shows the photo you are working on.
+4. **The Tools panel** is at the right, with the tools in tabs.
+
+You can move the Browser and the Tools panel, change their size or hide them. A part keeps its name wherever you put it.
+
+## Toolbar \{#toolbar}
+
+The Toolbar is also the window's title bar: drag an empty part of it to move the window. From the left: the Menu button, **Browser**, **Import**, **Export**, **Reset**, **Undo** and **Redo**, the cursors, **Guides**, **Clipping**, **Copy edit** and **Apply edit**, **Learn**, **Tools**, and the window's buttons. Right-click it and choose **Customise toolbar…** to change what it holds. See [Toolbar](../toolbar/).
+
+On Windows and Linux the Menu button at its start opens the app's menus: File, Edit, Photo, Select, View and Help. F10 opens it too.
+
+## Browser \{#browser}
+
+The Browser shows the thumbnails of the folder you are in. Click one to open that photo in the Viewer. The browser bar at its top sorts the photos, shows how many of the photos shown are selected, and sets the size of the thumbnails.
+
+## Viewer \{#viewer}
+
+The Viewer shows the photo you are working on. The viewer bar along its top holds the photo's toggles, the layer menu and the zoom. The line under the photo gives its file name, its reject mark, rating and colour labels, and its exposure: shutter speed, aperture, focal length and ISO.
+
+With no photo open, the Viewer says **No photo selected**.
+
+## Tools panel \{#tools-panel}
+
+The Tools panel holds every tool, in tabs. In the Default workspace these are Photos, Adjust, Detail, Geometry, Effects, Raw and History. The Photos tab chooses the photos and holds Collections, Metadata, Styles and Export. The editing tabs, Adjust to Raw, edit the photo you are working on, with Scopes at their top. See [Tools panel](../tools-panel/).
+
+## Arrange the window \{#arrange}
+
+### Move the Browser or the Tools panel \{#position}
+
+The Browser can sit at the left, the default, at the right, or along the bottom. Choose its place in **View › Browser Position**, or right-click the browser bar and choose **Position**.
+
+The Tools panel can sit at the right, the default, or at the left. Choose its place in **View › Tools Panel Position**, or in the Tools panel's ⋮ menu under **Position**.
+
+When both are on the same side, the Tools panel takes the window's edge and the Browser sits between it and the Viewer. Along the bottom, the Browser runs under the Viewer, and the Tools panel keeps the window's full height beside them.
+
+### Change their size \{#size}
+
+Drag the edge between a panel and the Viewer. The Tools panel takes any width; the Browser grows and shrinks by whole rows or columns of thumbnails, so no thumbnail is cut. Each takes at most half the window. Double-click the Browser's edge to go back to one row or column.
+
+### Hide the Browser or the Tools panel \{#hide}
+
+To give the photo more room:
+
+- **Browser** on the Toolbar, **View › Panels › Browser**, or Ctrl+Shift+B (Shift+Cmd+B on a Mac) hides or shows the Browser.
+- **Tools** at the end of the Toolbar, or **View › Panels › Tools**, hides or shows the Tools panel.
+
+The Viewer takes the room. A panel shown again comes back as it was, at the same size and place. While the Browser is hidden, the next and previous photo keys still move through the folder. A key or menu item that opens a tool, such as Ctrl+E for Export, shows the Tools panel again.
+
+When Apertrust starts again, the panels you hid stay hidden.
+
+### Full screen \{#full-screen}
+
+On Windows and Linux, **View › Full Screen** or F11 fills the screen with the window; choose it or press F11 again to leave full screen. On a Mac, choose **View › Enter Full Screen** or press Control+Cmd+F.
+
+## Workspaces \{#workspaces}
+
+A workspace is a set of the Tools panel's tabs, the tools in each, and the Toolbar's items. Choose one in **View › Workspace**, or in the Tools panel's ⋮ menu under **Workspace**:
+
+- **Default:** every tool, in seven tabs by editing stage.
+- **Essentials:** the tools most edits need, in three tabs: Photos, Adjust and History. The other tools are hidden, and their edits still apply.
+
+Switching workspace changes the Tools panel and the Toolbar. The photo, the selection and the Browser stay as they are.
+
+## Move between the parts with the keys \{#keys}
+
+F6 moves the keyboard focus to the next part of the window, in this order: the Toolbar, the viewer bar, the Tools panel, the Browser. Shift+F6 goes back. Tab then moves between the controls of that part. A hidden part is skipped.
+
+## On a Mac \{#mac}
+
+The window's own buttons are at the start of the Toolbar, and there is no Menu button: the menus are in the Mac's menu bar.
+
+## In Touch mode \{#touch-mode}
+
+Touch mode makes the controls larger and easier to use with a finger. To turn it on, set **Interface** to **Touch** in Settings › General › Interface, or choose **View › Touch Mode**. Android starts in Touch mode.
+
+The window keeps the same parts. The Tools panel's tabs always show their names, and Settings and Import open inside the window, over the dimmed view.
+
+When the window is taller than wide, the Tools panel becomes a sheet along the bottom, with the Browser above it. Drag the sheet's handle down until only its tabs show, to the middle of the window, or up to fill it. **Tools** on the Toolbar is greyed out while the sheet shows.
+
+## See also \{#see-also}
+
+- [Toolbar](../toolbar/): every action on it, and how to arrange it.
+- [Tools panel](../tools-panel/): its tabs and workspaces.

@@ -54,6 +54,10 @@
 	--guide-tip-shadow: none;
 	--guide-shot-border: transparent;
 	--guide-shot-shadow: none;
+	/* The boxes and numbers marked over a screenshot: on the app's own dark, so the same
+	   in both themes. */
+	--guide-callout: #f2c230;
+	--guide-callout-text: #171411;
 	--guide-button-bg: #f4eee2;
 	--guide-button-text: #171411;
 
@@ -307,6 +311,53 @@ starlight-toc a[aria-current='true']:hover {
 	border: 1px solid var(--guide-shot-border);
 	border-radius: 6px;
 	box-shadow: var(--guide-shot-shadow);
+}
+/* Areas marked over a screenshot (Screenshot.astro, `areas`): a yellow outline drawn a
+   few pixels inside each area, so neighbours stay apart, and a yellow number. */
+.guide-screenshot-areas {
+	position: relative;
+	width: fit-content;
+	max-width: 100%;
+}
+.guide-screenshot-areas > div {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.guide-area {
+	position: absolute;
+	box-sizing: border-box;
+	border-radius: 6px;
+	outline: 2px solid var(--guide-callout);
+	outline-offset: -5px;
+}
+.guide-area-tag {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	min-width: 1rem;
+	height: 1rem;
+	margin: 6px;
+	padding-inline: 0.15rem;
+	box-sizing: border-box;
+	border-radius: 999px;
+	background-color: var(--guide-callout);
+	color: var(--guide-callout-text);
+	font-family: var(--sl-font-mono);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	line-height: 1;
+}
+/* The number centred on its digits' height, from the cap line to the baseline, not on the
+   font's line box. Without text-box, DM Mono's line box at line-height 1 puts the digits
+   within 0.01em of its middle, so the grid centres them as well. */
+.guide-area-tag > span {
+	display: block;
+	text-box: trim-both cap alphabetic;
+}
+.guide-area-tag-placed {
+	margin: 0;
+	transform: translate(-50%, -50%);
 }
 .guide-screenshot figcaption {
 	font-family: var(--sl-font-mono);
