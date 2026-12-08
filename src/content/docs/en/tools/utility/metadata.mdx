@@ -1,0 +1,207 @@
+---
+title: Metadata
+description: See what the camera recorded about your photos, and write their title, description, creator, rights and place.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import shot from "./metadata.png";
+
+Metadata shows what the file and the camera recorded about the selected photos: the file's name and size, the camera and lens, the exposure, where the photo was taken. Below that are fields you fill in yourself, such as a title, a description, your name as the creator and a copyright notice. It describes one photo or many at once, and writes a field to every selected photo in one go.
+
+Metadata is in the Photos tab of the [Tools panel](../../../tools-panel/), after Collections. It starts closed: click its header to open it.
+
+What you write is saved beside the edit, so it never changes how the photo looks or adds a step to History.
+
+<Screenshot
+  src={shot}
+  alt="The Metadata tool with the bread, DSC3697.NEF, selected: its header with the Rows Shown, presets and options buttons; Basic with the file name, folder, type NEF, 27 MB, 6016 × 4016 · 24.2 MP, five stars, a red and a purple label and 7 steps; Camera with the Nikon D750; Exposure with 1/60 s, f/2.8, ISO 250 and −0.67 EV; Lens with the AF-S Zoom-Nikkor 24-70mm at 56 mm; GPS with no location and Show on Map greyed out; Content with the title Hot bread, an empty description and a note; then Creator, Rights and Location closed, Creator and Rights each with a dot."
+  caption="Metadata, in the Photos tab, with the bread selected"
+  areas={[
+    { label: "1", x: 78.5, y: 0.2, w: 20, h: 3, tag: { x: 72, y: 1.7 } },
+    { label: "2", x: 2, y: 4, w: 96, h: 19.6, tag: { x: 8, y: 9 } },
+    { label: "3", x: 2, y: 25, w: 96, h: 51.1, tag: { x: 8, y: 29 } },
+    { label: "4", x: 2, y: 76.7, w: 96, h: 13.3, tag: { x: 8, y: 81 } },
+    { label: "5", x: 2, y: 90.8, w: 96, h: 8.9, tag: { x: 50, y: 93.5 } },
+  ]}
+/>
+
+## At a glance \{#at-a-glance}
+
+The numbers match the picture:
+
+1. **＋, the presets button and ⋯:** show or hide rows, choose a view of the tool, and the tool's own commands. See [The header](#header).
+2. **Basic:** the file, its rating and labels, and when it was last edited. See [Basic](#basic).
+3. **Camera, Exposure, Lens and GPS:** what the camera recorded, to read and copy. See [The groups](#groups).
+4. **Content:** fields you write, here a title and a note. See [Edit a field](#edit).
+5. **Creator, Rights and Location,** closed. A dot after a group's name means it holds values. Click a group's title to open it.
+
+## When to reach for it \{#when}
+
+- To check how a photo was taken: its shutter speed, aperture, ISO, lens and date.
+- To give photos a title, a description and your copyright before you share them.
+- To keep a private note on a photo, such as "Try a warmer crop".
+- To compare several photos at a glance: their dates, exposures and sizes in all.
+
+## Give a photo a title \{#title}
+
+1. Click the bread, `DSC3697.NEF`, in the Browser, so it is the one photo selected.
+2. In the Photos tab, open **Metadata**.
+3. In the Content group, click the **Title** field and type a title.
+4. Press Return.
+
+The title is saved straight away. **Edit › Undo** reads "Undo Title" and takes it back.
+
+## Write the same field on several photos \{#several}
+
+1. Select the photos in the Browser.
+2. In Metadata, click a field, such as **Creator**, and type your name.
+3. Press Return. Every selected photo gets the same value.
+
+A notice over the photo counts the photos written, such as "Creator written to 12 photos", with **Undo** beside it. If the photos held different values, the field reads **Different** until you type: what you type replaces them all. Leaving the field with nothing typed writes nothing.
+
+To pick one of the values the photos already hold, click the **⌄** at the end of the field (or press Alt+↓ in it) and choose it. **Clear on 12 Photos**, at the end of that list, empties the field on all of them.
+
+## Show more rows \{#rows-shown}
+
+Most rows are hidden at first, so the tool stays short. To show one:
+
+1. Click **＋** (Rows Shown) in the tool's header.
+2. Point at a group, such as Camera.
+3. Choose a row, such as **Serial number**. A check marks the rows shown.
+
+Choose a checked row to hide it again. A hidden field keeps its value.
+
+## Clear the fields \{#clear}
+
+1. Select the photos.
+2. Open Metadata's **⋯** menu and choose **Clear Metadata Fields…** ("Clear Metadata Fields on 12 Photos…" with several selected).
+3. Click **Clear** in the alert.
+
+This empties every field of Content, Creator, Rights, Location and Status. Notes and copy names are kept. One Undo brings everything back.
+
+## The header \{#header}
+
+- **＋ (Rows Shown)** lists the groups, each with its rows, so you can show or hide any row.
+- **The presets button** holds views of the tool: which rows show and which groups are open. See [Presets](#presets).
+- **⋯** holds the tool's own commands. See [The ⋯ menu](#options).
+
+The header has no reset button: clearing the fields is in ⋯, and it asks first, with the number of photos.
+
+## The groups \{#groups}
+
+The rows come in groups that follow EXIF and IPTC Core, the standards cameras and photo agencies use. Point at a group's title to see its standard, and at a row to see its whole value and its tag. Basic, Exposure and Content are open at first. Each group remembers whether it is open, and a group with every row hidden isn't drawn.
+
+The first five groups show what the camera and the file recorded. You can read and copy them, but not change them:
+
+| Group | Shown at first | Hidden at first |
+| --- | --- | --- |
+| Basic | File name, Folder, Type, Size on disk, Dimensions, Rating, Colour labels, Edited, Copy | Preserved file name |
+| Camera | Make, Model | Serial number, Owner name, Software, Date and time (file), Orientation, Resolution, and the camera's own Artist, Copyright and Image description |
+| Exposure | Date taken, Exposure time, Aperture, ISO, Exposure bias, Exposure program, Metering mode, Flash | Date digitised, Exposure mode, White balance, Scene type, Subject distance, Digital zoom, Contrast, Saturation, Sharpness, Brightness, Colour space, Unique image ID |
+| Lens | Lens, Focal length, 35 mm equivalent | Lens make, Lens serial number, Lens specification, Crop factor, Maximum aperture |
+| GPS | Latitude, Longitude, Altitude | Direction, GPS time, Speed, Accuracy, Satellites, Map datum |
+
+The last five hold fields you write:
+
+| Group | Shown at first | Hidden at first |
+| --- | --- | --- |
+| Content | Title, Description, Notes | Headline, Description writer |
+| Creator | Creator | Job title, Email, Website, Phone, Address, City, Region, Postal code, Country |
+| Rights | Copyright notice, Publisher | Rights usage terms, Copyright status, Web statement, Credit line, Source |
+| Location | Sublocation, City, Country | State or province, Country code |
+| Status | None, so the group is hidden until you show a row | Instructions, Job id, Date created, Intellectual genre, Scene code, Subject code |
+
+### Basic \{#basic}
+
+- **Folder** ends with a button that shows the photo's file in your file manager. Its name follows your system: **Show in Finder** on a Mac, **Show in Explorer** on Windows, **Show in Files** on Linux.
+- **Dimensions** reads like "6000 × 4000 · 24.0 MP".
+- **Rating** and **Colour labels** show the photo's stars and labels. Click a star or a label's dot to rate or label the selected photos, as the keys do. A rejected photo's rating reads "Rejected".
+- **Edited** gives the time of the edit's last step and how many steps you made, such as "8 Nov 2026, 10:42 · 14 steps", or **Never**.
+- **Copy** shows only when the photo has several virtual copies. It holds the open copy's name, with "2 of 3" after it, and typing a new name renames the copy.
+
+### Exposure, Lens and GPS \{#camera-facts}
+
+- **Date taken** shows the weekday, and the time zone where the camera recorded one. Its tooltip adds the milliseconds.
+- Codes the camera writes as numbers, such as the metering mode or the flash, are shown in words.
+- **Latitude** and **Longitude** read like "38° 42.6′ N". **Show on Map**, at the end of the GPS group, is greyed out: it comes with the map.
+
+A row with no value shows "—", and its tooltip says why, such as "The camera recorded no subject distance".
+
+### Fields with a fixed form \{#fixed-fields}
+
+- **Copyright status** is a pull-down: Unknown, Copyrighted or Public domain.
+- **Date created** takes a date as you write it in your language, or as `2026-07-04`. Anything else is kept in the field with a **Not a date** warning. Leave it empty unless the picture was made on another date than the photo was taken, as for a scan of an old print.
+- **Notes** are private, for your own reminders.
+
+## Edit a field \{#edit}
+
+| Key | What it does |
+| --- | --- |
+| Return | Saves the field, and gives the keys back to the photo |
+| Tab, Shift+Tab | Saves the field and moves to the next or previous one |
+| Esc | Puts the field back as it was, and saves nothing |
+| Shift+Return, Ctrl+Return | Starts a new line in Description and Notes; in other fields, as Return |
+| Alt+↓ | Opens the list of values, when several photos differ |
+
+Clicking elsewhere, choosing another photo or closing the window also saves the field. The field's photos are the ones you began typing on: if you move to another photo while typing, the text goes to the photo you started with.
+
+Spaces at either end are trimmed, and an empty field clears the value. A closed group shows a dot when it holds values. Point at it to see how many, such as "Content: 3 set".
+
+## Several photos selected \{#several-photos}
+
+With several photos selected, every row describes all of them. The active photo has no special place.
+
+- A value they share reads as it would for one photo. Where they differ, the row reads **Different**, and its tooltip lists the values with how many photos have each.
+- Date taken, Exposure time, Aperture and ISO show their range, from the lowest to the highest.
+- **File name** reads "12 photos", and **Size on disk** their total, such as "384 MB in all".
+- **Show in Finder** opens the folder the photos share. It is greyed out when they are in several folders.
+- While Apertrust reads the photos, the rows show "…", with how many it has read in their tooltip.
+
+## Where it is saved \{#saved}
+
+Fields, ratings and labels are saved in the photo's sidecar file, the `.apxmp` beside it: `DSC3697.NEF.apxmp` for the bread. Apertrust writes it as soon as a field changes.
+
+- A photo that has only a title or a rating doesn't count as edited.
+- Resetting the edit, or compressing, truncating or discarding its history, leaves the fields alone.
+- **Edit › Undo** takes a field back while Apertrust stays open. After you quit and start again, an earlier field can't be undone.
+- A photo darktable has worked on shows darktable's title, description and other fields until Apertrust writes its own sidecar, which then takes them in.
+- If a write fails, the field keeps what you typed and shows a warning button, such as "Title was not saved". Its menu says why and has **Try Again**.
+
+## Exported files \{#export}
+
+This version of Apertrust doesn't write the metadata into exported files yet. The Metadata group of the [Export](../export/) tool, with its **Notes** switch, is greyed out until it does.
+
+## The ⋯ menu \{#options}
+
+- **Copy Information** copies every row shown, one "Label: value" a line, ready to paste.
+- **Copy Coordinates** copies the photo's latitude and longitude as decimal degrees. With several photos, it works only when they were all taken in the same place.
+- **Clear Metadata Fields…** empties the fields, after asking. See [Clear the fields](#clear).
+
+## Presets \{#presets}
+
+A preset of Metadata holds a view: which rows show and which groups are open. It never holds field values. The presets button offers:
+
+- **Default settings:** the rows shown at first, with Basic, Exposure and Content open.
+- **Essentials:** File name, Rating, Colour labels and Copy; Date taken, Exposure time, Aperture and ISO; Lens and Focal length; Title.
+- **Everything:** every row.
+- **IPTC for agencies:** the default facts and every field of the five groups you write.
+- Then the presets you save yourself.
+
+The view is kept for the whole app, never with a photo.
+
+## When the fields are greyed out \{#view-only}
+
+- **No photo selected:** every row reads "—" and every field is greyed out, its tooltip "Select a photo".
+- **A photo open for viewing only,** such as one on a camera card: its fields can't change. Import the photo to work on it.
+- **Some of the selected photos are view-only:** a warning button at the end of the first group of fields says how many, such as "3 of 12 photos are view-only and keep their fields". Writes skip those photos. Its menu has **Select Only Editable Photos**.
+
+## Keys \{#keys}
+
+- Each run of facts is one Tab stop. ↑, ↓, Home and End move through its rows, and Enter on Folder shows the file in your file manager.
+- Click a fact to select its value, then press Ctrl+C (Cmd+C on a Mac) to copy it.
+- Rating and Colour labels take no Tab stop: rate and label with their keys.
+
+## See also \{#see-also}
+
+- [Tools panel](../../../tools-panel/)
+- [Tools](../../)
