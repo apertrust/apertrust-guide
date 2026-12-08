@@ -3,9 +3,18 @@ title: Info
 description: The photo's name, date, camera and exposure at a glance.
 ---
 
+import Screenshot from "../../../../../components/Screenshot.astro";
+import shot from "./info.png";
+
 Info shows the photo you are working on in a small card: its file name and date, the camera and lens, its size and file type, and how it was exposed. It edits nothing and keeps no settings, so it has no reset or presets.
 
 Its values are a few of the Metadata tool's, in the same words. For everything the file records, use the Metadata tool.
+
+<Screenshot
+  src={shot}
+  alt="Info for DSC3697.NEF, taken on Monday 15 June 2026: a NIKON D750 with an AF-S Zoom-Nikkor 24-70mm f/2.8G ED lens, 6016 × 4016 pixels, 27 MB, a NEF file, and below ISO 250, 56 mm, −0.67 EV, f/2.8 and 1/60 s."
+  caption="Info for the bread photo"
+/>
 
 ## When to reach for it \{#when}
 
