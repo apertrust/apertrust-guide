@@ -10,7 +10,7 @@ topics:
 import Screenshot from "../../../components/Screenshot.astro";
 import shot from "./tools-panel.png";
 
-The Tools panel holds every tool, in tabs. Some tools edit the photo you are working on, such as Exposure or White balance. Others edit nothing of their own: Collections chooses the photos the Browser shows, Scopes measures the photo, and Export saves copies of it.
+The Tools panel holds every tool, in tabs. Some tools edit the photo, such as Exposure or White balance. Others edit nothing of their own, such as Collections, Scopes and Export.
 
 <Screenshot
   src={shot}
@@ -28,144 +28,68 @@ The Tools panel holds every tool, in tabs. Some tools edit the photo you are wor
 
 ## At a glance \{#at-a-glance}
 
-The numbers match the picture:
-
 1. **The tabs.** Click one to show its tools.
 2. **⋮**, the Tools panel's menu: Find tool…, hidden tools, workspaces and where the panel sits.
 3. **Scopes**, pinned at the top of the editing tabs.
-4. **A tool's header,** here Exposure's. Click it to open or close the tool.
-5. **The tool's page,** with its controls, shown while the tool is open.
-6. **The other tools of the tab,** closed, each showing its header alone.
-
-The picture shows the tabs with **Show tab names** turned off, as icons alone.
+4. **A tool's header,** here Exposure's.
+5. **The tool's page,** with its controls.
+6. **The other tools of the tab,** closed.
 
 ## The tabs \{#tabs}
 
-The tabs follow the steps of an edit, so most edits stay in one tab. Each lists its tools in the order you usually reach for them. In the Default workspace they are:
+The tabs follow the steps of an edit, so most edits stay in one tab. In the Default workspace they are:
 
-| Tab | What it holds |
+| Tab | Tools |
 | --- | --- |
-| Photos | Collections, Metadata, Styles and Export: which photos the Browser shows, what they are, and exporting them |
+| Photos | Collections, Metadata, Styles and Export |
 | Adjust | White balance, Colour calibration, Exposure, AgX, Tone equalizer, Haze removal, Tone curve, Colour balance RGB, Colour equalizer and RGB primaries |
-| Detail | No tools yet, so the tab is greyed out |
+| Detail | None yet, so the tab is greyed out |
 | Geometry | Crop, Rotate and perspective, and Orientation |
 | Effects | Vignetting, Grain and Soften |
-| Raw | Raw black/white point, Highlight reconstruction, Demosaic, Input colour profile and Output colour profile, in the order Apertrust applies them |
-| History | History: every change to the photo's edit, step by step |
+| Raw | Raw black/white point, Highlight reconstruction, Demosaic, Input colour profile and Output colour profile |
+| History | History |
 
-Adjust is the tab shown when Apertrust first starts. After that it opens on the tab you last used in the workspace.
-
-Ctrl+1 to Ctrl+5 (Cmd+1 to Cmd+5 on a Mac) choose the first five tabs, Photos to Effects. Raw and History have no key, but **View › Tools Panel Tab** lists every tab.
-
-The tab names show under the icons by default. To show icons alone, and so a shorter tab bar, turn off **Show tab names** in ⋮, or in Settings › Editing › Tools panel. When the panel is too narrow for every tab, the last ones move under **»**, and the tab you are in always shows.
+To show the tabs as icons alone, turn off **Show tab names** in ⋮.
 
 ## Scopes \{#scopes}
 
-Scopes sits at the top of each editing tab, Adjust to Raw, and measures the photo as you edit it. It is pinned there: the tools under it scroll, and Scopes stays in sight. Scopes is one tool shown in five tabs, so opening or closing it in one tab does the same in the others. The Photos and History tabs have no Scopes.
+Scopes sits pinned at the top of each editing tab, Adjust to Raw, and measures the photo as you edit it. It is one tool shown in five tabs, so opening or closing it in one opens or closes it in all.
 
-## A tool \{#tool}
+## A tool's header \{#header}
 
-### Its header \{#header}
+Click a tool's header to open its page, and again to close it. From left to right, the header holds:
 
-From left to right, a tool's header holds:
-
-1. **The on/off switch** of a tool that edits the photo. Click it to turn the tool on or off. Turned off, the tool keeps its values, and turning it on again brings them back. Raw black/white point, Demosaic, Input colour profile and Output colour profile are always applied, so their switch doesn't move. A tool that edits nothing of its own, such as Scopes, shows its icon here instead.
-2. **The tool's name.** Rest the pointer on it to see what the tool is for.
-3. **Reset** (↺) puts the tool back as it is on a new photo. It is greyed out while there is nothing to reset. **Undo** brings the tool's values back.
-4. **Presets** (☰) lists the tool's presets: Default settings, then your own. Choose one to apply it, or **Save as Preset…** to keep the tool's values under a name.
-5. **⋯**, the tool's options: Reset and the tool's own items, then the items that [arrange it](#arrange), then **Help**, which opens the tool's page in this Guide.
-
-### Open and close a tool \{#open-close}
-
-Click a tool's header to open its page, and again to close it. The tools you open stay open as you move between tabs and photos.
-
-To keep one processing tool open at a time, turn on **Open one processing tool at a time** in Settings › Editing › Tools panel: opening one then closes the others in the tab. Hold Shift as you click a header to do the opposite of the setting.
-
-Hold H with the pointer over a tool, or with its header focused, to see the photo without that tool. Let go to see it again.
-
-The mouse wheel scrolls the Tools panel. To change a slider or a choice with the wheel, hold Ctrl (Option on a Mac) as you scroll over it. Turn off **Mouse wheel scrolls the Tools panel** in Settings › Editing › Tools panel to have the wheel change them without a key.
-
-### Its page \{#page}
-
-An open tool shows its controls under its header: sliders, choices and switches, and for some tools tabs and groups that open and close. Each tool's page in this Guide explains its controls, such as [Exposure](../tools/processing/exposure/).
-
-With no photo open, the tools show their defaults, greyed out.
+1. **The on/off switch** of a tool that edits the photo. Turned off, the tool keeps its values for when you turn it on again. A tool that edits nothing of its own, such as Scopes, shows its icon here instead.
+2. **The tool's name.**
+3. **Reset** (↺) puts the tool back as it is on a new photo.
+4. **Presets** (☰) applies a preset, or keeps the tool's values as one with **Save as Preset…**.
+5. **⋯**, the tool's options: the items that [arrange it](#arrange), then **Help**, which opens the tool's page in this Guide.
 
 ## Find a tool \{#find-tool}
 
-1. Choose **Find tool…** in ⋮, or press Ctrl+Shift+F (Shift+Cmd+F on a Mac). The tab bar becomes a search field.
-2. Type part of the tool's name. Other words for a tool find it too.
-3. The tools that match show under the field, closed, each with the tab it is in, or Hidden. Open one and use it there, as in its tab.
-4. Press Esc, or click ✕, to close the search and go back to the tab you were in.
-
-Hidden tools can be found too.
-
-## The ⋮ menu \{#menu}
-
-⋮, at the end of the tab bar, holds:
-
-- **Find tool…**: [search for a tool](#find-tool) by its name.
-- **Show hidden tools**: the [Hidden tab](#hidden-tools), with the tools the workspace keeps out of its tabs.
-- **Workspace**: choose [a workspace](#workspaces).
-- **Add Tool**: bring a tool from another tab, or a hidden one, into the tab shown.
-- **Position**: put the Tools panel at the right of the window or at its left.
-- **Show tab names**: the names under the tabs' icons, on or off.
-- **Customise tabs…**: not available yet.
-- **Help**: opens this page.
-
-Add Tool is also on the tab bar's own menu: right-click a tab, or the empty space under a tab's last tool.
+1. Choose **Find tool…** in ⋮, or press Ctrl+Shift+F.
+2. Type part of the tool's name. The tools that match show under the field, hidden ones too, and you can use them there.
+3. Press Esc to go back to the tab you were in.
 
 ## Arrange the tools \{#arrange}
 
-You can change where each tool sits. The items are in each tool's ⋯:
+Each tool's ⋯ holds the items that move it: **Pin Tool** keeps it at the top of its tab while the rest scroll, **Move Tool Up** and **Move Tool Down** move it within its tab, **Move Tool to Tab** moves it to another, and **Remove Tool** [hides it](#hidden-tools).
 
-- **Pin Tool** keeps the tool at the top of its tab, with the other pinned tools such as Scopes, while the rest scroll. **Unpin Tool** puts it back among them.
-- **Move Tool Up** and **Move Tool Down** move it one place in its tab. With its header focused, Alt+↑ and Alt+↓ (Option on a Mac) do the same.
-- **Move Tool to Tab** moves it to another tab.
-- **Remove Tool** [hides it](#hidden-tools). Export can't be removed: every workspace keeps it.
-
-These change only where a tool shows, never the photo: the tools always apply in the same order, wherever they sit. They are not steps in the photo's history, so **Undo** doesn't take them back. Apertrust saves them in the workspace you are in.
+This changes where a tool shows, never the photo, and Apertrust saves it in the workspace you are in.
 
 ## Workspaces \{#workspaces}
 
-A workspace is a set of the Tools panel's tabs, the tools in each, the tools it hides, and the Toolbar's items. Choose one in ⋮ under **Workspace**, or in **View › Workspace**. Apertrust comes with two:
-
-- **Default:** every tool, in the seven tabs above.
-- **Essentials:** the tools most edits need, in three tabs. Photos holds Collections and Export. Adjust holds Scopes, White balance, Exposure, AgX, Tone equalizer, Colour balance RGB, Orientation and Crop. History holds History. Every other tool is hidden, and its edits still apply.
-
-Switching workspace changes the Tools panel and the Toolbar alone: the photo, the selection and the Browser stay as they are. Each workspace opens on the tab you last used in it, and keeps its own arrangement of tools and its own Toolbar. A tool you open or close is open or closed in every workspace.
+A workspace is a set of tabs, the tools in each, and the Toolbar's items. Choose one under **Workspace** in ⋮. Apertrust comes with two: **Default**, with the seven tabs above, and **Essentials**, with the tools most edits need in three tabs.
 
 ## Hidden tools \{#hidden-tools}
 
-A tool you remove from a workspace's tabs is hidden, not deleted: its edit stays on the photo.
+A tool you remove from a workspace's tabs is hidden, and its edit stays on the photo. Turn on **Show hidden tools** in ⋮ to see them in the Hidden tab. A dot on ⋮ means a hidden tool changes the photo you are working on.
 
-Turn on **Show hidden tools** in ⋮ and the Hidden tab appears last in the tab bar, chosen. It lists the tools the workspace keeps out of its tabs, and you can use them there as in any tab. In the Default workspace it holds Info alone. Turn the item off and the tab goes, and you are back in the tab you were in before. With nothing hidden, the tab says so.
+To bring one back, choose **Show Tool in Tab** in its ⋯.
 
-While a hidden tool changes the photo you are working on, and the Hidden tab isn't showing, a dot shows on ⋮. Its tooltip names the tools, such as "Hidden tools change this photo: Exposure". Show the hidden tools to see them.
+## Position and size \{#position}
 
-To bring a hidden tool back into a tab, choose **Show Tool in Tab** in its ⋯, or **Add Tool** in ⋮ from the tab you want it in.
-
-## Position, size and hiding \{#position}
-
-The Tools panel sits at the right of the window by default. You can:
-
-- [put it at the left](../the-window/#position), from **Position** in ⋮ or **View › Tools Panel Position**;
-- [make it wider or narrower](../the-window/#size) by dragging its edge, the line between it and the Viewer. Double-click the edge to go back to the default width;
-- [hide it](../the-window/#hide) to give the photo more room, with **Tools** at the end of the Toolbar or **View › Panels › Tools**.
-
-Anything that opens a tool shows a hidden Tools panel again: Find tool…, Ctrl+E for Export or L for Collections, say.
-
-## In Touch mode \{#touch-mode}
-
-In Touch mode the Tools panel is wider, and its controls are larger for a finger. The tabs always show their names.
-
-When the window is taller than wide, the Tools panel becomes a sheet along the bottom of the window, under the photo and the Browser. Drag its handle, or its tab bar, to set its height:
-
-- down, until only its tabs show;
-- to the middle of the window, where it starts;
-- up, to fill the window under the Toolbar.
-
-**Tools** on the Toolbar is greyed out while the sheet shows, as the sheet can't be hidden. With the keyboard, ↑ and ↓ on the focused handle raise and lower the sheet.
+[Put the panel at the left](../the-window/#position) with **Position** in ⋮, [change its width](../the-window/#size) by dragging its edge, or [hide it](../the-window/#hide) with **Tools** on the Toolbar.
 
 ## Keys \{#keys}
 
@@ -173,14 +97,9 @@ When the window is taller than wide, the Tools panel becomes a sheet along the b
 | --- | --- | --- |
 | Photos to Effects tab | Ctrl+1 to Ctrl+5 | Cmd+1 to Cmd+5 |
 | Find tool… | Ctrl+Shift+F | Shift+Cmd+F |
-| Collections | L | L |
-| Export | Ctrl+E | Cmd+E |
-| Move the focused tool up or down | Alt+↑, Alt+↓ | Option+↑, Option+↓ |
 | See the photo without a tool, while held | H | H |
-
-F6 moves the keyboard focus from one part of the window to the next, the Tools panel among them. Tab then moves between its tabs, headers and controls.
 
 ## See also \{#see-also}
 
-- [The window](../the-window/): the Tools panel among the window's parts, and how to arrange them.
-- [Toolbar](../toolbar/): the actions above the Tools panel. Each workspace has its own Toolbar.
+- [The window](../the-window/): the Tools panel among the window's parts.
+- [Toolbar](../toolbar/): the actions above the Tools panel.
