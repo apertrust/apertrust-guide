@@ -100,9 +100,11 @@ export default defineConfig({
         {
           label: "Tools",
           translations: { uk: "Інструменти", pl: "Narzędzia" },
-          // A tool's page by its kind: processing tools edit the photo, utility tools edit
-          // nothing of their own (Collections, History, Scopes, Export and the rest).
+          // The tools' page, `tools/index`, then a tool's page by its kind: processing tools
+          // edit the photo, utility tools edit nothing of their own (Collections, History,
+          // Scopes, Export and the rest).
           items: [
+            "tools",
             ...group("Processing tools", { uk: "Інструменти обробки", pl: "Narzędzia przetwarzania" }, "tools/processing"),
             ...group("Utility tools", { uk: "Допоміжні інструменти", pl: "Narzędzia pomocnicze" }, "tools/utility"),
           ],
