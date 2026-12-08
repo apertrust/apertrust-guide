@@ -26,4 +26,4 @@ A fixed order also means an edit gives the same photo whatever order you made it
 - Edit in any order. Set Exposure first and White balance afterwards, and White balance still applies before Exposure. [History](../../tools/utility/history/) lists your changes in the order you made them.
 - Arranging the Tools panel doesn't change the photo. Moving, pinning or hiding a tool changes only where it shows ([Arrange the tools](../../tools-panel/#arrange)). A hidden tool still applies.
 - A tool sees the photo as the tools before it left it. AgX works after Exposure, so raising Exposure gives AgX more light to fit.
-- A tool that is off is skipped and keeps its values for when you turn it on again. Hold H over a tool to see the photo without it. [Tools](../../tools/) explains the switch in each processing tool's header.
+- A tool that is off is skipped and keeps its values for when you turn it on again. Hold <kbd>H</kbd> over a tool to see the photo without it. [Tools](../../tools/) explains the switch in each processing tool's header.
