@@ -1,0 +1,99 @@
+---
+title: Scopes
+description: See how the photo's tones and colours are spread, to judge exposure and colour as you edit.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import shot from "./scopes.png";
+
+Scopes draws the photo's tones and colours as a graph: a histogram, a waveform, an RGB parade or a vectorscope. It edits nothing. Use it to judge exposure and colour as you edit, and to see what clips.
+
+<Screenshot
+  src={shot}
+  alt="Scopes with the histogram of the bread photo: red, green and blue overlaid on a dark graph, with a blue peak in the deep shadows, most pixels in the shadows and midtones, and a narrow red peak at the right end."
+  caption="Scopes, showing the histogram"
+/>
+
+## When to reach for it \{#when}
+
+- As you set exposure, to see whether the brightest parts clip to white or the darkest to black.
+- On a grey or white that should be neutral, to check that red, green and blue line up.
+- After a colour change, to see which hues the photo holds and how strong they are.
+
+## Where it sits \{#where}
+
+Scopes is pinned at the top of each editing tab, Adjust to Raw, so it stays in sight while the tools under it scroll. It is one tool shown in five tabs: open or close it in one, and it opens or closes in the others. The Photos and History tabs have no Scopes. In the Essentials workspace it sits at the top of Adjust.
+
+Click its header to open or close it. Its header has no reset and no presets. Its ⋯ holds the items that [arrange it](../../../tools-panel/#arrange), then **Help**, which opens this page.
+
+## Choose a graph \{#choose}
+
+1. Move the pointer over the graph. Its buttons show.
+2. Click one of the four buttons at the top left: **Histogram**, **Waveform**, **RGB parade** or **Vectorscope**.
+3. Rest the pointer on the graph to read what it shows.
+
+The buttons hide again when the pointer leaves. Apertrust keeps the graph you chose, with its scale and channels, for every photo and the next time it starts. It starts on the histogram, with red, green and blue shown and luminance off.
+
+## Check what clips \{#check-clipping}
+
+1. Look at the ends of the histogram, or at the top and bottom of the waveform. In the dark theme, a red band along an edge means highlights clip there, and a blue band means shadows clip. With no band, nothing clips.
+2. To see where on the photo, move the pointer over the graph and click **Show highlight clipping**, in the bottom right corner, or **Show shadow clipping**, in the bottom left corner. The Viewer marks the clipped pixels, highlights in red and shadows in blue.
+3. Change the photo, with Exposure say, until the marks are gone or only where you want them.
+
+Clipping on the Toolbar, **View › Clipping warnings** and J turn the same marks on and off. See [Clipping](../../../toolbar/#clipping).
+
+## Check that a grey is neutral \{#check-neutral}
+
+1. Choose **RGB parade**.
+2. Find the grey or white part of the photo in the three waveforms: it sits in the same columns of each.
+3. If it sits at the same height in red, green and blue, it is neutral. If one channel sits higher, the grey has a cast of that colour; correct it with White balance or Colour calibration.
+
+## The graphs \{#graphs}
+
+All four measure the whole photo as it fits the Viewer, after every tool, as the screen shows it, whatever the zoom.
+
+### Histogram \{#histogram}
+
+How many pixels have each brightness: black on the left, white on the right, the more pixels the taller. Red, green and blue are drawn over each other and, in the dark theme, add up like light, so where all three are alike the graph is grey, and where two meet you see cyan, magenta or yellow.
+
+The tallest part fills the graph, the two ends left out, so a crowd of clipped pixels doesn't flatten the rest. Those ends are cut off at the top.
+
+### Waveform \{#waveform}
+
+Brightness across the photo: each column of the graph is the same column of the photo, left to right, with dark pixels at the bottom and bright ones at the top. The brighter a spot of the graph, the more pixels it holds. Use it to see which part of the photo, from left to right, is too dark or too bright, such as a window at one side.
+
+### RGB parade \{#parade}
+
+The red, green and blue waveforms side by side. Where they line up, the photo is neutral.
+
+### Vectorscope \{#vectorscope}
+
+Colours by hue and saturation: the angle is the hue, and the distance from the centre is the saturation, so a grey photo sits in the middle. Red and magenta are at the top, yellow on the left, blue on the right and cyan at the bottom. Each spot is drawn in its own colour.
+
+## Its controls \{#controls}
+
+The controls show while the pointer is over the graph, and while one of them has the keyboard focus.
+
+| Control | Where | What it does |
+| --- | --- | --- |
+| **Histogram**, **Waveform**, **RGB parade**, **Vectorscope** | Top left | Chooses the graph. |
+| **Logarithmic scale** | Top right, histogram only | Draws each count on a logarithmic scale, so a few pixels still show. Off by default. |
+| **Red channel**, **Green channel**, **Blue channel**, **Luminance** | Top right | Shows or hides each channel. The RGB parade has no Luminance, and the vectorscope none of them. Luminance is drawn as a line over the colours, filled when it is the only channel shown. |
+| **Show shadow clipping** | Bottom left | Marks the shadows that clip on the photo, in blue. |
+| **Show highlight clipping** | Bottom right | Marks the highlights that clip on the photo, in red. |
+
+Tab reaches the controls even while they are hidden and shows them; Space or Enter presses the one in focus. A screen reader reads what clips, such as "Shadows clipped: 0.12%, highlights clipped: 0.4%", or "No clipping".
+
+## When it updates \{#updates}
+
+Scopes measures each new picture of the photo the Viewer shows, so as you drag a slider it follows about a frame behind. Choosing a graph shows it at once.
+
+- With no photo open, it is greyed out. Until a graph has been measured, it says "Nothing measured yet".
+- With the Tools panel hidden, it measures nothing, and measures again as soon as the panel shows.
+- In Grid, it measures nothing and keeps its last graph.
+- Closed, it doesn't draw its graph, but the clipping marks on the photo still work.
+
+## See also \{#see-also}
+
+- [Tools panel](../../../tools-panel/#scopes): where Scopes sits among the tools.
+- [Viewer](../../../viewer/#overlays): guides and clipping warnings over the photo.
