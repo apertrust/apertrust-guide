@@ -6,9 +6,9 @@ description: Save edited photos as JPEG or PNG files to share, print or upload.
 import Screenshot from "../../../../../components/Screenshot.astro";
 import shot from "./export.png";
 
-Export saves your edited photos as JPEG or PNG files that any app can open. The raw and its edit stay as they were.
+Export saves your edited photos as JPEG or PNG files to share, print or open in any app. The raw and its edit stay as they were.
 
-Export is the last tool of the Photos tab, and every workspace keeps it. It edits nothing of its own: its settings aren't part of any photo's edit, and they stay as you leave them for the next export.
+Export is the last tool of the Photos tab. Its settings aren't part of any photo's edit, and they stay as you leave them for the next export.
 
 <Screenshot
   src={shot}
@@ -27,202 +27,68 @@ Export is the last tool of the Photos tab, and every workspace keeps it. It edit
 
 ## At a glance \{#at-a-glance}
 
-The numbers match the picture:
-
 1. **[The header](#header),** with Reset, the presets and ⋯.
-2. **[Storage options](#storage-options):** where the files go, and what happens when a file is already there.
-3. **[Format options](#format-options):** JPEG or PNG, and that format's settings.
+2. **[Storage options](#storage-options):** where the files go.
+3. **[Format options](#format-options):** JPEG or PNG.
 4. **[Global options](#global-options):** the size and the colour profile.
-5. **[Metadata and Multi-preset export](#later-groups),** greyed out until a later version.
+5. **[Metadata and Multi-preset export](#later-groups),** greyed out.
 6. **[The Summary](#summary):** what the export will write.
-7. **[The Export button](#export-button),** which names how many photos it exports.
-
-## When to reach for it \{#when}
-
-When a photo is finished and you want a file of it to share, print or open in another app.
+7. **[The Export button](#export-button).**
 
 ## Export a photo \{#export-a-photo}
 
 1. Open the photo, or select several in the Browser.
-2. Press Ctrl+E (Cmd+E on a Mac), or choose **File › Export…**. The Tools panel shows Export, open, with its button ready.
-3. Check the [Summary](#summary) above the button: the file's name, its size and where it goes.
+2. Press Ctrl+E (Cmd+E on a Mac), or choose **File › Export…**.
+3. Check the file's name, size and folder in the [Summary](#summary).
 4. Press Return, or click **Export 1 photo**.
 
-The jobs window shows the export's progress, and closes itself a moment after the export ends well. Unless you change the path, the file goes into a folder named `apertrust_exported` beside the raw: exporting `DSC3697.NEF` writes `apertrust_exported/DSC3697.jpg`.
+By default the file goes into a folder named `apertrust_exported` beside the raw: `DSC3697.NEF` becomes `apertrust_exported/DSC3697.jpg`.
 
-## Export several photos \{#several}
-
-1. Select the photos in the Browser.
-2. Press Ctrl+E (Cmd+E). The button counts them: **Export 12 photos**.
-3. Press Return, or click the button.
-
-Export takes the photos in the Browser's order and leaves the selection as it was.
-
-## Export a smaller copy to share \{#share}
-
-1. Press Ctrl+E (Cmd+E).
-2. In Export's header, click the presets button and choose **For sharing**.
-3. Press Return, or click the Export button.
-
-For sharing makes a JPEG at most 2048 pixels on its longer side, in sRGB. Choose **Default settings** from the same list to go back.
-
-## Export again with the same settings \{#export-again}
-
-Choose **File › Export Again**, or press Ctrl+Shift+E (Cmd+Shift+E). It exports the selected photos, or the photo open, with Export's settings as they stand, without showing the tool. With several photos selected, the menu says how many: **Export 12 Photos Again**.
+For a smaller copy to share, choose **For sharing** from the presets button before step 4: a JPEG at most 2048 pixels on its longer side, in sRGB. **File › Export Again** exports with the same settings.
 
 ## Its header \{#header}
 
-- **Reset** (↺) puts every setting back to **Default settings**. It is greyed out while they are already in place.
-- **Presets** lists Default settings, then the two built in, then your own, with ✓ on the one the settings match:
-  - **For sharing:** JPEG, at most 2048 × 2048 px, sRGB.
-  - **Full size JPEG:** JPEG at the photo's full size, sRGB.
-
-  **Save as Preset…** keeps the settings under a name. **Update**, **Rename…** and **Delete…** act on your own preset.
-- **⋯** holds Reset, the items that arrange the tool, and **Help**, which opens this page.
+**Reset** (↺) puts every setting back to **Default settings**. **Presets** lists For sharing, Full size JPEG and your own; **Save as Preset…** keeps the settings under a name. **⋯** holds **Help**, which opens this page.
 
 ## Storage options \{#storage-options}
 
-Where the files go and what happens when a file is already there.
+The **path** gives the folder and the file's name as a pattern, by default `$(FILE_FOLDER)/apertrust_exported/$(FILE_NAME)`. Type `$(` to choose a variable, such as `$(EXIF.YEAR)`, the year the photo was taken. **Choose folder**, at the end of the field, changes the folder and keeps the file's name.
 
-### Target storage \{#target-storage}
-
-**File on disk** writes each photo as a file in a folder. LaTeX book template, Send as email and Website gallery are listed but greyed out: they come in a later version.
-
-### Path \{#path}
-
-The field under Target storage, with no label, gives the folder and the file's name as a pattern. The default is `$(FILE_FOLDER)/apertrust_exported/$(FILE_NAME)`. Apertrust fills in the [variables](#variables) for each photo and adds the format's extension, such as `.jpg`. A leading `~` is your home folder.
-
-- Rest the pointer on the field to see where the open photo will go, for example `DSC3697.NEF → ~/Pictures/apertrust_exported/DSC3697.jpg`.
-- Type `$(` to see the list of variables with what each one means. Click one to put it in, or choose with ↑, ↓ and Return.
-- **Choose folder**, the button at the end of the field, opens your system's folder chooser. The folder you choose replaces the folder part of the path and keeps the file part, so `$(FILE_NAME)` stays.
-
-When the path has a mistake, such as an unknown variable or a folder that can't be written, the problem shows in red under the field, often with a fix such as **Use $(FILE_NAME)**, and Export waits until it is fixed.
-
-### On conflict \{#on-conflict}
-
-What happens when a file with the same name is already there:
+**On conflict** says what happens when a file with that name is already there:
 
 | Option | What it does |
 | --- | --- |
-| **Create unique filename** (the default) | Keeps the old file and adds a number to the new one: `DSC3697_01.jpg`, then `DSC3697_02.jpg` |
-| **Overwrite** | Replaces the old file |
-| **Overwrite if changed** | Replaces the old file only if you edited the photo after that file was written; otherwise skips the photo |
+| **Create unique filename** (the default) | Adds a number to the new file: `DSC3697_01.jpg` |
+| **Overwrite** | Replaces the old file, after asking |
+| **Overwrite if changed** | Replaces it only if you edited the photo since |
 | **Skip** | Keeps the old file and doesn't export the photo |
-
-With Overwrite chosen, pressing Export first asks **Export in overwrite mode?**, since the old files can't be brought back. Tick **Don't ask again** to stop the question, or turn it back on in **Settings › General**, under Confirmations: **Ask before overwriting an exported file**. Where Apertrust can't show that question yet, Overwrite is greyed out.
 
 ## Format options \{#format-options}
 
-### File format \{#file-format}
-
-**JPEG (8-bit)**, the default, or **PNG**. The other formats are listed but greyed out: they come in a later version. Exported files carry no EXIF, location or copyright yet.
-
-### JPEG's rows \{#jpeg}
-
-- **Quality**, 5 to 100, 95 by default. Higher keeps more detail and makes a larger file.
-- **Chroma subsampling** stores the colour at a lower resolution than the brightness to make the file smaller. **Auto** chooses from the quality. **4:4:4** keeps all the colour; **4:4:0** halves it vertically, **4:2:2** horizontally, and **4:2:0** both ways.
-
-### PNG's rows \{#png}
-
-- **Bit depth**, **8 bit** (the default) or **16 bit**. 16 bit keeps finer steps of tone for further editing, in a larger file.
-- **Compression**, 0 to 9, 5 by default. PNG loses nothing at any level: higher makes a smaller file and takes longer.
+**File format** is **JPEG (8-bit)**, the default, or **PNG**. JPEG's **Quality**, 5 to 100, is 95 by default; higher keeps more detail in a larger file.
 
 ## Global options \{#global-options}
 
-How large the file is, and its colours. The group starts open. Closed, it shows a dot when any of its settings is off its default, and its tooltip says how many, such as **Global options: 2 set**.
-
-### Set size \{#set-size}
-
-How you give the size:
-
-- **In pixels (for file)**, the default: a width and a height in pixels.
-- **In cm (for print)** and **In inch (for print)**: a width and a height in centimetres or inches, at a resolution in dpi.
-- **By scale (for file)**: a fraction of the photo's full size.
-
-Rest the pointer on Set size to see the size the open photo will be, such as **DSC3697.NEF will be 2048 × 1365 px.** For a print size it also gives the size in pixels.
-
-### The size \{#size}
-
-The line under Set size:
-
-- **In pixels,** `[width] × [height] px`: the largest the photo may be. It keeps its proportions and fits inside, so 2048 × 2048 makes a landscape 3:2 photo 2048 × 1365. 0 means no limit, and 0 × 0, the default, exports at full size.
-- **In cm or inches,** `[width] × [height] cm @ [resolution] dpi`, the same at the size you'll print.
-- **By scale,** **Scale** takes a whole number, a decimal or a fraction such as `1/2`. 0 or empty is full size.
-
-### Allow upscaling \{#allow-upscaling}
-
-**No**, the default, never makes a photo larger than its full size, even when the size asks for more. **Yes** enlarges it to the size.
-
-### High quality resampling \{#high-quality-resampling}
-
-**Yes** runs every step of the edit at full size, then scales the photo down. It takes longer. **No**, the default, works at the size being exported.
-
-### Store masks \{#store-masks}
-
-Greyed out for now. It saves masks as layers, which only TIFF, OpenEXR and XCF can hold, and comes with layers in a later version.
-
-### Profile \{#profile}
-
-The colours the file is written in. **Image settings**, the default, uses the photo's own profile, the one in the Raw tab's Output colour profile. **sRGB** suits the web and most screens. The others are listed but greyed out. For now both choices write sRGB, the only profile Output colour profile has yet.
-
-### Intent and Style \{#intent-style}
-
-Both are greyed out for now. **Intent** waits for ICC profile files; **Style**, which applies a style to the exported copy, waits for styles.
+- **Set size:** in pixels, the default; in cm or inches for print; or by scale. In pixels, the size is the largest the photo may be. 0 × 0, the default, exports at full size.
+- **Allow upscaling:** at **No**, the default, a photo is never made larger than its full size.
+- **High quality resampling:** **Yes** runs the edit at full size, then scales the photo down, which takes longer.
+- **Profile:** **Image settings**, the default, uses the photo's Output colour profile; **sRGB** suits the web.
 
 ## Metadata and Multi-preset export \{#later-groups}
 
-Both groups are greyed out: they come in a later version. **Metadata** will choose what an exported file carries, such as EXIF, tags and your Notes. **Multi-preset export** will export with several presets at once.
+Both groups are greyed out: they come in a later version.
 
 ## The Summary \{#summary}
 
-What an export would write for the open photo. It shows while a photo that can be exported is open.
-
-| Row | What it says |
-| --- | --- |
-| **Preset** | The preset the settings match, or **Custom** when they match none |
-| **File name** | The file's name, such as `DSC3697.jpg` |
-| **Size** | The size in pixels; for a print size, the print size first |
-| **Scale** | Only with Set size By scale, such as `50%` |
-| **Profile** | The Profile row's choice |
-| **Format** | The format and its number, such as `JPEG, quality 95` or `PNG, 8 bit` |
-| **Destination** | The folder the files go to |
-
-Under the Summary, a warning may say **Replaces 3 files already there**, when On conflict overwrites, or **1 view-only photo left out**, for a photo whose edit a newer Apertrust wrote or whose history can't be read.
+What an export would write for the open photo: its name, size, format and folder.
 
 ## The Export button \{#export-button}
 
-The button names how many photos it exports: the selected photos, or else the photo open. It is greyed out with nothing to export, and while a problem with the path or the size stands, which its tooltip names.
-
-After an export that failed, the line under the button says how many were written, such as **Export failed: 11 of 12**, with **Show jobs**. The jobs window says why each photo failed, and its **Try again** exports the ones not written. A photo that fails on its own doesn't stop the others; a folder that can't be written, or a full disk, stops the export.
+It exports the selected photos, or else the photo open, and names how many, such as **Export 12 photos**. When it is greyed out, its tooltip says why. If an export fails, **Show jobs** under it shows why.
 
 ## Keys \{#keys}
 
 | Key | What it does |
 | --- | --- |
-| Ctrl+E (Cmd+E) | Shows Export, with its button ready |
-| Return | On the button, exports |
 | Ctrl+Return (Cmd+Return) | Anywhere in the tool, exports |
-| Esc | Gives the focus back to where it was before Ctrl+E |
-| Ctrl+Shift+E (Cmd+Shift+E) | [Export Again](#export-again) |
-
-## Variables \{#variables}
-
-A variable in the path is written `$(NAME)` and becomes a value of each photo. The common ones:
-
-| Variable | Becomes |
-| --- | --- |
-| `$(FILE_NAME)` | The raw's name without its extension: `DSC3697` |
-| `$(FILE_FOLDER)` | The folder that holds the raw |
-| `$(FILE_EXTENSION)` | The raw's extension: `NEF` |
-| `$(ROLL.NAME)` | The name of the raw's folder |
-| `$(SEQUENCE)` | The photo's number in the export, in 4 digits from `0001`; `$(SEQUENCE[2,1])` gives 2 digits from 1 |
-| `$(EXIF.YEAR)`, `$(EXIF.MONTH)`, `$(EXIF.DAY)` | The date the photo was taken |
-| `$(YEAR)`, `$(MONTH)`, `$(DAY)` | The date the export starts |
-| `$(EXIF.MAKER)`, `$(EXIF.MODEL)`, `$(EXIF.LENS)` | The camera's maker and model, and the lens |
-| `$(TITLE)` | The photo's Title, from the Metadata tool |
-| `$(FOLDER.PICTURES)`, `$(FOLDER.DESKTOP)`, `$(FOLDER.HOME)` | Your Pictures, Desktop and home folders |
-
-`$(FILE.NAME)` and `$(FILE_NAME)` are the same; the list of variables shows the first. For example, `$(FOLDER.PICTURES)/$(EXIF.YEAR)/$(EXIF.YEAR)-$(EXIF.MONTH)-$(EXIF.DAY)_$(FILE_NAME)` puts each photo in a folder for its year, named by the date it was taken.
-
-- When you export several photos and the path has no variable to tell them apart, Apertrust adds `_$(SEQUENCE)` so that none overwrites another, and the path's tooltip says so.
-- Variables with no value yet, such as ratings, colour labels and tags, become nothing. The path's tooltip names them, and the export still goes ahead.
+| Ctrl+Shift+E (Cmd+Shift+E) | Export Again |
