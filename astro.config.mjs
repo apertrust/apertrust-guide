@@ -7,6 +7,7 @@ import { basename } from "node:path";
 // in package.json too.
 import { satteri } from "@astrojs/markdown-satteri";
 import headingIds from "./src/plugins/heading-ids.mjs";
+import keys from "./src/plugins/keys.mjs";
 
 // Each version of the Guide is built on a base of its own (tools/build-site.sh):
 // /development/ from main, /X.Y/ from release-X.Y. A plain `npm run build` or
@@ -40,8 +41,10 @@ export default defineConfig({
   site: "https://guide.apertrust.org",
   base,
   trailingSlash: "always",
-  // A heading's fixed id, `## Exposure {#exposure}` (src/plugins/heading-ids.mjs).
-  markdown: { processor: satteri({ hastPlugins: [headingIds] }) },
+  // A heading's fixed id, `## Exposure {#exposure}` (src/plugins/heading-ids.mjs), and keys
+  // as keycaps, `<kbd>Mod+Shift+B</kbd>` (src/plugins/keys.mjs), which needs a Markdown
+  // page's HTML read as elements.
+  markdown: { processor: satteri({ hastPlugins: [headingIds, keys], features: { rawHtml: true } }) },
   integrations: [
     starlight({
       title: {
@@ -50,6 +53,15 @@ export default defineConfig({
         pl: "Przewodnik Apertrust",
       },
       favicon: "/favicon.svg",
+      // A Mac reader sees a Mac's keys (src/plugins/keys.mjs), marked before the page is
+      // drawn so the keys never change under the reader's eyes.
+      head: [
+        {
+          tag: "script",
+          content:
+            "if (/Mac|iPhone|iPad/.test(navigator.userAgentData?.platform ?? navigator.platform ?? '')) document.documentElement.dataset.keys = 'mac';",
+        },
+      ],
       // The website's look (src/styles/theme.css), its fonts served from the Guide itself.
       customCss: [
         "@fontsource-variable/fraunces/full.css",

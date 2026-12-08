@@ -244,6 +244,17 @@ An `.mdx` page, which reads `{…}` as an expression, writes it `## Exposure \{#
 
 Starlight otherwise makes a heading's id from its words, so a translated page's ids differ from the English page's and an anchor such as `tools-panel#hidden-tools` finds nothing in Ukrainian or Polish. `src/plugins/heading-ids.mjs`, a plugin of Astro's Markdown processor, gives a heading its `{#id}` and drops it from the words; `npm run heading-ids`, in CI after the build, fails on a malformed id, where a translation lacks a fixed id its English page has, and where two headings of a built page share an id, fixed or made from their words. It also lets Help on a single control or setting land on its heading later.
 
+## Keys
+
+A page writes a shortcut once, in a `<kbd>`, by its keys' names joined by `+`: `<kbd>Mod+Shift+B</kbd>`. `src/plugins/keys.mjs` turns it into a keycap for each key, and the reader sees their own computer's: Ctrl + Shift + B on Windows and Linux, ⇧⌘B on a Mac.
+
+- `Mod` is Ctrl, or ⌘ on a Mac: the key most shortcuts use. `Ctrl` is the Control key on every computer, ⌃ on a Mac.
+- The other modifiers are `Alt` (⌥ on a Mac), `Shift`, and `Fine`, the finer step's: Ctrl, or ⌥ on a Mac. The rest are `Esc`, `Fn`, `Tab`, `Space`, `Return`, `Backspace`, `Delete`, `Home`, `End`, `PageUp`, `PageDown`, `Up`, `Down`, `Left`, `Right`, `Plus`, `Minus`, a capital letter, a digit and `F1` to `F12`. Any other name fails the build.
+- Where a Mac's shortcut is another, `mac` gives it, and each reader sees only their own: `<kbd mac="Ctrl+Mod+F">F11</kbd>`.
+- A gesture keeps its words outside: `<kbd>Shift</kbd>-click`, `<kbd>Mod</kbd>+scroll`. A range is two shortcuts: `<kbd>Mod+1</kbd> to <kbd>Mod+5</kbd>`.
+- No page says "Cmd on a Mac", and a keys table has no Mac column: the keycaps show the Mac's keys to a Mac reader.
+- A translation keeps the `<kbd>` as it is.
+
 ## Order of work
 
 1. **The structure:** the tools intro at `tools`; Exposure's page and the how-to with `tab` and `goal`; the Tools and How-to's groups by `tab` and `goal`. The app's group is built, with `tools-panel`, which claims `workspaces`.
