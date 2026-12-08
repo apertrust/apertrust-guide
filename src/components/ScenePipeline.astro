@@ -1,0 +1,152 @@
+---
+// The way a photo goes through Apertrust, drawn by the page so its words are the page's
+// and a translated page passes its own: the steps on the scene's light, the tone mapper,
+// then the steps on the screen's picture, top to bottom, each band named.
+//
+//   import ScenePipeline from "../../../../components/ScenePipeline.astro";
+//   <ScenePipeline
+//     scene={{ name: "Scene-referred", note: "linear light, no ceiling", steps: [{ title: "Raw file", text: "…" }] }}
+//     toneMapper={{ title: "Tone mapper: AgX", text: "…" }}
+//     display={{ name: "Display-referred", note: "black to the screen's white", steps: [ … ] }}
+//     caption="…"
+//   />
+interface Step {
+  title: string;
+  text: string;
+}
+
+interface Band {
+  name: string;
+  note: string;
+  steps: Step[];
+}
+
+interface Props {
+  scene: Band;
+  toneMapper: Step;
+  display: Band;
+  caption?: string;
+}
+
+const { scene, toneMapper, display, caption } = Astro.props;
+---
+
+<figure class="guide-screenshot guide-pipeline not-content">
+  <ol>
+    <li class="guide-pipeline-band">
+      <p><b>{scene.name}</b> · {scene.note}</p>
+      <ol>
+        {
+          scene.steps.map((step) => (
+            <li class="guide-pipeline-step">
+              <b>{step.title}</b>
+              <span>{step.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </li>
+    <li class="guide-pipeline-step guide-pipeline-tone">
+      <b>{toneMapper.title}</b>
+      <span>{toneMapper.text}</span>
+    </li>
+    <li class="guide-pipeline-band">
+      <p><b>{display.name}</b> · {display.note}</p>
+      <ol>
+        {
+          display.steps.map((step) => (
+            <li class="guide-pipeline-step">
+              <b>{step.title}</b>
+              <span>{step.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </li>
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .guide-pipeline ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+  }
+  .guide-pipeline li {
+    margin: 0;
+    position: relative;
+  }
+  /* An arrow down from each step and band to the next. */
+  .guide-pipeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 2rem;
+    bottom: -1.5rem;
+    width: 2px;
+    height: 1.25rem;
+    background: var(--sl-color-gray-4);
+  }
+  .guide-pipeline li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: calc(2rem - 5px);
+    bottom: -1.5rem;
+    border: 6px solid transparent;
+    border-top-color: var(--sl-color-gray-4);
+    border-bottom-width: 0;
+    z-index: 1;
+  }
+  .guide-pipeline-band {
+    background: var(--sl-color-bg-sidebar);
+    border-radius: 12px;
+    padding: 0.75rem;
+  }
+  .guide-pipeline-band > p {
+    margin: 0 0 0.6rem 0.25rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+  .guide-pipeline-band ol {
+    gap: 1.5rem;
+  }
+  .guide-pipeline-band li:not(:last-child)::after,
+  .guide-pipeline-band li:not(:last-child)::before {
+    bottom: -1.375rem;
+  }
+  .guide-pipeline-band li:not(:last-child)::after {
+    height: 1.125rem;
+  }
+  .guide-pipeline-step {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: var(--guide-current);
+    color: var(--sl-color-text);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .guide-pipeline-step b {
+    color: var(--sl-color-white);
+  }
+  .guide-pipeline-tone {
+    background: var(--guide-tip-bg);
+    color: var(--guide-tip-text);
+  }
+  .guide-pipeline-tone b {
+    color: var(--guide-tip-text);
+  }
+  @media (max-width: 30rem) {
+    .guide-pipeline-step {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

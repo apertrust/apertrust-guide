@@ -1,0 +1,151 @@
+---
+// What a tone mapper does, drawn by the page so its words are the page's and a translated
+// page passes its own: the scene's tall range of light at the left narrowed onto the
+// screen's shorter one at the right. White relative exposure meets the screen's white,
+// middle grey stays where it is, Black relative exposure meets black, and the light past
+// either end, dashed, ends at white or black.
+//
+//   import ToneMapperRange from "../../../../components/ToneMapperRange.astro";
+//   <ToneMapperRange scene="The scene" screen="The screen" brighter="Brighter than the screen"
+//     darker="Darker than the screen" whiteExposure="White relative exposure" middleGrey="Middle grey"
+//     blackExposure="Black relative exposure" white="White" black="Black" caption="…" />
+//
+// Every height is a percent of the scene's bar: White relative exposure at 18.75%, middle
+// grey at 56.25%, Black relative exposure at 87.5%; the screen's bar from 29.17% to 83.33%.
+interface Props {
+  scene: string;
+  screen: string;
+  brighter: string;
+  darker: string;
+  whiteExposure: string;
+  middleGrey: string;
+  blackExposure: string;
+  white: string;
+  black: string;
+  caption?: string;
+}
+
+const { scene, screen, brighter, darker, whiteExposure, middleGrey, blackExposure, white, black, caption } =
+  Astro.props;
+---
+
+<figure class="guide-screenshot guide-range not-content">
+  <div class="guide-range-drawing">
+    <div class="guide-range-labels guide-range-left">
+      <span class="guide-range-hand" style="top: 4%">{brighter}</span>
+      <span class="guide-range-mark" style="top: 18.75%">{whiteExposure}</span>
+      <span style="top: 56.25%">{middleGrey}</span>
+      <span class="guide-range-mark" style="top: 87.5%">{blackExposure}</span>
+      <span class="guide-range-hand" style="top: 97%">{darker}</span>
+    </div>
+    <div class="guide-range-column">
+      <span class="guide-range-heading" style="top: 0">{scene}</span>
+      <div class="guide-range-bar guide-range-scene"></div>
+    </div>
+    <svg class="guide-range-funnel" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,18.75 100,29.17 100,83.33 0,87.5"></polygon>
+      <line x1="0" y1="18.75" x2="100" y2="29.17"></line>
+      <line x1="0" y1="56.25" x2="100" y2="56.25"></line>
+      <line x1="0" y1="87.5" x2="100" y2="83.33"></line>
+      <line class="guide-range-past" x1="0" y1="1" x2="100" y2="29.17"></line>
+      <line class="guide-range-past" x1="0" y1="99" x2="100" y2="83.33"></line>
+    </svg>
+    <div class="guide-range-column">
+      <span class="guide-range-heading" style="top: 29.17%">{screen}</span>
+      <div class="guide-range-bar guide-range-screen"></div>
+    </div>
+    <div class="guide-range-labels guide-range-right">
+      <span style="top: 29.17%">{white}</span>
+      <span style="top: 56.25%">{middleGrey}</span>
+      <span style="top: 83.33%">{black}</span>
+    </div>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .guide-range-drawing {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) 2.5rem minmax(3rem, 1fr) 2.5rem minmax(0, 0.8fr);
+    height: 20rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    color: var(--sl-color-text);
+  }
+  .guide-range-labels,
+  .guide-range-column {
+    position: relative;
+  }
+  .guide-range-labels span {
+    position: absolute;
+    transform: translateY(-50%);
+  }
+  .guide-range-left span {
+    right: 0.75rem;
+    left: 0;
+    text-align: right;
+  }
+  .guide-range-right span {
+    left: 0.75rem;
+    right: 0;
+  }
+  .guide-range-mark {
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+  .guide-range-hand {
+    font-family: var(--guide-font-hand);
+    font-size: 1.3rem;
+    line-height: 1;
+    color: var(--sl-color-text-accent);
+  }
+  .guide-range-heading {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, calc(-100% - 0.4rem));
+    white-space: nowrap;
+    font-family: var(--sl-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+  }
+  .guide-range-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--sl-color-gray-5);
+  }
+  .guide-range-scene {
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(#fff 0%, #fff 18.75%, #767676 56.25%, #050505 87.5%, #050505 100%);
+  }
+  .guide-range-screen {
+    top: 29.17%;
+    bottom: 16.67%;
+    background: linear-gradient(#fff 0%, #767676 50%, #050505 100%);
+  }
+  .guide-range-funnel {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .guide-range-funnel polygon {
+    fill: var(--guide-mark);
+    opacity: 0.16;
+  }
+  .guide-range-funnel line {
+    stroke: var(--guide-mark);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+  .guide-range-funnel .guide-range-past {
+    stroke: var(--sl-color-gray-4);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+  }
+</style>
