@@ -24,16 +24,16 @@ const group = (label, translations, directory) => {
   return pages ? [{ label, translations, items: [{ autogenerate: { directory } }] }] : [];
 };
 
-// The pages of the app's places, in this order, those written yet: each lives at the
-// Help topic the app opens, `browser` or `tools-panel` at the top of the pages, so the
-// group lists them by name. Settings is `settings/index`, with a page for each of the
+// The pages of the app's places, in this order, those written yet: the window as a whole
+// first, then its parts. Each lives at the Help topic the app opens, `the-window` or
+// `tools-panel` at the top of the pages, so the group lists them by name. Settings is `settings/index`, with a page for each of the
 // Settings window's pages beside it, `settings/storage`. Read once as the config loads:
 // `npm run dev` shows a new one after a restart.
 const place = (path) =>
   [".md", ".mdx", "/index.md", "/index.mdx"].some((ending) =>
     existsSync(new URL(`./src/content/docs/en/${path}${ending}`, import.meta.url)),
   );
-const places = ["browser", "viewer", "toolbar", "tools-panel", "import"].filter(place);
+const places = ["the-window", "browser", "viewer", "toolbar", "tools-panel", "import"].filter(place);
 const settings = place("settings") ? [{ autogenerate: { directory: "settings" } }] : [];
 
 export default defineConfig({
