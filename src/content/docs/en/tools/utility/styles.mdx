@@ -1,0 +1,161 @@
+---
+title: Styles
+description: Give a photo a look in one click, and keep your own looks to use again.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import shot from "./styles.png";
+
+A style is a saved look: the values of one or more tools, under a name. Applying one sets those tools on the photo in one step, and you can keep editing from there. Apertrust comes with a few styles, and you can save your own from any edit.
+
+Styles sits in the Photos tab, between Metadata and Export; the Essentials workspace hides it. It edits nothing of its own: it lists the styles applied to the photo, then every style you can apply.
+
+<Screenshot
+  src={shot}
+  alt="The Styles tool in the Photos tab: its header with ⋯; Natural colour listed as applied to the photo; the Find style field; Custom Styles, which says No styles yet.; and Built-in Styles with the Black and white folder, Lomo, Natural colour with a tick before it, Open shadows and highlights, Punchy and Vibrant colour."
+  caption="Styles, with Natural colour applied to the photo"
+  areas={[
+    { label: "1", x: 87.4, y: 0.6, w: 11.6, h: 8.1, tag: { x: 82, y: 4.6 } },
+    { label: "2", x: 0, y: 10, w: 50, h: 8, tag: { x: 56, y: 14 } },
+    { label: "3", x: 2.9, y: 24.3, w: 92.9, h: 8.1, tag: { x: 80, y: 28.4 } },
+    { label: "4", x: 0, y: 33, w: 100, h: 15.4, tag: { x: 60, y: 40.6 } },
+    { label: "5", x: 0, y: 48.3, w: 100, h: 51.1, tag: { x: 60, y: 51.1 } },
+    { label: "6", x: 4, y: 68.9, w: 44.5, h: 8, tag: { x: 55, y: 72.9 } },
+  ]}
+/>
+
+## At a glance \{#at-a-glance}
+
+The numbers match the picture:
+
+1. **⋯**, the tool's options: Create a Style…, Mode, then the items that arrange the tool, and Help.
+2. **The styles applied** to the photo, the newest first. Click one for **Clear**.
+3. **Find style** narrows the list to the styles whose names hold what you type.
+4. **Custom Styles**, the styles you have made. Until you make one, it says "No styles yet."
+5. **Built-in Styles**, the styles that come with Apertrust.
+6. **A tick** marks a style applied to the photo.
+
+## When to reach for it \{#when}
+
+Use a style to start an edit from a look you like, or to give a series of photos the same look. Save a style when you have built a look you want to use again.
+
+A style changes only the tools it holds. Each built-in style sets one tool, and a style you create leaves out tools such as White balance and Exposure unless you check them, since their values usually belong to one photo.
+
+## Apply a style \{#apply}
+
+1. Open the photo.
+2. In the Photos tab, open Styles.
+3. Rest the pointer on a style to see which tools it sets.
+4. Click the style.
+
+The style's tools change, and the style goes to the top of the list of styles applied, with a tick by its name. **Undo** takes the whole style back in one go.
+
+In Append mode, the default, a second style adds its tools over the first ([Append or Replace](#mode)). A style already applied moves back to the top of the list when you apply it again.
+
+A style is greyed out while no photo is open, and while the photo is open for viewing only. Its tooltip says why. A style made by a newer Apertrust is greyed out too, and says so.
+
+### On several photos \{#several-photos}
+
+1. In the Browser, select the photos.
+2. Click a style. Its tooltip says how many photos it will change, such as "Apply to 12 photos".
+
+The photo in the Viewer changes at once, and the others follow in the background. A notice near the foot of the photo then says how many photos changed, and names the first photo it skipped and why, such as a photo open for viewing only. **Undo** takes the style off every photo in one go.
+
+The list of styles applied, and its Clear, belong to the photo in the Viewer alone.
+
+## Find a style \{#find}
+
+1. Click **Find style** and type part of a style's name. Case doesn't matter.
+2. The list shows only the styles that match, with their folders open.
+3. Press Return to apply the first one shown, or ↓ to move into the list.
+4. Press Esc, or click ✕ at the end of the field, to show every style again.
+
+## Take a style off \{#clear}
+
+1. Click the style in the list of styles applied at the top of Styles, or right-click it in Custom Styles or Built-in Styles.
+2. Choose **Clear**.
+
+Clear puts back each tool the style set, as it was before. A tool you have changed since keeps your change. The style leaves the list.
+
+## Create a style \{#create}
+
+1. Edit a photo until it has the look you want.
+2. Choose **Create a Style…** in Styles' ⋯. **Edit › Save Edit as Style…** and History's ⋯ open the same dialog.
+3. Type a **Name**, and a **Description** if you like.
+4. Under **Tools**, check the tools the style should set. The tools that make a look start checked. The others, such as White balance and Exposure, start unchecked, and their tooltip says "Usually belongs to one photo".
+5. Click **Create**.
+
+The style shows under Custom Styles, and the Viewer says so: Style “Warm film” created. Creating a style doesn't change the photo, so it adds no step to its history.
+
+Create a Style… is greyed out until the photo's edit has changed at least one tool. The dialog refuses a name another style has, a built-in style's too, and says why under the field.
+
+The style is saved as a file in the `styles` folder of Apertrust's user data folder, one `.apstyle` file a style.
+
+### Folders of styles \{#folders}
+
+A `|` in a style's name puts it in a folder: "Film|Warm film" is Warm film, in the Film folder of Custom Styles. Built-in Styles keeps its three black-and-white styles in the Black and white folder.
+
+Click a folder, or press ← and →, to open and close it. Each folder lists its folders first, then its styles, by name.
+
+## Manage your styles \{#manage}
+
+Right-click a style, or press Shift+F10 or the menu key with it focused, for its menu. It starts with **Apply**, or **Clear** for a style applied, then:
+
+- **Rename Style…** gives one of your styles a new name. F2 does the same.
+- **Delete Style…** removes one of your styles, after asking. Delete or Backspace does the same.
+- **Copy to Custom Styles…**, on a built-in style, makes a copy of it among your own, named such as "Lomo copy". Built-in styles can't be renamed or deleted, but the copy can.
+
+Renaming or deleting a style doesn't change the photos it is applied to.
+
+## Append or Replace \{#mode}
+
+**Mode** in Styles' ⋯ chooses what a click on a style does to the edit:
+
+- **Append**, the default: the style sets its tools, and the rest of the edit stays as it is.
+- **Replace**: the edit is reset first, then the style sets its tools, so the photo shows the style alone.
+
+The mode stays chosen until you change it.
+
+## Styles in the photo's history \{#history}
+
+Each tool a style sets is a step in the photo's [History](../history/), with the Style tag and a note naming the style, such as "Style Natural colour". The steps of one style share a group, which **Undo** and **Redo** move whole. In Replace mode a Reset step comes first.
+
+Clearing a style adds steps too, named such as "Clear Natural colour". **Compress History** keeps the list of styles applied on one step of its own, "Styles applied".
+
+The list of styles applied moves with the history: undo a style, or go back to a step before it, and it leaves the list.
+
+## Built-in styles \{#built-in}
+
+Each built-in style sets one tool, with the values of one of darktable's presets.
+
+| Style | What it does | Tool it sets |
+| --- | --- | --- |
+| Black and white › Black and white | Black and white from the photo's luminance | Colour calibration |
+| Black and white › HP5+ | Black and white after the ILFORD HP5+ film | Colour calibration |
+| Black and white › Acros 100 | Black and white after the Fuji Acros 100 film | Colour calibration |
+| Lomo | Darkens the edges, for an old toy camera's look | Vignetting |
+| Natural colour | A little more colour, less in the highlights, kind to skin | Colour balance RGB |
+| Open shadows and highlights | Brightens the shadows and darkens the highlights | Tone equalizer |
+| Punchy | More contrast and more saturated colour | AgX |
+| Vibrant colour | More colour, most of all in the shadows | Colour balance RGB |
+
+## Keys \{#keys}
+
+| Action | Keys |
+| --- | --- |
+| Apply the first style Find style shows | Return |
+| Move from Find style into the list | ↓ |
+| Clear Find style | Esc |
+| Open or close a folder | ← and → |
+| A style's menu | Shift+F10, or the menu key |
+| Rename one of your styles | F2 |
+| Delete one of your styles | Delete or Backspace |
+
+## Not yet \{#not-yet}
+
+**Import Style…** and **Export Style…** are in ⋯, greyed out: they come in a later version. So do a preview of a style as the pointer rests on it, and editing a style once it is made.
+
+## See also \{#see-also}
+
+- [Tools panel](../../../tools-panel/): the Photos tab, and how to arrange its tools.
+- [History](../history/): every step of the photo's edit, a style's among them.
