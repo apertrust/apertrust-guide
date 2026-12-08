@@ -1,0 +1,47 @@
+---
+// The pages of one folder of the Guide, each a link with its description, as a folder's
+// own page lists them: `tools/processing/index.mdx` lists the processing tools' pages.
+// Only the folder's own pages, not those of the folders inside it, sorted by title. The
+// English pages decide which there are, since every page is written in English first;
+// a page in this language gives its own title and description where it has one, and
+// the link stays in this language, where Starlight shows the English page until then.
+//
+//   import PageList from "../../../../../components/PageList.astro";
+//   <PageList directory="tools/processing" />
+import { getCollection } from "astro:content";
+
+interface Props {
+  directory: string;
+}
+
+const { directory } = Astro.props;
+const locale = Astro.locals.starlightRoute.locale ?? "en";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const childOf = (id: string, language: string) => {
+  const prefix = `${language}/${directory}/`;
+  return id.startsWith(prefix) && !id.slice(prefix.length).includes("/");
+};
+
+const english = await getCollection("docs", (entry) => childOf(entry.id, "en"));
+const own = new Map(
+  (await getCollection("docs", (entry) => childOf(entry.id, locale))).map((entry) => [entry.id, entry]),
+);
+const pages = english
+  .map((entry) => {
+    const page = entry.id.slice("en/".length);
+    const shown = own.get(`${locale}/${page}`) ?? entry;
+    return { href: `${base}/${locale}/${page}/`, title: shown.data.title, description: shown.data.description };
+  })
+  .sort((a, b) => a.title.localeCompare(b.title, locale));
+---
+
+<ul class="guide-page-list">
+  {
+    pages.map((page) => (
+      <li>
+        <a href={page.href}>{page.title}</a>
+        {page.description && <span>: {page.description}</span>}
+      </li>
+    ))
+  }
+</ul>
