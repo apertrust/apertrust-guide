@@ -1,0 +1,118 @@
+---
+title: Collections
+description: Choose the folder whose photos the Browser shows.
+---
+
+import Screenshot from "../../../../../components/Screenshot.astro";
+import shot from "./collections.png";
+
+Collections chooses the photos the [Browser](../../../browser/) shows. It is the first tool in the Photos tab of the [Tools panel](../../../tools-panel/). At its top it says what is open, with your recent folders a click away. Under that, Folders shows the folder you opened as a tree, so you can move between its subfolders.
+
+Press **L**, or choose **View › Collections**, to show the Photos tab with Collections open.
+
+<Screenshot
+  src={shot}
+  alt="Collections in the Photos tab: its header with the Collections name and the ⋯ button; the top line with the box saying Folder: Apertrust Sample Photos, then the ＋ and Import buttons; under it the Folders group, its one row Apertrust Sample Photos, highlighted, with 15 at its end."
+  caption="Collections, with the sample photos open"
+  areas={[
+    { label: "1", x: 3.5, y: 34.1, w: 76.9, h: 13.3, tag: { x: 72, y: 40.7 } },
+    { label: "2", x: 82, y: 34.1, w: 5.7, h: 13.3, tag: { x: 84.8, y: 55 } },
+    { label: "3", x: 90.2, y: 34.1, w: 6.3, h: 13.3, tag: { x: 93.3, y: 55 } },
+    { label: "4", x: 2.4, y: 72.6, w: 95.6, h: 19.3, tag: { x: 77, y: 82.2 } },
+    { label: "5", x: 92.4, y: 9.3, w: 5.5, h: 12.2, tag: { x: 87, y: 15.6 } },
+  ]}
+/>
+
+## At a glance \{#at-a-glance}
+
+The numbers match the picture:
+
+1. **What is open**, here the sample photos' folder. Click it for your recent folders.
+2. **＋** opens a folder or photos.
+3. **Import…** copies new photos from a card or a folder.
+4. **The folder you opened**, at the top of Folders, with its 15 photos. It is highlighted because the Browser shows its photos.
+5. **⋯**, Collections' options.
+
+## When to reach for it \{#when}
+
+Use it to open a folder of photos, to go back to one you opened before, and to move between the subfolders of a shoot, such as a day's folders inside a trip's. The same choices are in the File menu, but Collections keeps them beside the Browser, with each folder's photo count.
+
+## Open a folder \{#open-a-folder}
+
+1. Click **＋** at the end of Collections' top line.
+2. Choose **Open Folder…**, then choose the folder in the dialog. Ctrl+Shift+O (Cmd+Shift+O on a Mac) does the same.
+
+The folder becomes the top of the tree in Folders, and the Browser shows its photos. Help › Get Sample Photos… opens the sample photos' folder, Apertrust Sample Photos, in the same way.
+
+## Go back to a recent folder \{#open-a-recent-folder}
+
+1. Click the box at the start of the top line, which says what is open, such as **Folder: Apertrust Sample Photos**.
+2. Choose a folder from the list.
+
+The list holds up to ten folders, newest first, with the one open checked. Rest the pointer on one to see where it is. It is the same list as **File › Open Recent**.
+
+## Show the photos of a subfolder \{#show-a-subfolder}
+
+1. In Folders, click the chevron beside a folder to show its subfolders, or select the folder and press →.
+2. Click a subfolder.
+
+The Browser shows the photos of the subfolder you chose. The tree stays as it is, still starting at the folder you opened, so you can go back up with a click.
+
+## Find a folder that has moved \{#find-a-moved-folder}
+
+A recent folder that is no longer where it was, or that could not be opened, is marked in the list: **Folder: Lisbon, not found**.
+
+1. Click the box on the top line, then point to the folder marked not found. Its first line says what went wrong.
+2. Choose **Locate…** and choose the folder where it is now. Apertrust opens it, and the list points to it from then on.
+
+Choose **Remove from the List** instead to forget it. Where the folder could not be opened, on a drive that was not connected for example, **Try Again** opens it again.
+
+## Open the folder of a photo opened on its own \{#open-this-folder}
+
+When you open raws with **File › Open…**, or drop them on the window, they open on their own, without their folder, and the top line shows the open photo's file name.
+
+1. In Folders, click **Open This Folder**, or choose it in Collections' ⋯.
+
+The photo's folder opens, with the photo still open in the Viewer.
+
+## The top line \{#top-line}
+
+### What is open \{#what-is-open}
+
+The box (1) names the folder you opened, the top of the tree: **Folder: 2026-10 Lisbon**. It keeps that name while you choose subfolders in the tree. A long name is shortened in its middle. While Apertrust reads a folder the box says **Reading 2026-10 Lisbon…**, and with nothing open it says **No folder open**. For photos opened on their own, it shows the open photo's file name.
+
+Click it to list your [recent folders](#open-a-recent-folder). After them, **Clear menu** empties the list, here and in File › Open Recent. With no recent folders, the list says **No recent folders**.
+
+### ＋ \{#plus}
+
+Click ＋ (2) for:
+
+- **New Library…** is greyed out. It comes in a later version.
+- **Open Folder…** (Ctrl+Shift+O, or Cmd+Shift+O on a Mac) opens a folder.
+- **Open…** (Ctrl+O, or Cmd+O on a Mac) opens one or more raws on their own, without their folder.
+
+### Import… \{#import}
+
+The last button on the top line (3) opens the Import sheet, to copy new photos from a card or a folder. It does what **Import…** on the Toolbar does, with the same key, Ctrl+I (Cmd+I on a Mac). A dot on it means a card with new photos is in, and its tooltip names the card and the number of new photos. While a dialog or a sheet is open, it is greyed out.
+
+## Folders \{#folders}
+
+Folders shows the folder you opened as a tree. That folder is at the top (4), with its subfolders under it, each level set further in. There is nothing above it: to open another folder, use the top line. Click **Folders** to close the group or open it again.
+
+Each row has a folder icon, the folder's name and its photo count. The counts appear as Apertrust looks through the subfolders, so a folder it has not reached yet shows no number. The folder whose photos the Browser shows is highlighted. Rest the pointer on a row to see the folder's path.
+
+- **Click a row** to show that folder's photos in the Browser.
+- **Click the chevron**, or press ← and → on a selected row, to hide or show a folder's subfolders. Apertrust remembers which folders you opened until you quit.
+- **Right-click a row**, or press the menu key or Shift+F10, for **Show in Finder** (**Show in Explorer** on Windows, **Show in Files** on Linux), which shows the folder in your file manager, and **Open**, which shows its photos as a click does.
+
+While Apertrust lists a folder's subfolders, **Reading…** shows under it. If it can't list them, on a network drive that has gone away for example, **Could not be read. Try Again** shows instead: click it to try again, or rest the pointer on it to see why.
+
+A folder with no raws of its own leaves the Browser empty, saying **No photos available**. Where it has subfolders, the Browser adds **Choose a subfolder in Collections.**
+
+### When you change folder \{#changing-folder}
+
+The photo in the Viewer is always one of the folder the Browser shows. When you change folder, Apertrust saves the edit of the photo that was open and closes it, then opens the photo you last had open in that folder. If there is none, the Viewer says **No photo selected** until you click a photo in the Browser.
+
+## Its options \{#options}
+
+Collections' ⋯ (5) holds **Show in Finder** (**Show in Explorer** on Windows, **Show in Files** on Linux), which shows the folder you opened in your file manager. For a photo opened on its own, **Open This Folder** comes first, and Show in Finder shows the photo in its folder. Then come the items that arrange the tool and **Help**, as in [every tool's ⋯](../../../tools-panel/#header).
