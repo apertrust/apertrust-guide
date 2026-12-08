@@ -15,4 +15,4 @@ A processing tool edits the photo, such as [Exposure](processing/exposure/), Whi
 
 A utility tool edits nothing of its own. Collections chooses the photos the Browser shows, Scopes draws the photo's tones and colours as graphs, History lists the steps of your edit, and Export saves the edited photo as a JPEG or PNG. Its header shows its icon where a processing tool has its switch.
 
-Each utility tool has its page under Utility tools in the sidebar.
+[Utility tools](utility/) lists their pages.
