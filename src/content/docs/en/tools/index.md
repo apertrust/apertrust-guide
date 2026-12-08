@@ -1,6 +1,8 @@
 ---
 title: Tools
 description: The two kinds of tools, and where each tool's page is.
+topics:
+  - concepts/two-kinds-of-tools
 ---
 
 Everything in the [Tools panel](../tools-panel/) is a tool. There are two kinds.
