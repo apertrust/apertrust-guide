@@ -4,17 +4,41 @@ description: The actions you use most, along the top of the window.
 ---
 
 import Screenshot from "../../../components/Screenshot.astro";
-import shot from "./toolbar.png";
+import start from "./toolbar-start.png";
+import end from "./toolbar-end.png";
 
 The Toolbar runs along the top of the window. It holds the actions you use most, the cursors that decide what a click on the photo does, and signs of work going on in the background. It is also the window's title bar: drag an empty part of it to move the window, or double-click it as you would a title bar.
 
 <Screenshot
-  src={shot}
-  alt="The Toolbar on Linux with a photo open: the menu button, Browser, Import, Export, Reset, Undo and Redo, the cursors, Guides, Copy edit and Apply edit, and the window's buttons."
-  caption="The Toolbar on Linux, as Apertrust first shows it"
+  src={start}
+  alt="The start of the Toolbar on Windows and Linux with a photo open: the menu button, Browser, Import, Export, Reset, Undo and a greyed-out Redo; then, after an empty stretch, the cursors in their sunken strip: Select, chosen and drawn in orange, Pan, Pick and Geometry, the last two with a small arrow."
+  caption="The start of the Toolbar on Windows and Linux, as Apertrust first shows it"
+  areas={[
+    { label: "1", x: 0.7, y: 19.4, w: 7.9, h: 61.3, tag: { x: 1.3, y: 22.6 } },
+    { label: "2", x: 9.8, y: 8.9, w: 9.0, h: 83.1, tag: { x: 10.6, y: 16.9 } },
+    { label: "3", x: 19.5, y: 8.9, w: 7.9, h: 83.1, tag: { x: 20.3, y: 16.9 } },
+    { label: "4", x: 28.1, y: 8.9, w: 7.6, h: 83.1, tag: { x: 29.0, y: 16.9 } },
+    { label: "5", x: 36.6, y: 8.9, w: 6.8, h: 83.1, tag: { x: 37.4, y: 16.9 } },
+    { label: "6", x: 44.1, y: 8.9, w: 13.7, h: 83.1, tag: { x: 45.0, y: 16.9 } },
+    { label: "7", x: 73.3, y: 14.5, w: 25.3, h: 70.2, tag: { x: 74.1, y: 22.6 } },
+  ]}
 />
 
-From left to right, as Apertrust first shows it:
+<Screenshot
+  src={end}
+  alt="The end of the Toolbar on Windows and Linux: Guides, Clipping with a small arrow, Copy edit, a greyed-out Apply edit, Learn, Tools, and the window's buttons, Minimise, Maximise and Close."
+  caption="The end of the Toolbar on Windows and Linux"
+  areas={[
+    { label: "8", x: 0.9, y: 8.9, w: 10.0, h: 83.1, tag: { x: 2.0, y: 16.9 } },
+    { label: "9", x: 12.1, y: 8.9, w: 11.4, h: 83.1, tag: { x: 13.2, y: 16.9 } },
+    { label: "10", x: 27.3, y: 8.9, w: 26.9, h: 83.1, tag: { x: 28.4, y: 16.9 } },
+    { label: "11", x: 55.2, y: 8.9, w: 8.1, h: 83.1, tag: { x: 54.9, y: 16.9 } },
+    { label: "12", x: 64.7, y: 8.9, w: 8.5, h: 83.1, tag: { x: 65.0, y: 16.9 } },
+    { label: "13", x: 76.8, y: 24.2, w: 20.6, h: 53.2, tag: { x: 77.8, y: 32.3 } },
+  ]}
+/>
+
+The numbers match the pictures. From left to right, as Apertrust first shows it:
 
 1. **Menu**, on Windows and Linux
 2. **Browser**
@@ -23,11 +47,14 @@ From left to right, as Apertrust first shows it:
 5. **Reset**
 6. **Undo** and **Redo**
 7. The cursors
-8. Jobs, while a job runs
-9. Save state, while a save is slow or has failed
-10. **Guides**
-11. **Copy edit** and **Apply edit**
-12. The window's buttons, on Windows and Linux
+8. **Guides**
+9. **Clipping**
+10. **Copy edit** and **Apply edit**
+11. **Learn**
+12. **Tools**
+13. The window's buttons, on Windows and Linux
+
+Two more show after the cursors only when there is something to report: [Jobs](#jobs), while a job runs, and the [save state](#save-state), while a save is slow or has failed.
 
 On a Mac the window's own buttons come first and there is no Menu button: the menus are in the Mac's menu bar.
 
@@ -78,9 +105,11 @@ The cursor decides what a click or a drag on the photo does. One is chosen at a 
 - **Select,** the default. A click or a drag on the photo itself does nothing, so the photo never moves by accident.
 - **Pan:** drag to move a zoomed photo. Hold A to pan with whatever cursor is chosen. Scrolling pans with every cursor too.
 - **Pick:** the pickers of White balance, [Exposure](../tools/processing/exposure/), Colour calibration and Colour balance RGB. Choosing one turns that tool's picker on, as the picker button in the tool does, and it picks at once from the area it last used; click a spot on the photo, or drag over an area, to pick again. Click the button again, or press Esc, to turn the picker off.
-- **Geometry:** Straighten, from Rotate and perspective. While it is chosen the photo shows uncropped. Drag on the photo to rotate it, or right-drag (Control-drag on a Mac) along a line that should be level or upright. In Original format, a drag inside the crop area moves the crop area instead.
+- **Geometry:** Crop, and Straighten from Rotate and perspective. Both show the whole photo, uncropped, while they are chosen.
+  - **Crop** opens Crop in the Tools panel and draws its frame over the photo. Drag a corner or an edge to resize the frame (hold Shift to keep its shape and centre), drag inside it to move it, or right-click to reset it. Press Enter, or double-click inside the frame, when you are done.
+  - **Straighten:** drag on the photo to rotate it, or right-drag (Control-drag on a Mac) along a line that should be level or upright. In Original format, a drag inside the crop area moves the crop area instead.
 
-The small arrow beside Pick opens its list: every picker, with its key where it has one, the one the button shows ticked. The button shows the picker last chosen, or the one that is on, however you turned it on.
+The small arrow beside Pick and Geometry opens that group's list: each of its cursors, with its key where it has one, the one the button shows ticked. The button shows the cursor last chosen from its list, or the picker that is on, however you turned it on.
 
 Esc goes back to Select from any cursor. The cursors are greyed out until a photo is open.
 
@@ -105,11 +134,33 @@ Right-click **Guides** to choose which guide it draws: Grid, Rules of thirds (th
 
 The same choices are in **View › Guides**.
 
+## Clipping \{#clipping}
+
+Turns the clipping warnings over the photo on or off. Red marks the highlights that clip, pixels with any colour channel at its maximum or above. Blue marks the shadows that clip, pixels with all three channels at black or below. The warnings show in the Viewer only, never in an export.
+
+The button looks pressed only while both warnings are on. The small arrow beside it opens its list, **Highlights** and **Shadows**, to turn either on or off alone. The toggles in the bottom corners of the Scopes graph do the same, and **View › Clipping Warnings** turns both on or off.
+
+Clipping is greyed out until a photo is open.
+
 ## Copy edit and Apply edit \{#copy-edit}
 
 **Copy edit** copies the edit of the photo you are working on. **Apply edit** applies it to every selected photo, in one step that **Undo** takes back.
 
 Apply edit's tooltip says which photo the edit was copied from and how many tools it holds.
+
+## Learn \{#learn}
+
+Opens a panel of links into this Guide: your first edit, common tasks such as making a photo brighter, a page for each part of the window, and the ideas behind editing in Apertrust. Click a link to open its page in your web browser. **Apertrust Guide**, at the foot of the panel, opens the Guide's start page.
+
+The first time, Apertrust asks before it opens your browser. Click **Learn** again, or press Esc, to close the panel. **Help › Apertrust Guide** opens the start page too.
+
+## Tools \{#tools}
+
+Hides or shows the Tools panel, to give the photo more room. Its icon shows the side the Tools panel sits on, and fills in while the panel shows.
+
+When you show it again, the Tools panel comes back as it was: the same tab, width and side. **View › Panels › Tools** does the same as the button, and a key or menu item that opens a tool, such as Ctrl+E for Export, shows the panel too. A Tools panel you hid stays hidden the next time Apertrust starts.
+
+In Touch mode, while the window is taller than wide, the Tools panel is a sheet along the bottom that always shows, and **Tools** is greyed out.
 
 ## The window's buttons \{#window-buttons}
 
@@ -136,10 +187,14 @@ The cursors, the jobs spinner, the save state and the Menu button stay on the To
 | Select | Esc | Esc |
 | Pan, while held | A | A |
 | White balance picker | K | K |
+| Crop | C | C |
 | Jobs window | Ctrl+Shift+J | Shift+Cmd+J |
 | Guides | G | G |
+| Clipping warnings | J | J |
 | Copy edit | Ctrl+Shift+C | Shift+Cmd+C |
 | Apply edit | Ctrl+Shift+V | Shift+Cmd+V |
+| Learn | none | none |
+| Tools | none | none |
 | Menu | F10 | none |
 
 F6 moves the keyboard focus from one part of the window to the next, the Toolbar among them; then Tab moves between its buttons. Shift+F10, or the Menu key, opens the right-click menu of the focused button.
@@ -168,7 +223,7 @@ To arrange the Toolbar:
 
 With the keyboard, ← and → choose an item, Alt+← and Alt+→ (Option on a Mac) move it, and Delete removes it.
 
-Removing the cursors, the jobs or the save state loses nothing you need: a cursor's key still works, and so does a picker's button in its tool; a failed job and a failed save still show.
+Removing the cursors, the jobs or the save state loses nothing you need: a cursor's key still works, and so does its button in its tool; a failed job and a failed save still show.
 
 ## See also \{#see-also}
 
