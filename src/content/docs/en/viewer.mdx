@@ -1,0 +1,167 @@
+---
+title: Viewer
+description: The photo you are working on, with its zoom and the line under it.
+---
+
+import Screenshot from "../../../components/Screenshot.astro";
+import shot from "./viewer.png";
+
+The Viewer fills the middle of the window and shows the photo you are working on. The photo is there for looking at: nothing is drawn over it unless you ask for it. Its controls sit on the viewer bar above it and on the line under it.
+
+<Screenshot
+  src={shot}
+  alt="The Viewer with the bread photo open. Along the top, the viewer bar: three toggle buttons, the layer menu reading Image with a plus button after it, and the zoom at the right reading Fit. In the middle, the photo of three loaves on a cooling rack beside pink kitchen scales. Under it, one line: the file name DSC3697.NEF at the left, the reject mark, five stars and five colour labels in the middle, and 1/60 s, f/2.8, 56 mm and ISO 250 at the right."
+  caption="The Viewer on Windows and Linux, as Apertrust first shows it"
+  areas={[
+    { label: "1", x: 0.6, y: 0, w: 12, h: 4.8, tag: { x: 6.4, y: 7.5 } },
+    { label: "2", x: 12.4, y: 0, w: 12.6, h: 4.8, tag: { x: 18.6, y: 7.5 } },
+    { label: "3", x: 93, y: 0, w: 7, h: 4.8, tag: { x: 96.4, y: 7.5 } },
+    { label: "4", x: 0.6, y: 14.1, w: 98.8, h: 72.5, tag: { x: 50, y: 12.6 } },
+    { label: "5", x: 0, y: 86.6, w: 12, h: 4.4, tag: { x: 6.1, y: 92.5 } },
+    { label: "6", x: 35.9, y: 86.6, w: 28.1, h: 4.4, tag: { x: 50, y: 92.5 } },
+    { label: "7", x: 78.4, y: 86.6, w: 21.6, h: 4.4, tag: { x: 89.1, y: 92.5 } },
+  ]}
+/>
+
+## At a glance \{#at-a-glance}
+
+The numbers match the picture:
+
+1. **The photo's toggles**, at the start of the viewer bar: Show all selected photos, Proof margin, and Before and after.
+2. **The layer menu** and **+**, for layers.
+3. **The zoom**, at the end of the viewer bar. It shows the scale the photo is at.
+4. **The photo.**
+5. **The file name.**
+6. **Reject, the rating and the colour labels.**
+7. **The exposure:** shutter speed, aperture, focal length and ISO.
+
+## The viewer bar \{#viewer-bar}
+
+The viewer bar runs along the top of the Viewer.
+
+**Proof margin** puts a wide margin of background round the photo, about an eighth of the Viewer's height or width, whichever is smaller. With the Medium [background](#background), that gives the photo the mid-grey surround often used to judge colour. Proof margin is off each time Apertrust starts.
+
+**Show all selected photos**, **Before and after**, the layer menu and **+** are greyed out in this version.
+
+The middle of the bar is usually empty. A few things appear there when they apply:
+
+- **Rendering…** shows when a photo or a zoomed view is still not ready a second after you asked for it.
+- While a colour picker is on, the bar says which picker it is and how to use it, such as "Exposure · Exposure" followed by "Click for a small area, or drag one."
+
+## Zoom \{#zoom}
+
+The zoom button at the end of the viewer bar shows the scale: **Fit**, **Fill**, **Small** or a percentage, such as **100%**. Click it for its menu:
+
+- **Small**, **Fit** and **Fill**
+- **50%**, **100%**, **200%**, **400%**, **800%** and **1600%**
+- **Zoom in** and **Zoom out**, to the next scale up or down
+
+**Fit** shows the whole photo. **Fill** fills the Viewer with the photo, and what does not fit is cut off at the edges until you move it into view. **Small** is half the size of Fit. Fit, Fill and Small follow the size of the Viewer as the window or a panel changes; a percentage stays as it is.
+
+At **100%** one pixel of the photo is one pixel of the screen, so you see exactly what a full-size export will be. Use it to check sharpness and noise. A percentage only reads 100% at exactly that scale: just under or over it reads 99% or 101%.
+
+Other ways to zoom:
+
+- **Z** goes to 100% at the point under the pointer, and from 100% back to Fit.
+- **Ctrl+=** and **Ctrl+−** zoom in and out a step; **Ctrl+0** goes back to Fit. On a Mac use Cmd.
+- **Ctrl+scroll** (Cmd+scroll on a Mac), or a pinch on a touchpad or a touch screen, zooms about the pointer. It settles on Fit, 100% or 200% when it comes close to one, and never zooms out past Fit.
+- **Middle-click** the photo to go to 100%, then 200%, then back to Fit.
+- **View › Zoom in**, **Zoom out**, **Zoom to fit** and **Zoom to 100%**.
+
+When you move to the next photo, the zoom and the part shown stay the same. To compare a burst of photos at 100%, zoom into one and press → to step through the others. Opening a folder or a photo from File, or dropping one on the window, starts at Fit.
+
+## Move around a zoomed photo \{#pan}
+
+While the photo is larger than the Viewer:
+
+- **Scroll** to move it up and down, and **Shift+scroll** to move it sideways. On a touchpad, scroll with two fingers in any direction.
+- **Drag** it with the Pan cursor, or hold **A** and drag with any cursor. The Select cursor, the default, does not move the photo when you drag. See [The cursors](../toolbar/#cursors).
+- **Alt** with the arrow keys (Option on a Mac) moves it a fifth of the view. Add **Shift** to move a whole view at a time. The arrow keys on their own go to the next or previous photo.
+
+The photo stops at its edges. While you zoom or move it, thin bars in the margin, under the photo and at its side, show which part of the photo you are looking at. They fade a second after you stop.
+
+## The line under the photo \{#caption}
+
+The line under the photo is as wide as the photo.
+
+- **The file name** is at its start. A lock and **View only** follow it when the photo is open for viewing only, for example because a newer version of Apertrust wrote its edit. Its tooltip says why.
+- **Reject, the rating and the colour labels** are in the middle. Click a star to rate the photo; click the highlighted star again to clear the rating. Click the reject mark to reject the photo, and click it again to clear the reject. A rejected photo keeps its stars, dimmed, and they come back when you clear the reject. Each of the five colour labels, red, yellow, green, blue and purple, turns on and off by itself.
+- **The exposure** is at its end: shutter speed, aperture, focal length and ISO, as the camera recorded them. Values the camera did not record are left out.
+
+The rating, the reject and the labels are saved with the photo as you set them. History does not list them, but **Undo** takes them back.
+
+With several photos selected in the Browser, the line shows the photo you are working on, and the reject mark, a star or a label sets every selected photo. Their tooltips say how many photos they act on.
+
+| To | Press |
+| --- | --- |
+| Rate 1 to 5 stars | 1 to 5 |
+| Clear the rating | 0 |
+| Reject, or clear the reject | R |
+| Red, yellow, green, blue or purple label | F1 to F5 |
+
+In a narrow window the line gives up its parts one at a time: first the exposure values, from ISO back to the shutter speed, then the labels become dots for those that are on, the stars become one star and a number, and the file name is shortened in its middle.
+
+## Guides and clipping warnings \{#overlays}
+
+Two things can be drawn over the photo, each turned on from the Toolbar:
+
+- **Guides** draws guide lines, such as the rule of thirds, to help you frame the photo. Press G, or choose one in **View › Guides**. See [Guides](../toolbar/#guides).
+- **Clipping** on the Toolbar, **View › Clipping warnings** or J turns on the clipping warnings. In the dark theme, pixels that are clipped to white show in red, and pixels clipped to black in blue. The arrow beside the Toolbar button opens a list where you can turn on highlights or shadows alone.
+
+Both follow the zoom, and both are greyed out until a photo is open.
+
+## Background \{#background}
+
+The background round the photo is one of six neutral greys: Black, Very dark, Dark, Medium, Light and White. Right-click the background, anywhere in the Viewer but the photo, or choose **View › Background**. The default follows the theme: Dark in the dark theme. The choice applies to every photo.
+
+## The photo's menu \{#photo-menu}
+
+Right-click the photo (Control-click on a Mac) for its menu:
+
+- **Reset**: puts the edit back to how it is on a new photo
+- **Rating ▸** and **Colour Label ▸**
+- **Export…**
+- **Background ▸**
+- **Orientation ▸**: Rotate 90° anticlockwise, Rotate 90° clockwise, Flip horizontally and Flip vertically
+
+An item that can't run is left out. On a photo open for viewing only it holds Export… and Background ▸. While a colour picker is on, a right-click on the photo resets the picker's area instead of opening the menu.
+
+## While a photo opens \{#opening}
+
+When you choose a photo, the Viewer first shows its thumbnail, then the photo once it is ready, and the tools in the Tools panel take its values. If a photo can't be opened, the Viewer says why and the Browser marks its thumbnail.
+
+## With no photo open \{#no-photo}
+
+With no photo chosen, the Viewer says **No photo selected**, and the viewer bar and the line under the photo are empty or greyed out. Click a thumbnail in the Browser to open a photo.
+
+## Keys \{#keys}
+
+| Action | Windows and Linux | Mac |
+| --- | --- | --- |
+| Zoom to 100%, or back to Fit | Z | Z |
+| Zoom to fit | Ctrl+0 | Cmd+0 |
+| Zoom in | Ctrl+= | Cmd+= |
+| Zoom out | Ctrl+− | Cmd+− |
+| Pan, while held | A | A |
+| Move the view | Alt+arrow | Option+arrow |
+| Move the view a screen | Alt+Shift+arrow | Option+Shift+arrow |
+| Next photo | → or Space | → or Space |
+| Previous photo | ← or Backspace | ← or Backspace |
+| Guides | G | G |
+| Clipping warnings | J | J |
+
+F6 moves the keyboard focus from one part of the window to the next, the viewer bar among them; then Tab moves between its buttons and on to the line under the photo.
+
+## In Touch mode \{#touch-mode}
+
+The viewer bar is taller, and its buttons are larger and easier to press with a finger.
+
+- Pinch with two fingers to zoom. Move the two fingers to move a zoomed photo, whatever cursor is chosen.
+- Double-tap the photo with the Select or Pan cursor to go to 100%, then 200%, then back to Fit, as a middle-click does.
+- A swipe on the photo at Fit does not change the photo.
+- With the Select cursor, a long press on the photo opens its menu, as a right-click does. While a colour picker is on, a long press resets the picker's area.
+
+## See also \{#see-also}
+
+- [The window](../the-window/): the Viewer among the window's other parts.
+- [Toolbar](../toolbar/): the cursors, Guides and Clipping.
