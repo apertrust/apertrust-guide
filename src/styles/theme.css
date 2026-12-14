@@ -7,7 +7,7 @@
  * [data-theme='light']; these rules sit outside its cascade layers, so they win.
  *
  * Type: Fraunces for reading, DM Mono for navigation and labels, Caveat for the
- * handwritten Tip. Fraunces and DM Mono have no Cyrillic, so Literata and IBM Plex Mono
+ * handwritten Tip. Fraunces and DM Mono have no Cyrillic, so Roboto Serif and IBM Plex Mono
  * follow them in the stacks: the browser takes from them only what the first lacks.
  */
 
@@ -61,7 +61,7 @@
 	--guide-button-bg: #f4eee2;
 	--guide-button-text: #171411;
 
-	--sl-font: 'Fraunces Variable', 'Literata Variable', Georgia, serif;
+	--sl-font: 'Fraunces Variable', 'Roboto Serif Variable', Georgia, serif;
 	--sl-font-mono: 'DM Mono', 'IBM Plex Mono', ui-monospace, monospace;
 	--guide-font-hand: 'Caveat', cursive;
 
