@@ -76,11 +76,13 @@ export default defineConfig({
         "apertrust-org/src/styles/tokens.css",
         "./src/styles/theme.css",
       ],
-      // The website's header above the Guide's own row (src/components/Header.astro), and
-      // the website's theme, switched by the header's button and shared with the website
-      // (ThemeProvider.astro), in place of Starlight's theme select.
+      // The website's header above the Guide's own row (src/components/Header.astro), its
+      // footer under the page (src/components/PageFrame.astro), and the website's theme,
+      // switched by the header's button and shared with the website (ThemeProvider.astro),
+      // in place of Starlight's theme select.
       components: {
         Header: "./src/components/Header.astro",
+        PageFrame: "./src/components/PageFrame.astro",
         ThemeProvider: "./src/components/ThemeProvider.astro",
         ThemeSelect: "./src/components/ThemeSelect.astro",
       },

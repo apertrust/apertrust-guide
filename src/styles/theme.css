@@ -59,9 +59,9 @@
 	--guide-callout: #f2c230;
 	--guide-callout-text: #171411;
 
-	/* The website's header (from apertrust-org) draws in the website's tokens,
+	/* The website's header and footer (from apertrust-org) draw in the website's tokens,
 	   its tokens.css, loaded before this file and switched by the same data-theme; only
-	   its monospace is the Guide's, with its Cyrillic. */
+	   their monospace is the Guide's, with its Cyrillic. */
 	--mono: var(--sl-font-mono);
 
 	--sl-font: 'Fraunces Variable', 'Roboto Serif Variable', Georgia, serif;
@@ -169,6 +169,44 @@ body {
 	}
 	.main-frame {
 		padding-inline-end: calc(var(--guide-inset) - var(--sl-sidebar-pad-x));
+	}
+}
+
+/* The website's footer under the page (src/components/PageFrame.astro), at the window's
+   foot when the page is short. On wider screens the sidebar and On this page stay beside
+   the page as it scrolls, held in place rather than fixed to the window as Starlight has
+   them, so they end where the page does and the footer runs under them. */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+.page {
+	flex: 1 0 auto;
+	min-height: auto;
+}
+@media (min-width: 50rem) {
+	[data-has-sidebar] .page {
+		display: grid;
+		grid-template-columns: var(--sl-content-inline-start) minmax(0, 1fr);
+		align-content: start;
+	}
+	[data-has-sidebar] .main-frame {
+		grid-column: 2;
+		padding-inline-start: 0;
+	}
+	.sidebar-pane {
+		position: sticky;
+		inset-block: var(--sl-nav-height) auto;
+		height: calc(100vh - var(--sl-nav-height));
+	}
+}
+@media (min-width: 72rem) {
+	.right-sidebar {
+		position: sticky;
+		top: var(--sl-nav-height);
+		height: calc(100vh - var(--sl-nav-height));
+		padding-top: 0;
 	}
 }
 
