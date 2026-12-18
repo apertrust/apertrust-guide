@@ -1,8 +1,8 @@
 /*
  * The Apertrust Guide's theme: the website's look, from the wireframe's Website · vision
  * boards "The Apertrust Guide · light, the website's tones" and "· dark". The interface
- * has no lines: the sidebar is the website's kraft band beside the paper, the fields are
- * filled, and only the content keeps its dashed rule over a section. Light is the website's own colours;
+ * has no lines: the sidebar sits on the same paper as the page, the fields are filled,
+ * and only the content keeps its dashed rule over a section. Light is the website's own colours;
  * dark is the website footer's. Starlight's dark theme is its :root, its light theme
  * [data-theme='light']; these rules sit outside its cascade layers, so they win.
  *
@@ -31,7 +31,7 @@
 	--sl-color-text-invert: var(--sl-color-black);
 	--sl-color-bg: var(--sl-color-black);
 	--sl-color-bg-nav: var(--sl-color-black);
-	--sl-color-bg-sidebar: #221e1a; /* the band, a step over the page */
+	--sl-color-bg-sidebar: var(--sl-color-black); /* the page: one paper, as the website */
 	--sl-color-bg-inline-code: var(--sl-color-gray-6);
 	--sl-color-bg-accent: var(--sl-color-accent);
 	--sl-color-hairline-light: var(--sl-color-gray-5);
@@ -46,7 +46,7 @@
 	--guide-square: #dc7028; /* the logo's square */
 	--guide-dash: #4a4238; /* the rule over a section */
 	--guide-field: #2e2822; /* the search field, the selects */
-	--guide-current: #2e2822; /* the current page's card on the band */
+	--guide-current: #2e2822; /* the current page's card on the paper */
 	--guide-tip-bg: #3b3221;
 	--guide-tip-border: transparent;
 	--guide-tip-label: #f2c230;
@@ -99,7 +99,7 @@
 	--sl-color-text-accent: var(--sl-color-accent-high);
 	--sl-color-text-invert: var(--sl-color-black);
 	--sl-color-bg-nav: var(--sl-color-black);
-	--sl-color-bg-sidebar: #ede4d3; /* the website's kraft band */
+	--sl-color-bg-sidebar: var(--sl-color-black); /* the page: one paper, as the website */
 	--sl-color-bg-inline-code: var(--sl-color-gray-6);
 	--sl-color-hairline-light: var(--sl-color-gray-5);
 	--sl-color-hairline: var(--sl-color-gray-5);
