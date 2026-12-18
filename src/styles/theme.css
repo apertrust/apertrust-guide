@@ -58,8 +58,17 @@
 	   in both themes. */
 	--guide-callout: #f2c230;
 	--guide-callout-text: #171411;
-	--guide-button-bg: #f4eee2;
-	--guide-button-text: #171411;
+
+	/* The website's header (SiteHeader, from apertrust-org) draws in the website's tokens:
+	   dark, in the footer's colours. */
+	--ink: #f4eee2;
+	--paper: #171411;
+	--amber: #dc7028; /* the logo's square, the current link's line */
+	--amber-deep: #e8a13a; /* the current link, a hovered link */
+	--card: #2e2822;
+	--line: #3a332c;
+	--mono: var(--sl-font-mono);
+	--pad: max(64px, calc((100% - 1312px) / 2)); /* the website's sides */
 
 	--sl-font: 'Fraunces Variable', 'Roboto Serif Variable', Georgia, serif;
 	--sl-font-mono: 'DM Mono', 'IBM Plex Mono', ui-monospace, monospace;
@@ -113,8 +122,14 @@
 	--guide-tip-shadow: 0 10px 20px rgba(60, 40, 20, 0.18);
 	--guide-shot-border: #1e1a16;
 	--guide-shot-shadow: 0 16px 34px rgba(60, 40, 20, 0.22);
-	--guide-button-bg: #1e1a16;
-	--guide-button-text: #f4eee2;
+
+	/* The website's header in its own tokens. */
+	--ink: #1e1a16;
+	--paper: #f4eee2;
+	--amber: #d66a20;
+	--amber-deep: #a15717;
+	--card: #fbf8f1;
+	--line: #cdbfa6;
 }
 
 body {
@@ -126,13 +141,29 @@ body {
 	outline-offset: 2px;
 }
 
-/* The header: DM Mono, on the paper as the website's, with no line under it. */
-.header {
+/* The header: the website's, then the Guide's own row (src/components/Header.astro), on
+   the paper with no line under it. Starlight's header is as tall as both rows, and the
+   rows set their own sides. */
+:root {
+	--guide-site-header-height: 84px;
+	--guide-bar-height: 3.25rem;
+	--sl-nav-height: calc(var(--guide-site-header-height) + var(--guide-bar-height));
+}
+@media (max-width: 900px) {
+	:root {
+		--guide-site-header-height: 64px;
+	}
+}
+.header,
+[data-has-sidebar] .header {
 	font-family: var(--sl-font-mono);
 	border-bottom-color: transparent;
+	padding: 0;
 }
-.social-icons::after {
-	border-inline-end-color: transparent;
+/* The page list's menu button, on a phone: at the end of the Guide's row. */
+.sl-menu-button {
+	top: calc(var(--guide-site-header-height) + (var(--guide-bar-height) - var(--sl-menu-button-size)) / 2);
+	inset-inline-end: 16px;
 }
 
 /* No lines between the columns: the sidebar is the band, the page the paper. */

@@ -74,9 +74,9 @@ export default defineConfig({
         "@fontsource/caveat/700.css",
         "./src/styles/theme.css",
       ],
+      // The website's header above the Guide's own row (src/components/Header.astro).
       components: {
-        SiteTitle: "./src/components/SiteTitle.astro",
-        SocialIcons: "./src/components/SocialIcons.astro",
+        Header: "./src/components/Header.astro",
       },
       // Every language in a folder of its own, English the source; a page not yet
       // translated shows the English page with Starlight's note saying so.
@@ -86,13 +86,6 @@ export default defineConfig({
         uk: { label: "Українська", lang: "uk" },
         pl: { label: "Polski", lang: "pl" },
       },
-      social: [
-        {
-          icon: "github",
-          label: "GitHub",
-          href: "https://github.com/apertrust/apertrust",
-        },
-      ],
       // Diátaxis's four kinds, how-to's first after the walk through.
       sidebar: [
         {

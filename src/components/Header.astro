@@ -1,0 +1,63 @@
+---
+// The Guide's header, in two rows. The first is the website's own header (SiteHeader, from
+// the apertrust-org package), the same on both sites, with "guide" beside the logo and
+// "guide" marked as the current link. The second holds what only the Guide has: search, the
+// language and the theme. On a phone the language and theme are in the page list's menu,
+// as Starlight has them, and its menu button sits at the end of the second row.
+// Replaces Starlight's Header.
+import SiteHeader from "apertrust-org/src/components/SiteHeader.astro";
+import LanguageSelect from "virtual:starlight/components/LanguageSelect";
+import Search from "virtual:starlight/components/Search";
+import ThemeSelect from "virtual:starlight/components/ThemeSelect";
+
+const { siteTitle, siteTitleHref, locale } = Astro.locals.starlightRoute;
+const guide = { uk: "посібник", pl: "przewodnik" }[locale ?? "en"] ?? "guide";
+---
+
+<div class="guide-header">
+  <SiteHeader current="guide" origin="https://apertrust.org" home={siteTitleHref} homeLabel={siteTitle}>
+    <span slot="title" class="guide" aria-hidden="true">{guide}</span>
+  </SiteHeader>
+  <div class="guide-bar print:hidden">
+    <Search />
+    <div class="sl-hidden md:sl-flex guide-preferences">
+      <LanguageSelect />
+      <ThemeSelect />
+    </div>
+  </div>
+</div>
+
+<style>
+  .guide-header {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  /* "guide" sits on the logo's foot, the descender of its p: at 32px high the wordmark's
+     baseline is 8px above it, so "guide" is raised by as much. */
+  .guide {
+    position: relative;
+    bottom: 8px;
+    margin-inline-start: 0.7rem;
+    font-family: var(--sl-font-mono);
+    font-size: 0.875rem;
+    color: var(--sl-color-gray-3);
+  }
+  .guide-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: var(--guide-bar-height);
+    padding-inline: var(--pad) var(--pad);
+  }
+  .guide-preferences {
+    margin-inline-start: auto;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .guide-bar {
+      padding-inline: 24px calc(16px + var(--sl-menu-button-size) + 1rem);
+    }
+  }
+</style>
