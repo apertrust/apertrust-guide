@@ -1,9 +1,10 @@
 ---
 // The Guide's header, in two rows. The first is the website's own header (SiteHeader, from
-// the apertrust-org package), the same on both sites, with "guide" beside the logo and
-// "guide" marked as the current link. The second holds what only the Guide has: search, the
-// language and the theme. On a phone the language and theme are in the page list's menu,
-// as Starlight has them, and its menu button sits at the end of the second row.
+// the apertrust-org package), the same on both sites, with "guide" marked as the current
+// link. The second holds what only the Guide has: its title on the left, leading to its
+// home page, search in the middle, and the language and the theme on the right. On a phone
+// the language and theme are in the page list's menu, as Starlight has them, and its menu
+// button sits at the end of the second row.
 // Replaces Starlight's Header.
 import SiteHeader from "apertrust-org/src/components/SiteHeader.astro";
 import LanguageSelect from "virtual:starlight/components/LanguageSelect";
@@ -11,15 +12,14 @@ import Search from "virtual:starlight/components/Search";
 import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 
 const { siteTitle, siteTitleHref, locale } = Astro.locals.starlightRoute;
-const guide = { uk: "посібник", pl: "przewodnik" }[locale ?? "en"] ?? "guide";
+const guide = { uk: "Посібник", pl: "Przewodnik" }[locale ?? "en"] ?? "Guide";
 ---
 
 <div class="guide-header">
-  <SiteHeader current="guide" origin="https://apertrust.org" home={siteTitleHref} homeLabel={siteTitle}>
-    <span slot="title" class="guide" aria-hidden="true">{guide}</span>
-  </SiteHeader>
+  <SiteHeader current="guide" origin="https://apertrust.org" />
   <div class="guide-bar print:hidden">
-    <Search />
+    <a class="guide-title" href={siteTitleHref} aria-label={siteTitle}>{guide}</a>
+    <div class="guide-search"><Search /></div>
     <div class="sl-hidden md:sl-flex guide-preferences">
       <LanguageSelect />
       <ThemeSelect />
@@ -33,31 +33,55 @@ const guide = { uk: "посібник", pl: "przewodnik" }[locale ?? "en"] ?? "g
     flex-direction: column;
     height: 100%;
   }
-  /* "guide" sits on the logo's foot, the descender of its p: at 32px high the wordmark's
-     baseline is 8px above it, so "guide" is raised by as much. */
-  .guide {
-    position: relative;
-    bottom: 8px;
-    margin-inline-start: 0.7rem;
-    font-family: var(--sl-font-mono);
-    font-size: 0.875rem;
-    color: var(--sl-color-gray-3);
-  }
+  /* The title, search and the preferences. On wider screens both sides are as wide as the
+     widest preferences, Ukrainian's, so search sits in the middle of the row whatever the
+     language; on a phone the search button follows the title, at the row's end. */
   .guide-bar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
     gap: 1rem;
     height: var(--guide-bar-height);
     padding-inline: var(--pad) var(--pad);
   }
+  .guide-title {
+    justify-self: start;
+    font-family: var(--sl-font);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--sl-color-white);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .guide-title:hover {
+    color: var(--guide-link-hover);
+  }
+  /* A field on wider screens; on a phone Starlight's search is a button with its icon. */
+  @media (min-width: 50rem) {
+    .guide-bar {
+      grid-template-columns: 18rem minmax(0, 26rem) 18rem;
+      justify-content: space-between;
+    }
+    .guide-search :global(site-search),
+    .guide-search :global(button[data-open-modal]) {
+      width: 100%;
+      max-width: none;
+    }
+  }
   .guide-preferences {
-    margin-inline-start: auto;
+    justify-self: end;
     gap: 1rem;
     align-items: center;
   }
   @media (max-width: 900px) {
     .guide-bar {
-      padding-inline: 24px calc(16px + var(--sl-menu-button-size) + 1rem);
+      padding-inline: 24px 16px;
+    }
+  }
+  /* On a phone, room at the end for the page list's menu button. */
+  @media (max-width: 50rem) {
+    .guide-bar {
+      padding-inline-end: calc(16px + var(--sl-menu-button-size) + 1rem);
     }
   }
 </style>

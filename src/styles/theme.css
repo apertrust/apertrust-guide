@@ -160,6 +160,32 @@ body {
 	border-bottom-color: transparent;
 	padding: 0;
 }
+/* The page in the website's container: the sidebar's links, the page and On this page
+   between the same sides as the header, the logo's and the source code button's, centred
+   on a wide screen as the website is. The sidebar's band still reaches the window's edge.
+   On a phone the page takes the whole width, as Starlight has it. */
+:root {
+	--guide-inset: var(--pad);
+}
+@media (max-width: 900px) {
+	:root {
+		--guide-inset: 24px;
+	}
+}
+@media (min-width: 50rem) {
+	:root[data-has-sidebar] {
+		--sl-content-inline-start: calc(var(--guide-inset) - var(--sl-sidebar-pad-x) + var(--sl-sidebar-width));
+	}
+	.sidebar-pane {
+		width: var(--sl-content-inline-start);
+		/* The links sit half a rem inside their own box: the group labels line up with the title. */
+		padding-inline-start: calc(var(--guide-inset) - var(--sl-sidebar-pad-x) - 0.5rem);
+	}
+	.main-frame {
+		padding-inline-end: calc(var(--guide-inset) - var(--sl-sidebar-pad-x));
+	}
+}
+
 /* The page list's menu button, on a phone: at the end of the Guide's row. */
 .sl-menu-button {
 	top: calc(var(--guide-site-header-height) + (var(--guide-bar-height) - var(--sl-menu-button-size)) / 2);
