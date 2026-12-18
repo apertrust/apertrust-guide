@@ -66,8 +66,8 @@ export default defineConfig({
       customCss: [
         "@fontsource-variable/fraunces/full.css",
         "@fontsource-variable/fraunces/full-italic.css",
-        "@fontsource-variable/roboto-serif/opsz.css",
-        "@fontsource-variable/roboto-serif/opsz-italic.css",
+        "@fontsource-variable/lora/wght.css",
+        "@fontsource-variable/lora/wght-italic.css",
         "@fontsource/dm-mono/400.css",
         "@fontsource/dm-mono/500.css",
         "@fontsource/ibm-plex-mono/400.css",
