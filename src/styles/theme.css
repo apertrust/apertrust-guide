@@ -162,7 +162,7 @@ body {
 }
 /* The page in the website's container: the sidebar's links, the page and On this page
    between the same sides as the header, the logo's and the source code button's, centred
-   on a wide screen as the website is. The sidebar's band still reaches the window's edge.
+   on a wide screen as the website is.
    On a phone the page takes the whole width, as Starlight has it. */
 :root {
 	--guide-inset: var(--pad);
@@ -192,7 +192,7 @@ body {
 	inset-inline-end: 16px;
 }
 
-/* No lines between the columns: the sidebar is the band, the page the paper. */
+/* No lines between the columns: the sidebar and the page share the paper. */
 .sidebar-pane {
 	border-inline-end-color: transparent;
 }
