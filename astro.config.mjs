@@ -72,11 +72,17 @@ export default defineConfig({
         "@fontsource/dm-mono/500.css",
         "@fontsource/ibm-plex-mono/400.css",
         "@fontsource/caveat/700.css",
+        // The website's colours and measures, which its header and footer draw in.
+        "apertrust-org/src/styles/tokens.css",
         "./src/styles/theme.css",
       ],
-      // The website's header above the Guide's own row (src/components/Header.astro).
+      // The website's header above the Guide's own row (src/components/Header.astro), and
+      // the website's theme, switched by the header's button and shared with the website
+      // (ThemeProvider.astro), in place of Starlight's theme select.
       components: {
         Header: "./src/components/Header.astro",
+        ThemeProvider: "./src/components/ThemeProvider.astro",
+        ThemeSelect: "./src/components/ThemeSelect.astro",
       },
       // Every language in a folder of its own, English the source; a page not yet
       // translated shows the English page with Starlight's note saying so.

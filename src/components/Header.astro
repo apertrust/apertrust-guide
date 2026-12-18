@@ -2,14 +2,13 @@
 // The Guide's header, in two rows. The first is the website's own header (SiteHeader, from
 // the apertrust-org package), the same on both sites, with "guide" marked as the current
 // link. The second holds what only the Guide has: its title on the left, leading to its
-// home page, search in the middle, and the language and the theme on the right. On a phone
-// the language and theme are in the page list's menu, as Starlight has them, and its menu
-// button sits at the end of the second row.
+// home page, search in the middle, and the language on the right. The theme is the website
+// header's button. On a phone the language is in the page list's menu, as Starlight has it,
+// and its menu button sits at the end of the second row.
 // Replaces Starlight's Header.
 import SiteHeader from "apertrust-org/src/components/SiteHeader.astro";
 import LanguageSelect from "virtual:starlight/components/LanguageSelect";
 import Search from "virtual:starlight/components/Search";
-import ThemeSelect from "virtual:starlight/components/ThemeSelect";
 
 const { siteTitle, siteTitleHref, locale } = Astro.locals.starlightRoute;
 const guide = { uk: "Посібник", pl: "Przewodnik" }[locale ?? "en"] ?? "Guide";
@@ -22,7 +21,6 @@ const guide = { uk: "Посібник", pl: "Przewodnik" }[locale ?? "en"] ?? "G
     <div class="guide-search"><Search /></div>
     <div class="sl-hidden md:sl-flex guide-preferences">
       <LanguageSelect />
-      <ThemeSelect />
     </div>
   </div>
 </div>
@@ -33,9 +31,9 @@ const guide = { uk: "Посібник", pl: "Przewodnik" }[locale ?? "en"] ?? "G
     flex-direction: column;
     height: 100%;
   }
-  /* The title, search and the preferences. On wider screens both sides are as wide as the
-     widest preferences, Ukrainian's, so search sits in the middle of the row whatever the
-     language; on a phone the search button follows the title, at the row's end. */
+  /* The title, search and the language. On wider screens both sides are as wide, so search
+     sits in the middle of the row whatever the language; on a phone the search button
+     follows the title, at the row's end. */
   .guide-bar {
     display: grid;
     grid-template-columns: 1fr auto;

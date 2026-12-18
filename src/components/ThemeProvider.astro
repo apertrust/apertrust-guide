@@ -1,0 +1,10 @@
+---
+// The website's theme script (src/theme.ts in apertrust-org), run before the page is drawn:
+// the theme the reader chose on any Apertrust site, kept in a cookie on apertrust.org, or
+// else the system's. The header's button switches it. Starlight's dark theme is its :root
+// and its light theme [data-theme='light'], so the script's "light" and "dark" both fit.
+// Replaces Starlight's ThemeProvider.
+import { themeScript } from "apertrust-org/src/theme";
+---
+
+<script is:inline set:html={themeScript} />
