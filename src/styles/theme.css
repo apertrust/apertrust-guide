@@ -7,7 +7,7 @@
  * [data-theme='light']; these rules sit outside its cascade layers, so they win.
  *
  * Type: Fraunces for reading, DM Mono for navigation and labels, Caveat for the
- * handwritten Tip. Fraunces and DM Mono have no Cyrillic, so Lora and IBM Plex Mono
+ * handwritten Tip. Fraunces and DM Mono have no Cyrillic, so Roboto Serif and IBM Plex Mono
  * follow them in the stacks: the browser takes from them only what the first lacks.
  */
 
@@ -64,7 +64,8 @@
 	   their monospace is the Guide's, with its Cyrillic. */
 	--mono: var(--sl-font-mono);
 
-	--sl-font: 'Fraunces Variable', 'Lora Variable', Georgia, serif;
+	--guide-font-latin: 'Fraunces Variable', 'Roboto Serif Variable', Georgia, serif;
+	--sl-font: var(--guide-font-latin);
 	--sl-font-mono: 'DM Mono', 'IBM Plex Mono', ui-monospace, monospace;
 	--guide-font-hand: 'Caveat', cursive;
 
@@ -120,6 +121,16 @@
 
 body {
 	font-variation-settings: 'SOFT' 50;
+}
+
+/* A Ukrainian page is set in Roboto Serif throughout, its Latin words too, so a line never
+   mixes two serifs; a part not yet translated, which Starlight marks as English, keeps
+   Fraunces. Another script gets its own font here when its translation starts. */
+:root:lang(uk) {
+	--sl-font: 'Roboto Serif Variable', Georgia, serif;
+}
+:root:lang(uk) main:not(:lang(uk)) {
+	font-family: var(--guide-font-latin);
 }
 
 :focus-visible {

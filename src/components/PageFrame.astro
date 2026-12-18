@@ -1,7 +1,7 @@
 ---
 // Starlight's page frame with the website's footer under it (SiteFooter, from the
 // apertrust-org package), the same on both sites but for the credit line, which the Guide,
-// about Apertrust alone, leaves out. theme.css keeps the sidebars beside the page, so the
+// about Apertrust alone, leaves out. It is in English on every page. theme.css keeps the sidebars beside the page, so the
 // footer runs the window's width under them.
 // Replaces Starlight's PageFrame.
 import Default from "@astrojs/starlight/components/PageFrame.astro";
@@ -13,6 +13,6 @@ import SiteFooter from "apertrust-org/src/components/SiteFooter.astro";
   <slot name="sidebar" slot="sidebar" />
   <slot />
 </Default>
-<div class="print:hidden">
+<div class="print:hidden" lang="en-GB">
   <SiteFooter origin="https://apertrust.org" credit={false} />
 </div>
