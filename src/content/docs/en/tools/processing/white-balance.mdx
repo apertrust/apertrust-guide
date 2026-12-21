@@ -1,0 +1,57 @@
+---
+title: White balance
+description: Set the colour of the light the photo was taken in, so white comes out white.
+topics:
+  - tools/processing/white_balance
+tab: adjust
+---
+
+Set the colour of the light the photo was taken in, so white comes out white. This is where the light is set. [Colour calibration](../colour-calibration/) follows it, unless you set the light there instead.
+
+{/* screenshot: White balance open in the Adjust tab with DSCF8379.RAF, showing the Light row with its picker, Temperature and Tint, and the closed Raw multipliers group */}
+
+## When to reach for it \{#when}
+
+- A lamp, shade or fluorescent tube has tinted the whole photo.
+- The camera's balance is close but not right, and you want to warm or cool it.
+- You want to set the balance from something that should be white or grey.
+
+## How-to's that use it \{#how-tos}
+
+- [Fix a colour cast](../../../how-to/fix-a-colour-cast/)
+
+## Light \{#light}
+
+**Light** chooses where the balance comes from. At its end is a picker.
+
+- **As shot** is the camera's balance for this photo. It is where a new photo starts.
+- **Pick an area…** turns the picker on. Click a neutral area, or drag over something that should be white or grey, and the colours change so it comes out neutral. Press <kbd>Esc</kbd> to turn the picker off.
+- The camera's own presets, such as **Daylight**, **Cloudy** or **Tungsten**, come next, as many as your camera has.
+- **Custom** brings back your last values for this photo.
+- **Calibration reference** is the camera's reference balance. Choose it when you set the light in Colour calibration.
+- **From Colour calibration** shows when Colour calibration sets the light. To set it here again, choose **From White balance** there.
+
+## Temperature and Tint \{#temperature-tint}
+
+**Temperature** is the colour temperature of the light, in kelvin, from 1901 K to 25000 K. Raise it to make the photo warmer, lower it to make it cooler. Hover over it to see the temperature As shot.
+
+**Tint** moves the light between green (below 0) and magenta (above 0). 0 is neutral.
+
+Both start at the photo's own values, and both are unavailable where Apertrust has no colour profile for the camera, and on a monochrome sensor.
+
+## Raw multipliers \{#raw-multipliers}
+
+A closed group with **Red**, **Green** and **Blue**, and **Emerald** on a four-colour sensor: what the raw's photosites are multiplied by. Temperature and Tint move them for you, so you rarely need them.
+
+**Prepare for Colour calibration** ends the group and is on by default. Leave it on. Turn it off only for multipliers measured on a D65 screen. It is unavailable while Light is Calibration reference.
+
+## The wand and the warning \{#auto}
+
+The wand in the header, and **Auto adjust** on the Toolbar, set the white balance from the photo. It finds the light under which most of the photo comes out grey. Where it finds no neutral area, it says so and writes nothing; use the picker.
+
+If White balance and Colour calibration both set the light, the photo is balanced twice and the tool warns you with **White balance applied twice**. **Fix** applies the light once; **Undo** brings the colours back.
+
+## See also \{#see-also}
+
+- [Colour calibration](../colour-calibration/): the light, the colour mix and black and white, after White balance.
+- [Exposure](../exposure/)

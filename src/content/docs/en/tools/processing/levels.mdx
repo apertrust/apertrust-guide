@@ -1,0 +1,54 @@
+---
+title: Levels
+description: Set where black, middle grey and white fall, on brightness or on each colour channel.
+tab: adjust
+---
+
+Levels sets where black, middle grey and white fall, stretching the photo's tones or shifting its mid-tones, on brightness or on each colour channel. Reach for it to bring a flat photo to life or to correct a colour cast.
+
+{/* screenshot: Levels open in the Adjust tab with DSC3697.NEF, showing the Luma tab's graph with its three handles, the Black, Grey and White pickers and Fit to photo */}
+
+## When to reach for it \{#when}
+
+- A flat photo needs more contrast: move black and white in to where the picture really starts and ends.
+- The mid-tones look too dark or too light, and you want to change them without touching black and white.
+- A colour cast sits over the whole photo, and one channel needs its own black, grey or white.
+
+## Controls \{#controls}
+
+Levels has four tabs, **Luma**, **Red**, **Green** and **Blue**, and all of them apply at once. A dot after a tab's name shows that its levels are off their defaults. Levels is off until you change a control.
+
+### The graph \{#graph}
+
+Each tab shows a graph of the photo's tones, with three handles under it: **Black**, **Grey** and **White**. Drag a handle, or press <kbd>Left</kbd> or <kbd>Right</kbd> on a focused one to step it. Double-click the graph to reset the tab's three levels.
+
+| Level | What it does | Default |
+| --- | --- | --- |
+| Black | The tone that becomes black. Anything darker turns black too. | 0 % |
+| Grey | The tone that becomes middle grey. Lower brightens the mid-tones, higher darkens them. | 50 % |
+| White | The tone that becomes white. | 100 % |
+
+Grey always stays between black and white. When you move black or white, grey moves with it and keeps its place between them. White stays at least a tenth above black.
+
+On **Luma** the levels act on brightness and keep colours. On **Red**, **Green** and **Blue** each level acts on that channel alone: for example, Red white is the red that becomes full red.
+
+### Pickers \{#pickers}
+
+Under the graph, **Black**, **Grey** and **White** each have a pipette. Choose one, then click a spot in the photo to make its tone black, grey or white, or drag to move the level. The picker reads the tab you are on: its own channel on Red, Green and Blue, brightness on Luma. The first pick turns Levels on.
+
+**Fit to photo** sets black to the darkest tone and white to the brightest, with grey halfway between, in the tab's channel. It has two pickers:
+
+- **Fit to an area**: draw an area on the photo. Press <kbd>Esc</kbd> to stop.
+- **Whole photo**: one click fits to the whole photo.
+
+### Options \{#options}
+
+**Works on**, in the Options group at the foot of each tab, chooses where Levels sits in the processing order.
+
+- **Captured light** (the default) works on the light as the camera captured it, before Dynamic range.
+- **Final tones** works on the tones you see, after Dynamic range, so its histogram resembles the Scopes.
+
+## See also \{#see-also}
+
+- [Curves](../curves/): reshape tones with a free curve instead of three levels.
+- [Processing order](../../../concepts/processing-order/): why Levels works before or after Dynamic range.

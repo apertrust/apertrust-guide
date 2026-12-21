@@ -1,0 +1,62 @@
+---
+title: Colour balance
+description: Grade colour by shifting the colour of the shadows, mid-tones and highlights separately.
+topics:
+  - tools/processing/colour_balance
+tab: adjust
+---
+
+Colour balance grades colour: it shifts the colour of the shadows, mid-tones and highlights separately, each picked out by its zone. Reach for it to give a photo its colour mood.
+
+{/* screenshot: Colour balance open in the Adjust tab with DSC07592.ARW, showing the Colour grading tab with its four colour wheels */}
+
+## When to reach for it \{#when}
+
+- To give a photo a look, such as warm highlights and cool shadows.
+- To make colours stronger or calmer overall, or only in the shadows, mid-tones or highlights.
+- To start from a preset and adjust it.
+
+## Controls \{#controls}
+
+Colour balance is off until you change a control. It has two tabs, **Master** and **Colour grading**, and a **Tonal ranges** group under both.
+
+### Master \{#master}
+
+Master sets the photo's colour as a whole. Every slider starts at 0.
+
+- **Vibrance** raises colourfulness mostly in muted colours.
+- **Chroma** raises colourfulness at the same brightness, across the photo.
+- **Saturation** adds or removes saturation by a fixed amount.
+- **Brightness** brightens or darkens, each colour keeping its saturation.
+
+The **By tone** group repeats **Chroma**, **Saturation** and **Brightness**, each with **Shadows**, **Mid-tones** and **Highlights** sliders, so you can change one range of tones. The **Hue shift and contrast** group holds **Hue shift**, which turns every hue by an angle, and **Contrast**.
+
+### Colour grading \{#colour-grading}
+
+Colour grading shows four colour wheels, **Global**, **Shadows**, **Mid-tones** and **Highlights**. Click a wheel to select it, then:
+
+- Drag the point inside the ring to set the hue (its angle) and chroma (its distance from the centre).
+- Drag the arc on the left to set **Chroma** alone, and the arc on the right to set **Luminance**.
+- Double-click a wheel to reset it.
+
+Below the wheels, each wheel has **Luminance**, **Hue** and **Chroma** rows for exact values. Choose **Show as Sliders** in the tool's **⋯** menu to see all four wheels' rows as plain sliders instead.
+
+The **Hue** rows have a picker. Click an area of the photo, or drag one, and Colour balance sets the wheel's colour to the opposite of the area's, which cancels a cast. Hold <kbd>Mod</kbd> while you click to pick the area's own colour. The Pick cursors in the Toolbar offer the same four pickers.
+
+### Tonal ranges \{#tonal-ranges}
+
+Tonal ranges, closed at first, decides which tones each range covers. Most edits never need it.
+
+- **Saturation formula**: **UCS 22** (the default) or **JzAzBz (2021)**.
+- **Shadows fall-off**, **Mid-tones centre** and **Highlights fall-off** shape the three zones on the graph. **Show shadows**, **Show mid-tones** and **Show highlights**, the eye at the end of each, show its zone on the photo, with a checkerboard where it does not act.
+- **White point** and **Contrast pivot**, each with a picker, set the brightness taken as white and the grey that Contrast leaves unchanged.
+- **Fit white point**, the wand on the group's header, sets White point from the photo's brightest area in one click.
+
+## Presets \{#presets}
+
+Four presets set every control: **Standard colour**, **Natural colour** and **Vibrant colour**, which measure saturation in UCS 22, and **Legacy colour**, which uses JzAzBz.
+
+## See also \{#see-also}
+
+- [Colour equalizer](../colour-equalizer/): change each hue on its own.
+- [Primaries](../primaries/): broad, smooth colour grading.
