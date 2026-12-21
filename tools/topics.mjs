@@ -2,9 +2,9 @@
 //   npm run topics
 // A page answers its own path, `tools/processing/exposure`, and the topics its front
 // matter lists. It fails on a topic two pages claim and on a topic that is another page's
-// path. With a file of the topics the app uses, one a line (`apertrust --list-help-topics`,
-// planned; the app has no Help yet, so CI checks the pages alone), it lists those no page
-// answers and fails if there are any:
+// path. With a file of the topics the app opens, one a line (`apertrust --list-help-topics`,
+// which the Check workflow runs from the app's nightly), it lists those no page answers
+// and fails if there are any:
 //   npm run topics -- --check app-topics.txt
 import { readFileSync } from "node:fs";
 import { docs, frontOf, pages, pathOf as pathIn } from "./pages.mjs";
