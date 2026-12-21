@@ -12,7 +12,7 @@ Apertrust edits the light your camera recorded, as it was in the scene, and turn
 
 A raw file holds how much light reached each pixel: twice the light gives twice the number. A raw also holds a wider range of light, from deep shadow to bright sky, than a screen or a print can show.
 
-For most of the way, Apertrust keeps the photo as light. The tools before the tone mapper, such as Exposure and Colour balance RGB, work on values with no ceiling: a cloud brighter than the screen's white is a larger number and keeps its detail. The tone mapper then fits that light into what the screen can show. [Processing order](../processing-order/) shows where each tool runs.
+For most of the way, Apertrust keeps the photo as light. The tools before the tone mapper, such as Exposure and Colour balance, work on values with no ceiling: a cloud brighter than the screen's white is a larger number and keeps its detail. The tone mapper then fits that light into what the screen can show. [Processing order](../processing-order/) shows where each tool runs.
 
 <ScenePipeline
   scene={{
@@ -20,10 +20,10 @@ For most of the way, Apertrust keeps the photo as light. The tools before the to
     note: "linear light, no ceiling",
     steps: [
       { title: "Raw file", text: "What the sensor measured. Twice the light gives twice the number." },
-      { title: "Tools on the light", text: "Exposure, White balance, Tone equalizer, Colour balance RGB and more." },
+      { title: "Tools on the light", text: "Exposure, White balance, Tone equalizer, Colour balance and more." },
     ],
   }}
-  toneMapper={{ title: "Tone mapper: AgX", text: "Fits the scene's range of light into the screen's." }}
+  toneMapper={{ title: "Tone mapper: Dynamic range", text: "Fits the scene's range of light into the screen's." }}
   display={{
     name: "Display-referred",
     note: "black to the screen's white",
@@ -50,18 +50,18 @@ The tone mapper fits the scene's range of light into the screen's. It rolls the 
   screen="The screen"
   brighter="Brighter than the screen"
   darker="Darker than the screen"
-  whiteExposure="White relative exposure"
+  whiteExposure="White point"
   middleGrey="Middle grey"
-  blackExposure="Black relative exposure"
+  blackExposure="Black point"
   white="White"
   black="Black"
   caption="The tone mapper narrows the scene's range of light onto the screen's"
 />
 
-AgX is the tone mapper, on by default on a raw. Its White relative exposure and Black relative exposure set how much range above and below middle grey it keeps. An edit has one tone mapper, so each pixel is fitted to the screen once.
+[Dynamic range](../../tools/processing/dynamic-range/) is the tone mapper, on by default on a raw. It has two methods, Sigmoid and AgX; new edits start on Sigmoid unless **Settings › Processing › Default tone mapper** says AgX. AgX's White point and Black point set how much range above and below middle grey it keeps; Sigmoid's Contrast sets how steep its curve is. An edit has one tone mapper, so each pixel is fitted to the screen once.
 
 ## What it means for you \{#for-you}
 
-- Highlights you brighten stay recoverable. Raise Exposure for a dark face and the sky behind it goes past white, but raise AgX's White relative exposure and its detail comes back. Highlights the sensor itself clipped hold nothing; Highlight reconstruction fills them in from what is left.
+- Highlights you brighten stay recoverable. Raise Exposure for a dark face and the sky behind it goes past white, but give the tone mapper more room above middle grey, with AgX's White point, and its detail comes back. Highlights the sensor itself clipped hold nothing; Highlight reconstruction fills them in from what is left.
 - Sliders behave the same at any brightness, because the screen's range only comes in at the end: an Exposure value copied to another photo of the same scene does the same there.
-- [Clipping](../../toolbar/#clipping) warnings and [Scopes](../../tools/utility/scopes/) read the picture at the end, as the screen gets it. When the sky shows red, raise AgX's White relative exposure or lower Exposure.
+- [Clipping](../../toolbar/#clipping) warnings and [Scopes](../../tools/utility/scopes/) read the picture at the end, as the screen gets it. When the sky shows red, lower Exposure or darken the sky with Tone equalizer.
