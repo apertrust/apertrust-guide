@@ -4,7 +4,8 @@
 // link. The second holds what only the Guide has: its title on the left, leading to its
 // home page, search in the middle, and the language on the right. The theme is the website
 // header's button. On a phone the language is in the page list's menu, as Starlight has it,
-// and its menu button sits at the end of the second row.
+// and its menu button sits at the end of the second row. The website's header is in English
+// on every page, as the footer is.
 // Replaces Starlight's Header.
 import SiteHeader from "apertrust-org/src/components/SiteHeader.astro";
 import LanguageSelect from "virtual:starlight/components/LanguageSelect";
@@ -15,7 +16,9 @@ const guide = { uk: "Посібник", pl: "Przewodnik" }[locale ?? "en"] ?? "G
 ---
 
 <div class="guide-header">
-  <SiteHeader current="guide" origin="https://apertrust.org" />
+  <div class="site-header" lang="en-GB">
+    <SiteHeader current="guide" origin="https://apertrust.org" />
+  </div>
   <div class="guide-bar print:hidden">
     <a class="guide-title" href={siteTitleHref} aria-label={siteTitle}>{guide}</a>
     <div class="guide-search"><Search /></div>
@@ -30,6 +33,10 @@ const guide = { uk: "Посібник", pl: "Przewodnik" }[locale ?? "en"] ?? "G
     display: flex;
     flex-direction: column;
     height: 100%;
+  }
+  /* Only there to set the website header's language: its box is the header's own. */
+  .site-header {
+    display: contents;
   }
   /* The title, search and the language. On wider screens both sides are as wide, so search
      sits in the middle of the row whatever the language; on a phone the search button
