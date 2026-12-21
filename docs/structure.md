@@ -111,27 +111,31 @@ guide.apertrust.org/{version}/{language}/
 │   │                                  every tool listed
 │   ├── processing/                    a page per processing tool, at its title;
 │   │   │                              the app's id claimed as its topic
-│   │   │                                                   tab      claims
-│   │   ├── white-balance                                   adjust   tools/processing/temperature
-│   │   ├── colour-calibration                              adjust   tools/processing/channelmixerrgb
+│   │   │                                                   tab in   claims
+│   │   │                                                   Complete
+│   │   ├── white-balance                                   adjust   tools/processing/white_balance
+│   │   ├── colour-calibration                              adjust   tools/processing/colour_calibration
 │   │   ├── exposure                                        adjust   (its own path)
-│   │   ├── agx                                             adjust   (its own path)
-│   │   ├── tone-equalizer                                  adjust   tools/processing/toneequal
-│   │   ├── haze-removal                                    adjust   tools/processing/hazeremoval
-│   │   ├── tone-curve                                      adjust   tools/processing/tone_curve
-│   │   ├── colour-balance-rgb                              adjust   tools/processing/colorbalancergb
-│   │   ├── colour-equalizer                                adjust   tools/processing/colorequal
-│   │   ├── rgb-primaries                                   adjust   tools/processing/primaries
-│   │   ├── rotate-and-perspective                          geometry tools/processing/ashift
-│   │   ├── orientation                                     geometry tools/processing/flip
-│   │   ├── vignetting                                      effects  tools/processing/vignette
+│   │   ├── dynamic-range                                   adjust   tools/processing/dynamic_range
+│   │   ├── tones                                           hidden   (its own path)
+│   │   ├── tone-equalizer                                  adjust   tools/processing/tone_equalizer
+│   │   ├── haze-removal                                    adjust   tools/processing/haze_removal
+│   │   ├── levels                                          adjust   (its own path)
+│   │   ├── curves                                          adjust   (its own path)
+│   │   ├── colour-balance                                  adjust   tools/processing/colour_balance
+│   │   ├── colour-equalizer                                adjust   tools/processing/colour_equalizer
+│   │   ├── primaries                                       adjust   (its own path)
+│   │   ├── rotate-and-perspective                          geometry tools/processing/rotate_and_perspective
+│   │   ├── crop                                            geometry (its own path)
+│   │   ├── orientation                                     geometry (its own path)
+│   │   ├── vignetting                                      effects  (its own path)
 │   │   ├── grain                                           effects  (its own path)
 │   │   ├── soften                                          effects  (its own path)
-│   │   ├── raw-black-white-point                           raw      tools/processing/rawprepare
-│   │   ├── highlight-reconstruction                        raw      tools/processing/highlights
+│   │   ├── raw-black-white-point                           raw      tools/processing/raw_black_white_point
+│   │   ├── highlight-reconstruction                        raw      tools/processing/highlight_reconstruction
 │   │   ├── demosaic                                        raw      (its own path)
-│   │   ├── input-colour-profile                            raw      tools/processing/colorin
-│   │   ├── output-colour-profile                           raw      tools/processing/colorout
+│   │   ├── input-colour-profile                            raw      tools/processing/input_colour_profile
+│   │   ├── output-colour-profile                           raw      tools/processing/output_colour_profile
 │   │   └── …                          each tool as the app gains it
 │   └── utility/                       a page per utility tool
 │       ├── collections                                     ★ Help
@@ -164,16 +168,16 @@ guide.apertrust.org/{version}/{language}/
 ### Paths
 
 - **A page lives at its topic,** so Help lands without a redirect: `browser`, `settings/storage`, `tools-panel`.
-- **A tool page lives at its title.** A processing tool's id in the app is darktable's module name (`temperature` for White balance, `ashift` for Rotate and perspective), which a person never sees. The page sits at its English title as a slug, `tools/processing/white-balance`, and claims its id in front matter, which the build turns into a redirect. Where the two are the same, as `exposure`, the page claims nothing.
+- **A tool page lives at its title.** A processing tool's id in the app is its English name in snake_case (`white_balance` for White balance, `rotate_and_perspective` for Rotate and perspective), and Help opens `tools/processing/<id>`. The page sits at its English title as a slug, with hyphens, `tools/processing/white-balance`, and claims the id in front matter, which the build turns into a redirect. Where the two are the same, a one-word name as `exposure` or `grain`, the page claims nothing. `apertrust --list-help-topics` lists every id the app opens.
 
   ```yaml
   title: White balance
   tab: adjust
   topics:
-    - tools/processing/temperature
+    - tools/processing/white_balance
   ```
 
-- **Paths never hold anything that changes.** How-to's are flat, `how-to/fix-a-colour-cast`, their goal in front matter (`goal: colour`), so regrouping never moves a page. A processing tool's path holds no tab, since workspaces move tools between tabs; its tab in the default workspace is front matter (`tab: adjust`).
+- **Paths never hold anything that changes.** How-to's are flat, `how-to/fix-a-colour-cast`, their goal in front matter (`goal: colour`), so regrouping never moves a page. A processing tool's path holds no tab, since workspaces move tools between tabs; its tab in the Complete workspace, the app's default, is front matter (`tab: adjust`). Tones is in no tab of Complete, so hidden there, and its page says `tab: hidden`.
 - **A page that moves** keeps its old path among its `topics`, as AGENTS.md says.
 
 ### The sidebar
@@ -209,7 +213,6 @@ Named by what a person wants, never by a tool: "Fix a colour cast", not "Using W
 3. **When to reach for it.**
 4. **How-to's that use it.**
 5. **Controls:** a heading per control, under a heading per tab and group where it has them, each saying what it does, its range and default where they help.
-6. One line naming the darktable module it is.
 
 The Exposure page is the model.
 
