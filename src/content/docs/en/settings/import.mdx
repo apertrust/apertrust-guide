@@ -1,0 +1,34 @@
+---
+title: Import
+description: "Settings › Import: where imported photos go, what happens when you connect a card, and where Import opens."
+sidebar:
+  order: 2
+---
+
+import Screenshot from "../../../../components/Screenshot.astro";
+import shot from "./import.png";
+
+<Screenshot
+  src={shot}
+  alt="Settings on its Import page, on Linux: Folders with Default folder $(FOLDER.PICTURES)/Apertrust and an empty Subfolder; Cards with When a card is connected set to Open Import; Window with Open Import set to Inside the main window, both marked as changed; then the start of the Photos page below."
+  caption="Settings › Import on Linux, two settings changed from their defaults"
+/>
+
+## Folders \{#folders}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Default folder** | Where an import goes when no folder is open. Apertrust also looks in it for photos you imported before, so they aren't copied twice. | `$(FOLDER.PICTURES)/Apertrust`, a folder Apertrust in your Pictures |
+| **Subfolder** | The folder each import makes inside the folder, named with variables such as the date: `$(YEAR)$(MONTH)$(DAY)_$(IMPORT.NAME)`. Type `$(` to choose one. Empty puts the photos straight in. | Empty |
+
+## Cards \{#cards}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **When a card is connected** | What happens when you connect a card with photos not yet imported. **Do nothing**: nothing shows it. **Mark Import**: Import… has a dot, and Import opens with the card chosen. **Open Import**: Import opens by itself with the card chosen, unless a dialog is open; then the card is only marked. | Mark Import |
+
+## Window \{#window}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Open Import** | **In a separate window**: a window you can resize and move, to another monitor too. **Inside the main window**: Import fills the main window under the Toolbar. With nothing open, Import always opens in a separate window; in Touch mode, always inside the main window. | In a separate window |

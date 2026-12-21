@@ -1,0 +1,40 @@
+---
+title: Storage
+description: "Settings › Storage: where Apertrust keeps its settings and cache, how large the cache may grow, and what is in it."
+sidebar:
+  order: 6
+---
+
+import Screenshot from "../../../../components/Screenshot.astro";
+import shot from "./storage.png";
+
+<Screenshot
+  src={shot}
+  alt="Settings on its Storage page, on Linux: Folders with the User data folder ~/.config/apertrust and the Cache folder ~/.cache/apertrust, each The system's folder, with Show in Files; Cache with Limit the cache's size on, Cache limit 4.0 GB and Library caches unused for 90 days; In the cache with 417 thumbnails, 20 MB, and 0 pipelines, each with Clear, 0 libraries, and the Total, 20 MB of 4.0 GB."
+  caption="Settings › Storage on Linux"
+/>
+
+## Folders \{#folders}
+
+Where Apertrust keeps its own files, apart from your photos and their edits. Each line shows the folder and how it was chosen: the system's folder, an option on the command line such as [`--user-data-dir`](../../programs/apertrust/#options), or an environment variable. **Show in Files**, **Show in Finder** on a Mac or **Show in Explorer** on Windows, opens it.
+
+- **User data folder:** your settings, presets, workspaces and styles.
+- **Cache folder:** what Apertrust can make again, such as thumbnails. Removing it loses nothing but time.
+
+## Cache \{#cache}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Limit the cache's size** | Off, the cache is unlimited: nothing is removed from it to keep it within a size. | On |
+| **Cache limit** | Past this size, the thumbnails used longest ago are removed, and made again when needed. From 0.5 to 1,000 GB. Dimmed while the cache isn't limited. | 4 GB |
+| **Library caches unused for** | A library's cache not opened on this computer for this long is offered for removal: Never, 30, 90, 180 or 365 days. Nothing is removed without you. | 90 days |
+
+## In the cache \{#in-the-cache}
+
+What the cache holds now, with each part's entries and size, and the total against the limit.
+
+- **Thumbnails:** the Browser's thumbnails.
+- **Pipelines:** the graphics card's compiled programs, kept so Apertrust needn't compile them again.
+- **Library caches:** the libraries' indexes. They don't count towards the limit.
+
+**Clear** beside Thumbnails or Pipelines removes them from the disk. Apertrust makes them again when it needs them, which takes a moment the first time.

@@ -1,0 +1,31 @@
+---
+title: Photos
+description: "Settings › Photos: how the Browser's thumbnails look, and your own notes for ratings and colour labels."
+sidebar:
+  order: 3
+---
+
+import Screenshot from "../../../../components/Screenshot.astro";
+import shot from "./photos.png";
+
+<Screenshot
+  src={shot}
+  alt="Settings on its Photos page, on Linux: Thumbnails with Square thumbnails off and Raw thumbnails from Never; Ratings and labels with a note field for Reject, 1 to 5 stars and each colour label, the notes Keep it for 3 stars, Portfolio for 5 stars and Street photo for Green typed in, the others showing Add a note."
+  caption="Settings › Photos on Linux, with three notes typed in"
+/>
+
+## Thumbnails \{#thumbnails}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Square thumbnails** | Fills each thumbnail's square with its photo, cutting the longer sides, instead of showing the whole photo inside it. | Off |
+| **Raw thumbnails from** | For a photo with no edit, the thumbnail size above which Apertrust renders the thumbnail from the raw, in its own look, instead of using the camera's JPEG: Always, Small, 720p, 1080p or Never. This isn't built yet: a photo shows the camera's JPEG until you open it, then its own render at every size, whatever this says. | Never |
+
+## Ratings and labels \{#ratings-and-labels}
+
+A note of your own for each rating and colour label, such as "Print candidates" for 5 stars. Apertrust shows it after the rating's or label's name in tooltips and menus, and to screen readers, so you remember what you meant by it. A note stays on this computer: it is never written to your photos or their edits.
+
+| Setting | Default |
+| ------- | ------- |
+| **Reject**, **1 star** to **5 stars** | Empty |
+| **Red**, **Yellow**, **Green**, **Blue**, **Purple** | Empty |

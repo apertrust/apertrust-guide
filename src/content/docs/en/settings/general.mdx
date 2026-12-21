@@ -1,0 +1,58 @@
+---
+title: General
+description: "Settings › General: the interface's theme, colour, language and size, the Toolbar, what opens at the start, updates, confirmations and the session log."
+sidebar:
+  order: 1
+---
+
+import Screenshot from "../../../../components/Screenshot.astro";
+import shot from "./general.png";
+
+<Screenshot
+  src={shot}
+  alt="Settings on its General page, on Linux in the dark theme: the page tabs across the top, General chosen, with Import, Photos, Editing, Processing and Storage beside it and Shortcuts, Presets and AI dimmed; Find a setting at the top right. The Interface group: Theme Dark, Accent colour #DC7028 with the orange swatch checked among six, Language English (UK), Interface size 100 %, Interface Standard or Touch, Slider marker Triangle, Circle or Square, Menu button Apertrust icon or Menu, and the switches Use the system's title bar and Toolbar labels; then Start with Reopen what was open last, and Confirmations. Help at the bottom left and Close at the bottom right."
+  caption="Settings › General on Linux"
+/>
+
+## Interface \{#interface}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Theme** | The interface's colours: Dark, Grey, Light or High contrast. High contrast is black with brighter text and outlined controls, for easier reading. | Dark |
+| **Accent colour** | The colour of primary buttons, the focus ring and what is chosen, in place of the theme's own. Pick a swatch or type a colour as `#RRGGBB`. It stays as you change themes. | Theme default |
+| **Accent colour on rockers** | Draws the paddle of a tool's on/off rocker in the accent colour while the tool is on. | Off |
+| **Language** | The language of the menus, tools and messages, whatever the system's is. | The system's language |
+| **Interface size** | Enlarges or shrinks everything, on top of the system's display scale, from 50 % to 300 %. | 100 % |
+| **Interface** | Standard, for a mouse or trackpad and a keyboard, or Touch, for a touch screen, with larger controls. | This computer's usual one |
+| **Slider marker** | The shape of every slider's handle and of the points on curves: Triangle, Circle or Square. | Square |
+| **Menu button** | Whether the Toolbar's button for the menus shows the Apertrust icon or a menu symbol. Windows and Linux. | Apertrust icon |
+| **Use the system's title bar** | Shows the system's title bar and window buttons above the Toolbar, as tiling window managers and some desktops need. Windows and Linux. | Off |
+| **Toolbar labels** | Shows each action's name under its icon in the Toolbar. Touch mode always shows them. | On |
+
+## Start \{#start}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Reopen what was open last** | Opens the folder and photo you had open when Apertrust closed. A file or folder opened from the file manager or a terminal opens instead. Off, Apertrust starts on its start window. | On |
+
+## Updates \{#updates}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Check for updates automatically** | Looks up the newest version of Apertrust when it starts, and once a day while it runs. Nothing else is sent or downloaded until you choose to update. Not in the snap, which the Snap Store updates. | Off |
+
+## Confirmations \{#confirmations}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Ask before overwriting an exported file** | Asks before an export replaces files already there, when Export's On conflict is Overwrite. | On |
+| **Ask before discarding a photo's history** | Asks before Discard History clears a photo's history. A history that can't be read always asks. | On |
+
+## Diagnostics \{#diagnostics}
+
+For a bug report: keep a log, then open it with **Help › Show Log**.
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Keep a log of this session** | Keeps this session's log in memory from the moment you turn it on. To log from the start, restart Apertrust. Nothing is written to a file unless you save it. | Off |
+| **Log** | What the log keeps besides warnings and errors, which it always keeps: GPU, Raw, Pipe, Performance, Memory, Settings, Control and Events. Verbose adds much more, for a developer. | All but Memory and Verbose |

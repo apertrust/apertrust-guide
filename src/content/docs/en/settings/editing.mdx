@@ -1,0 +1,24 @@
+---
+title: Editing
+description: "Settings › Editing: how the Tools panel shows its tabs, scrolls and opens its tools."
+sidebar:
+  order: 4
+---
+
+import Screenshot from "../../../../components/Screenshot.astro";
+import shot from "./editing.png";
+
+<Screenshot
+  src={shot}
+  alt="Settings on its Editing page, on Linux: the Tools panel group with Show tab names and Mouse wheel scrolls the Tools panel on, Open one processing tool at a time off, and Tools with two views open in set to Tool's default, beside Sliders and Graphs; then the start of the Processing page below."
+  caption="Settings › Editing on Linux"
+/>
+
+## Tools panel \{#tools-panel}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Show tab names** | Shows each tab's name under its icon in the [Tools panel](../../tools-panel/). Off leaves the icons alone and the bar shorter. Touch mode always shows the names. | On |
+| **Mouse wheel scrolls the Tools panel** | On, the wheel scrolls the panel, and changes a slider or choice under the pointer only while you hold <kbd>Fine</kbd>. Off, the wheel changes a slider or choice directly, and holding the key changes a slider by a tenth of a step. | On |
+| **Open one processing tool at a time** | Opening a processing tool closes the tab's other processing tools. | Off |
+| **Tools with two views open in** | How a tool with both sliders and a graph or colour wheels opens: Tool's default, Sliders or Graphs. Graphs includes Colour balance's wheels. Changing it clears the view you chose on each tool, and changing it back doesn't bring those back. | Tool's default |
