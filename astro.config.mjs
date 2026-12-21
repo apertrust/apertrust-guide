@@ -63,12 +63,13 @@ export default defineConfig({
       },
       favicon: "/favicon.svg",
       // A Mac reader sees a Mac's keys (src/plugins/keys.mjs), marked before the page is
-      // drawn so the keys never change under the reader's eyes.
+      // drawn so the keys never change under the reader's eyes. Chrome and Edge name the
+      // platform "macOS", Safari and Firefox "MacIntel", so case is ignored.
       head: [
         {
           tag: "script",
           content:
-            "if (/Mac|iPhone|iPad/.test(navigator.userAgentData?.platform ?? navigator.platform ?? '')) document.documentElement.dataset.keys = 'mac';",
+            "if (/mac|iphone|ipad/i.test(navigator.userAgentData?.platform ?? navigator.platform ?? '')) document.documentElement.dataset.keys = 'mac';",
         },
       ],
       // The website's look (src/styles/theme.css), its fonts served from the Guide itself.
