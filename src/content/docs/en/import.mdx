@@ -1,0 +1,67 @@
+---
+title: Import
+description: Copy photos from a memory card or a folder into a folder on your computer, then open them.
+---
+
+Import copies photos from a memory card or another folder into a folder on your computer, and opens that folder when the copy ends. It only copies: nothing on the card or the source folder is changed or deleted.
+
+To open it, press <kbd>Mod+I</kbd>, click **Import** in the [Toolbar](../toolbar/), choose **File › Import…**, or click **Import…** in [Collections](../tools/utility/collections/). It opens in a window of its own, or inside the main window if **Settings › Import › Open Import** says so.
+
+{/* screenshot: Import with a card as the source, its photos in the grid with the new ones checked and two imported before dimmed, the Import tool's Source, Destination, Naming and After import groups, and the footer's summary with Close and Import 24 photos. Numbered 1 to 5 by the page. */}
+
+## At a glance \{#at-a-glance}
+
+1. **[The bar](#bar):** the source, its counts, and Select new, Select all and Select none.
+2. **[The grid](#grid):** the source's photos, each with a check box.
+3. **[Source](#source):** where to import from.
+4. **[Destination](#destination):** where the photos go.
+5. **[The footer](#footer):** what the import will do, and the Import button.
+
+## The bar \{#bar}
+
+The bar names the source and counts its photos, and those you imported before. **Select new** checks only the new ones; **Select all** and **Select none** check or uncheck every photo.
+
+## The grid \{#grid}
+
+Each photo shows the camera's own preview, its file name and a check box, and only the checked ones are copied. When Import opens, every new photo is checked. A photo you imported before is dimmed, with a tick at its corner; hover over it to see where its copy is.
+
+Only raw files are listed for now. JPEGs and other files come in a later version.
+
+## Source \{#source}
+
+**Places** lists your cards and drives, then Pictures and Home; **＋** adds a folder of your own. **Folders** shows the chosen place's folders, and on a card its `DCIM` folder, listed whole. **Include subfolders** lists the photos in the folders inside the one chosen too.
+
+## Destination \{#destination}
+
+**Folder** is where the photos go: by default the folder open in the [Browser](../browser/), or `Pictures/Apertrust` when none is open, which **Settings › Import › Default folder** changes. Its ⌄ lists the default folder, the folder open now and recent folders, and the button at its end chooses any folder.
+
+**Subfolder** puts the photos in a folder inside Folder. Its ⌄ offers:
+
+| Choice | Folder made |
+| --- | --- |
+| **None: straight into the folder** (the default) | None |
+| **One for each import** | Today's date and the import name, `20261221_Lisbon` |
+| **One for each day taken** | The day each photo was taken and the import name |
+| **Named after the import** | The import name, `Lisbon` |
+
+You can also type your own pattern with variables, such as `$(EXIF.YEAR)`, the year the photo was taken. **Import name** fills `$(IMPORT.NAME)`, and is greyed out while nothing uses it.
+
+Hover over Folder to see where a photo will land. A problem, such as a misspelt variable, a folder that can't be written to or too little space, shows as a warning on its row.
+
+## Naming and After import \{#naming}
+
+The photos keep their camera's file names, and the destination opens when the copy ends. Choosing other names, and when the destination opens, come in a later version, as do the **Metadata** and **Filters** groups.
+
+## The footer \{#footer}
+
+The summary says how many photos are checked, the space they take and where they go. Click **Import 24 photos**, or press <kbd>Return</kbd>; when the button is greyed out, its tooltip says why. The jobs window shows the copy, and when it ends, the destination opens in the Browser.
+
+## What Import does and doesn't do \{#copies}
+
+- It never writes to the card or the source folder, and never replaces a file in the destination: a name already taken gets `_01` added.
+- A photo already in the destination is skipped, so importing a card again copies only what is new.
+- A photo's [edit file](../concepts/the-edit-file/) comes with it, renamed with the photo. If the destination already holds that photo with a different edit, the edit there is kept.
+
+## How-to's \{#how-tos}
+
+- [Import from a card](../how-to/import-from-a-card/)
