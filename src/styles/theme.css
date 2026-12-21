@@ -193,7 +193,8 @@ body {
 	flex: 1 0 auto;
 	min-height: auto;
 }
-@media (min-width: 50rem) {
+/* On screen only: printed, the page is one column under the header, as Starlight prints it. */
+@media screen and (min-width: 50rem) {
 	/* The sidebar's column, the page's, and the side at the end. */
 	[data-has-sidebar] .page {
 		display: grid;
