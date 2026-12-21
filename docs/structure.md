@@ -143,6 +143,12 @@ guide.apertrust.org/{version}/{language}/
 │       ├── info                                            ★ Help
 │       └── …
 │
+├── programs/                          REFERENCE: PROGRAMS, every program Apertrust
+│   │                                  installs, at its command's name
+│   ├── apertrust                      the app's command line and options
+│   ├── apertrust-cli                  its commands, options and exit status
+│   └── apertrust-mcp                  adding it to an assistant, its options, its MCP tools
+│
 └── concepts/                          EXPLANATION
     ├── two-kinds-of-tools
     ├── scene-referred-editing
@@ -178,6 +184,7 @@ Built in `astro.config.mjs` from the folders and the `goal` and `tab` front matt
 - **How-to's,** by goal: Light and tone, Colour, Geometry, Detail, Organise, Export, Troubleshoot
 - **The app:** Browser, Viewer, Toolbar, Tools panel, Import, Settings with its pages
 - **Tools:** the intro, then Processing by tab (Adjust, Detail, Geometry, Effects, Raw), then Utility
+- **Programs:** `apertrust`, `apertrust-cli`, `apertrust-mcp`
 - **Concepts**
 
 ## What each kind of page holds
@@ -224,6 +231,10 @@ The Browser, the Viewer, the Toolbar, the Tools panel and the Import sheet: what
 ### Settings page
 
 A heading per group, then each setting: what it does, its default, and "after a restart" where it needs one. The `settings` page lists the pages and says how to find a setting.
+
+### Program page
+
+A page per program Apertrust installs, at its command's name, `programs/apertrust-cli`, titled by what it is ("The command line, apertrust-cli") and listed in the sidebar by the command. In order: what it is for and its usage line; where it is on each system, Apertrust Nightly's name included; what it does (the app's paths, the CLI's commands, the MCP server's set-up and MCP tools); its options in a table; its exit status where a script reads it; and a few examples, tried on the sample photos. A program for contributors, such as the golden harness, has no page. Scripts, which run inside the app, are a section of their own once the app has them.
 
 ### Concept
 
