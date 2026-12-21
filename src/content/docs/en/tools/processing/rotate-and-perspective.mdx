@@ -1,0 +1,64 @@
+---
+title: Rotate and perspective
+description: Level a tilted photo and straighten lines that converge.
+topics:
+  - tools/processing/rotate_and_perspective
+tab: geometry
+---
+
+Level a tilted photo and straighten lines that converge. Reach for it when a horizon slopes or buildings lean back.
+
+{/* screenshot: Rotate and perspective open in the Geometry tab with IMGP2593.PEF, Straighten on and the Rotation row at its end showing the lit button */}
+
+## When to reach for it \{#when}
+
+- A horizon or a wall slopes because the camera was held crooked.
+- Buildings lean back, or a facade narrows towards the top.
+- The photo needs a slight turn for a better composition.
+
+## How-to's that use it \{#how-tos}
+
+- [Straighten the horizon](../../../how-to/straighten-the-horizon/)
+
+## Rotation \{#rotation}
+
+**Rotation** turns the photo from −180° to 180°, 0° by default. Drag the slider, or click its value and type an angle. **Straighten**, the button at its end, lets you do the same on the photo.
+
+With Straighten on, the Viewer shows the whole photo with the crop drawn over it. The Toolbar's Geometry cursors turn it on too.
+
+- Drag on the photo to rotate it.
+- In Original format, drag inside the crop to move it.
+- <span class="guide-keys-pc">Right-drag</span><span class="guide-keys-mac"><kbd>Ctrl</kbd>-drag</span> along a line that should be level or upright. Rotation is set to level it, or to make it upright if it is nearer to vertical. A line shorter than 25 points changes nothing.
+- Press <kbd>Esc</kbd>, or click Straighten again, to crop the photo again.
+
+## Automatic cropping \{#automatic-cropping}
+
+Turning or correcting a photo leaves empty corners. **Automatic cropping** removes them.
+
+| Option | What it does |
+| --- | --- |
+| Off | Keeps the whole photo, empty corners included. |
+| Largest area | Crops to the largest area with no empty corners. This is the default. |
+| Original format | Crops to the largest area that keeps the photo's proportions. You can then move the crop. |
+
+If no crop fits, the tool turns Automatic cropping off and says so.
+
+## Structure \{#structure}
+
+The Structure line, with Vertical, Horizontal, Rectangle and Auto, is drawn disabled: it comes in a later version.
+
+## Manual perspective \{#manual-perspective}
+
+A group, closed at first. It corrects converging lines by hand.
+
+- **Lens shift (vertical)** and **Lens shift (horizontal)** shift the lens, from −2 to 2, 0 by default. When the photo is turned a quarter turn, the two swap names.
+- **Shear** shears the photo along one diagonal, from −0.5 to 0.5, 0 by default.
+- **Lens model** is Generic by default. With **Specific**, the correction follows the lens, and three more controls appear.
+- **Focal length** is the lens's, in millimetres, set from the photo when it is known.
+- **Crop factor** is the camera sensor's, set from the photo when it is known. It often needs a manual setting.
+- **Aspect adjust** changes the photo's proportions by scaling it across or down, from 0.5 to 2, 1 by default.
+
+## See also \{#see-also}
+
+- [Crop](../crop/)
+- [Orientation](../orientation/)
