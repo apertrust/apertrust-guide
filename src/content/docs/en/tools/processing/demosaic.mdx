@@ -1,0 +1,33 @@
+---
+title: Demosaic
+description: Turn the sensor's mosaic of red, green and blue into full-colour pixels.
+topics:
+  - tools/processing/demosaic
+tab: raw
+---
+
+Turn the sensor's mosaic of red, green and blue into full-colour pixels. A sensor records one colour at each photosite, and this tool works out the other two. It runs on every raw and its default suits nearly every photo, so most people never change it.
+
+{/* screenshot: Demosaic open in the Raw tab with DSCF8379.RAF, showing Method on Markesteijn 1-pass, Colour smoothing and the Capture sharpen switch. */}
+
+## When to reach for it \{#when}
+
+- When fine detail shows mazes, zipper patterns or false colour at sharp edges.
+- To try another method on a photo where the default looks soft or noisy.
+
+## Controls \{#controls}
+
+**Method** is the way the colours are worked out. The list shows the methods for your photo's sensor. A Bayer raw starts at **RCD** and an X-Trans raw at **Markesteijn 1-pass**, and those are the two you can choose for now. The other methods, such as AMaZE, LMMSE, VNG4 and Markesteijn 3-pass, are listed drawn disabled and come in a later version.
+
+**Colour smoothing** adds median steps after demosaicing to smooth colour noise. It shows **Disabled**, and the other choices, from **Once** to **Five times**, come in a later version.
+
+**Match greens** evens out the two green channels on some older Bayer sensors. It shows **Disabled**, and **Local average**, **Full average** and **Full and local average** come in a later version.
+
+**Capture sharpen** recovers detail lost to in-camera blur, such as diffraction or the anti-aliasing filter. It is drawn disabled and comes in a later version, with its Iterations, Radius, Contrast sensitivity, Corner boost and Sharp centre controls.
+
+The controls that only other methods use, Dual threshold, Edge threshold and LMMSE refine, show once those methods can be chosen.
+
+## See also \{#see-also}
+
+- [Highlight reconstruction](../highlight-reconstruction/): the step before.
+- [Input colour profile](../input-colour-profile/): the step after, which reads the colours.

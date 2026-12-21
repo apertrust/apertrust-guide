@@ -1,0 +1,35 @@
+---
+title: Raw black/white point
+description: Set where black and white lie in the camera's raw data, as the sensor recorded them.
+topics:
+  - tools/processing/raw_black_white_point
+tab: raw
+---
+
+Set where black and white lie in the camera's raw data, as the sensor recorded them. Every raw has these levels set from its camera already, so most people never change them. If you do, change them with great care.
+
+{/* screenshot: Raw black/white point open in the Raw tab with DSC3697.NEF, showing the four Black level sliders, White point and the disabled Flat field correction. */}
+
+## When to reach for it \{#when}
+
+- When a photo's deepest shadows look tinted or lifted, and you suspect the black level is wrong.
+- When the brightest areas look clipped too early or too late, and you suspect the white point is wrong.
+- To see what levels the camera recorded.
+
+A change here runs Demosaic again, so the photo can take a moment longer to update.
+
+## Black and white levels \{#levels}
+
+The levels are whole numbers in the raw's own units, from 0 to 65535. Each starts at the value your camera records for this photo, and double-clicking a slider puts it back.
+
+- **Black level 0** to **Black level 3** are the black of the four positions of the sensor's repeating 2 by 2 pattern: even rows and even columns, even rows and odd columns, odd rows and even columns, odd rows and odd columns. Most cameras use the same value for all four. Raising a level darkens the shadows and lowers it lifts them.
+- **White point** is the raw value that counts as white. Lowering it makes the photo brighter and clips highlights sooner.
+
+## Flat field correction \{#flat-field}
+
+**Flat field correction** is meant to compensate for lens shading with a map stored in the file. It is drawn disabled, **Disabled** being the only choice, and **Embedded GainMap** comes in a later version.
+
+## See also \{#see-also}
+
+- [Highlight reconstruction](../highlight-reconstruction/): what to do about clipped highlights.
+- [Demosaic](../demosaic/): the next step for the raw's data.
