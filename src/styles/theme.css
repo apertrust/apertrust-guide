@@ -1,8 +1,8 @@
 /*
  * The Apertrust Guide's theme: the website's look, from the wireframe's Website · vision
  * boards "The Apertrust Guide · light, the website's tones" and "· dark". The interface
- * has no lines: the sidebar is the website's kraft band beside the paper, the fields are
- * filled, and only the content keeps its dashed rule over a section. Light is the website's own colours;
+ * has no lines: the sidebar sits on the same paper as the page, the fields are filled,
+ * and only the content keeps its dashed rule over a section. Light is the website's own colours;
  * dark is the website footer's. Starlight's dark theme is its :root, its light theme
  * [data-theme='light']; these rules sit outside its cascade layers, so they win.
  *
@@ -31,7 +31,7 @@
 	--sl-color-text-invert: var(--sl-color-black);
 	--sl-color-bg: var(--sl-color-black);
 	--sl-color-bg-nav: var(--sl-color-black);
-	--sl-color-bg-sidebar: #221e1a; /* the band, a step over the page */
+	--sl-color-bg-sidebar: var(--sl-color-black); /* the page: one paper, as the website */
 	--sl-color-bg-inline-code: var(--sl-color-gray-6);
 	--sl-color-bg-accent: var(--sl-color-accent);
 	--sl-color-hairline-light: var(--sl-color-gray-5);
@@ -46,7 +46,7 @@
 	--guide-square: #dc7028; /* the logo's square */
 	--guide-dash: #4a4238; /* the rule over a section */
 	--guide-field: #2e2822; /* the search field, the selects */
-	--guide-current: #2e2822; /* the current page's card on the band */
+	--guide-current: #2e2822; /* the current page's card on the paper */
 	--guide-tip-bg: #3b3221;
 	--guide-tip-border: transparent;
 	--guide-tip-label: #f2c230;
@@ -58,10 +58,14 @@
 	   in both themes. */
 	--guide-callout: #f2c230;
 	--guide-callout-text: #171411;
-	--guide-button-bg: #f4eee2;
-	--guide-button-text: #171411;
 
-	--sl-font: 'Fraunces Variable', 'Roboto Serif Variable', Georgia, serif;
+	/* The website's header and footer (from apertrust-org) draw in the website's tokens,
+	   its tokens.css, loaded before this file and switched by the same data-theme; only
+	   their monospace is the Guide's, with its Cyrillic. */
+	--mono: var(--sl-font-mono);
+
+	--guide-font-latin: 'Fraunces Variable', 'Roboto Serif Variable', Georgia, serif;
+	--sl-font: var(--guide-font-latin);
 	--sl-font-mono: 'DM Mono', 'IBM Plex Mono', ui-monospace, monospace;
 	--guide-font-hand: 'Caveat', cursive;
 
@@ -90,7 +94,7 @@
 	--sl-color-text-accent: var(--sl-color-accent-high);
 	--sl-color-text-invert: var(--sl-color-black);
 	--sl-color-bg-nav: var(--sl-color-black);
-	--sl-color-bg-sidebar: #ede4d3; /* the website's kraft band */
+	--sl-color-bg-sidebar: var(--sl-color-black); /* the page: one paper, as the website */
 	--sl-color-bg-inline-code: var(--sl-color-gray-6);
 	--sl-color-hairline-light: var(--sl-color-gray-5);
 	--sl-color-hairline: var(--sl-color-gray-5);
@@ -113,12 +117,20 @@
 	--guide-tip-shadow: 0 10px 20px rgba(60, 40, 20, 0.18);
 	--guide-shot-border: #1e1a16;
 	--guide-shot-shadow: 0 16px 34px rgba(60, 40, 20, 0.22);
-	--guide-button-bg: #1e1a16;
-	--guide-button-text: #f4eee2;
 }
 
 body {
 	font-variation-settings: 'SOFT' 50;
+}
+
+/* A Ukrainian page is set in Roboto Serif throughout, its Latin words too, so a line never
+   mixes two serifs; a part not yet translated, which Starlight marks as English, keeps
+   Fraunces. Another script gets its own font here when its translation starts. */
+:root:lang(uk) {
+	--sl-font: 'Roboto Serif Variable', Georgia, serif;
+}
+:root:lang(uk) main:not(:lang(uk)) {
+	font-family: var(--guide-font-latin);
 }
 
 :focus-visible {
@@ -126,16 +138,102 @@ body {
 	outline-offset: 2px;
 }
 
-/* The header: DM Mono, on the paper as the website's, with no line under it. */
-.header {
+/* The header: the website's, then the Guide's own row (src/components/Header.astro), on
+   the paper with no line under it. Starlight's header is as tall as both rows, and the
+   rows set their own sides. */
+:root {
+	--guide-site-header-height: 84px;
+	--guide-bar-height: 3.25rem;
+	--sl-nav-height: calc(var(--guide-site-header-height) + var(--guide-bar-height));
+}
+@media (max-width: 900px) {
+	:root {
+		--guide-site-header-height: 64px;
+	}
+}
+.header,
+[data-has-sidebar] .header {
 	font-family: var(--sl-font-mono);
 	border-bottom-color: transparent;
+	padding: 0;
 }
-.social-icons::after {
-	border-inline-end-color: transparent;
+/* The page in the website's container: the sidebar's links, the page and On this page
+   between the same sides as the header, the logo's and the source code button's, centred
+   on a wide screen as the website is.
+   On a phone the page takes the whole width, as Starlight has it. */
+:root {
+	--guide-inset: var(--pad);
+}
+@media (max-width: 900px) {
+	:root {
+		--guide-inset: 24px;
+	}
+}
+/* The sides are the website's --pad, which grows with 100%: they are measured only on boxes
+   as wide as the window, the page's grid below and the fixed On this page bar. */
+@media (min-width: 50rem) {
+	:root[data-has-sidebar] {
+		--sl-content-inline-start: calc(var(--guide-inset) - var(--sl-sidebar-pad-x) + var(--sl-sidebar-width));
+	}
+	:root:not([data-has-sidebar]) .main-frame {
+		padding-inline-end: calc(var(--guide-inset) - var(--sl-sidebar-pad-x));
+	}
 }
 
-/* No lines between the columns: the sidebar is the band, the page the paper. */
+/* The website's footer under the page (src/components/PageFrame.astro), at the window's
+   foot when the page is short. On wider screens the sidebar and On this page stay beside
+   the page as it scrolls, held in place rather than fixed to the window as Starlight has
+   them, so they end where the page does and the footer runs under them. */
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+.page {
+	flex: 1 0 auto;
+	min-height: auto;
+}
+/* On screen only: printed, the page is one column under the header, as Starlight prints it. */
+@media screen and (min-width: 50rem) {
+	/* The sidebar's column, the page's, and the side at the end. */
+	[data-has-sidebar] .page {
+		display: grid;
+		grid-template-columns:
+			var(--sl-content-inline-start)
+			minmax(0, 1fr)
+			calc(var(--guide-inset) - var(--sl-sidebar-pad-x));
+		align-content: start;
+	}
+	[data-has-sidebar] .main-frame {
+		grid-column: 2;
+		padding-inline-start: 0;
+	}
+	.sidebar-pane {
+		position: sticky;
+		inset-block: var(--sl-nav-height) auto;
+		width: 100%;
+		height: calc(100vh - var(--sl-nav-height));
+		/* The links at the column's end, half a rem inside their own box: the group labels
+		   line up with the title. */
+		padding-inline-start: calc(100% - var(--sl-sidebar-width) - 0.5rem);
+	}
+}
+@media (min-width: 72rem) {
+	.right-sidebar {
+		position: sticky;
+		top: var(--sl-nav-height);
+		height: calc(100vh - var(--sl-nav-height));
+		padding-top: 0;
+	}
+}
+
+/* The page list's menu button, on a phone: at the end of the Guide's row. */
+.sl-menu-button {
+	top: calc(var(--guide-site-header-height) + (var(--guide-bar-height) - var(--sl-menu-button-size)) / 2);
+	inset-inline-end: 16px;
+}
+
+/* No lines between the columns: the sidebar and the page share the paper. */
 .sidebar-pane {
 	border-inline-end-color: transparent;
 }
@@ -365,16 +463,14 @@ starlight-toc a[aria-current='true']:hover {
 	color: var(--sl-color-gray-3);
 }
 
-/* The theme and language selects: fields like the search, in DM Mono, wide enough for
-   their words. The page's colour scheme follows the theme, so the browser's own list
-   matches it. */
+/* The language select: a field like the search, in DM Mono, wide enough for its words.
+   The page's colour scheme follows the theme, so the browser's own list matches it. */
 :root {
 	color-scheme: dark;
 }
 :root[data-theme='light'] {
 	color-scheme: light;
 }
-starlight-theme-select label,
 starlight-lang-select label {
 	height: 2.5rem;
 	box-sizing: border-box;
@@ -384,19 +480,15 @@ starlight-lang-select label {
 	color: var(--sl-color-white);
 	font-family: var(--sl-font-mono);
 }
-starlight-theme-select label:hover,
 starlight-lang-select label:hover {
 	background-color: var(--sl-color-gray-5);
 }
-starlight-theme-select .label-icon,
 starlight-lang-select .label-icon {
 	inset-inline-start: 0.7rem;
 }
-starlight-theme-select .caret,
 starlight-lang-select .caret {
 	inset-inline-end: 0.45rem;
 }
-starlight-theme-select select,
 starlight-lang-select select {
 	display: flex;
 	align-items: center;
@@ -413,7 +505,6 @@ starlight-lang-select select {
 	font-family: inherit;
 	font-size: 0.875rem;
 }
-starlight-theme-select option,
 starlight-lang-select option {
 	background-color: var(--sl-color-gray-6);
 	color: var(--sl-color-white);
@@ -424,17 +515,13 @@ starlight-lang-select option {
    card in the theme, the chosen item marked in amber as the sidebar's current page.
    Elsewhere the browser's own list stays, in the theme's colour scheme. */
 @supports (appearance: base-select) {
-	starlight-theme-select select,
 	starlight-lang-select select,
-	starlight-theme-select select::picker(select),
 	starlight-lang-select select::picker(select) {
 		appearance: base-select;
 	}
-	starlight-theme-select select::picker-icon,
 	starlight-lang-select select::picker-icon {
 		display: none;
 	}
-	starlight-theme-select select::picker(select),
 	starlight-lang-select select::picker(select) {
 		margin-block: 0.35rem;
 		padding: 0.35rem;
@@ -443,24 +530,19 @@ starlight-lang-select option {
 		background-color: var(--sl-color-gray-6);
 		box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
 	}
-	starlight-theme-select option,
 	starlight-lang-select option {
 		padding: 0.4rem 0.75rem;
 		border-radius: 5px;
 		font-size: 0.875rem;
 	}
-	starlight-theme-select option::checkmark,
 	starlight-lang-select option::checkmark {
 		display: none;
 	}
-	starlight-theme-select option:hover,
 	starlight-lang-select option:hover,
-	starlight-theme-select option:focus-visible,
 	starlight-lang-select option:focus-visible {
 		background-color: var(--sl-color-black);
 		outline: none;
 	}
-	starlight-theme-select option:checked,
 	starlight-lang-select option:checked {
 		font-weight: 500;
 		box-shadow: inset 3px 0 0 var(--guide-mark);

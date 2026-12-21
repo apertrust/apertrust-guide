@@ -1,0 +1,92 @@
+---
+// The Guide's header, in two rows. The first is the website's own header (SiteHeader, from
+// the apertrust-org package), the same on both sites, with "guide" marked as the current
+// link. The second holds what only the Guide has: its title on the left, leading to its
+// home page, search in the middle, and the language on the right. The theme is the website
+// header's button. On a phone the language is in the page list's menu, as Starlight has it,
+// and its menu button sits at the end of the second row. The website's header is in English
+// on every page, as the footer is.
+// Replaces Starlight's Header.
+import SiteHeader from "apertrust-org/src/components/SiteHeader.astro";
+import LanguageSelect from "virtual:starlight/components/LanguageSelect";
+import Search from "virtual:starlight/components/Search";
+
+const { siteTitle, siteTitleHref, locale } = Astro.locals.starlightRoute;
+const guide = { uk: "Посібник", pl: "Przewodnik" }[locale ?? "en"] ?? "Guide";
+---
+
+<div class="guide-header">
+  <div class="site-header" lang="en-GB">
+    <SiteHeader current="guide" origin="https://apertrust.org" />
+  </div>
+  <div class="guide-bar print:hidden">
+    <a class="guide-title" href={siteTitleHref} aria-label={siteTitle}>{guide}</a>
+    <div class="guide-search"><Search /></div>
+    <div class="sl-hidden md:sl-flex guide-preferences">
+      <LanguageSelect />
+    </div>
+  </div>
+</div>
+
+<style>
+  .guide-header {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  /* Only there to set the website header's language: its box is the header's own. */
+  .site-header {
+    display: contents;
+  }
+  /* The title, search and the language. On wider screens both sides are as wide, so search
+     sits in the middle of the row whatever the language; on a phone the search button
+     follows the title, at the row's end. */
+  .guide-bar {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    height: var(--guide-bar-height);
+    padding-inline: var(--pad) var(--pad);
+  }
+  .guide-title {
+    justify-self: start;
+    font-family: var(--sl-font);
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--sl-color-white);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .guide-title:hover {
+    color: var(--guide-link-hover);
+  }
+  /* A field on wider screens; on a phone Starlight's search is a button with its icon. */
+  @media (min-width: 50rem) {
+    .guide-bar {
+      grid-template-columns: 18rem minmax(0, 26rem) 18rem;
+      justify-content: space-between;
+    }
+    .guide-search :global(site-search),
+    .guide-search :global(button[data-open-modal]) {
+      width: 100%;
+      max-width: none;
+    }
+  }
+  .guide-preferences {
+    justify-self: end;
+    gap: 1rem;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .guide-bar {
+      padding-inline: 24px 16px;
+    }
+  }
+  /* On a phone, room at the end for the page list's menu button. */
+  @media (max-width: 50rem) {
+    .guide-bar {
+      padding-inline-end: calc(16px + var(--sl-menu-button-size) + 1rem);
+    }
+  }
+</style>

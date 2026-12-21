@@ -72,11 +72,19 @@ export default defineConfig({
         "@fontsource/dm-mono/500.css",
         "@fontsource/ibm-plex-mono/400.css",
         "@fontsource/caveat/700.css",
+        // The website's colours and measures, which its header and footer draw in.
+        "apertrust-org/src/styles/tokens.css",
         "./src/styles/theme.css",
       ],
+      // The website's header above the Guide's own row (src/components/Header.astro), its
+      // footer under the page (src/components/PageFrame.astro), and the website's theme,
+      // switched by the header's button and shared with the website (ThemeProvider.astro),
+      // in place of Starlight's theme select.
       components: {
-        SiteTitle: "./src/components/SiteTitle.astro",
-        SocialIcons: "./src/components/SocialIcons.astro",
+        Header: "./src/components/Header.astro",
+        PageFrame: "./src/components/PageFrame.astro",
+        ThemeProvider: "./src/components/ThemeProvider.astro",
+        ThemeSelect: "./src/components/ThemeSelect.astro",
       },
       // Every language in a folder of its own, English the source; a page not yet
       // translated shows the English page with Starlight's note saying so.
@@ -86,13 +94,6 @@ export default defineConfig({
         uk: { label: "Українська", lang: "uk" },
         pl: { label: "Polski", lang: "pl" },
       },
-      social: [
-        {
-          icon: "github",
-          label: "GitHub",
-          href: "https://github.com/apertrust/apertrust",
-        },
-      ],
       // Diátaxis's four kinds, how-to's first after the walk through.
       sidebar: [
         {
