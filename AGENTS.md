@@ -28,5 +28,5 @@ tools/screenshots.sh APP
 - **Name things as the app does:** the Toolbar, the Tools panel, the Viewer, the Browser, Collections; a tool, never a module. Never name commercial raw editors; say "commercial raw editors". Never mention darktable: the Guide is about Apertrust alone.
 - **Versions:** `main` is the development version; a fix for a released version goes to its `release-X.Y` branch as well.
 - Pin dependencies to exact versions and commit `package-lock.json`; pin every action by its commit SHA with the version in a comment.
-- Every commit carries a human's `Signed-off-by:` (`git commit -s`).
+- Every commit carries a human's `Signed-off-by:` (`git commit -s`). A reviewer checks it on the commits the pull request lists, by their SHAs, never on a commit it makes itself, such as GitHub's test merge (`refs/pull/N/merge`) or a review tool's own, which carry none.
 - Personal notes for this checkout go in `AGENTS.local.md`, which git ignores.
