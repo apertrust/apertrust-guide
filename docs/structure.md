@@ -40,7 +40,7 @@ flowchart LR
 | Reference | `tools/`, `browser`, `viewer`, `toolbar`, `tools-panel`, `import`, `settings/` | Help, for the place it is in; Learn's first section |
 | Explanation | `concepts/` | Links from reference pages and how-to's |
 
-**Help in the app** (planned in the app):
+**Help in the app:**
 
 | In the app | Help is | Topic |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ flowchart LR
 | A dialog that needs explaining | its footer's Help button | `dialogs/<id>` |
 | Help › Apertrust Guide | — | the start page |
 
-**Learn** (planned in the app) is a Toolbar button opening a short list of links, compiled into the app as topics:
+**Learn** is a Toolbar button opening a short list of links, compiled into the app as topics:
 
 | Section | Links | Topic |
 | --- | --- | --- |
@@ -243,7 +243,7 @@ A page per program Apertrust installs, at its command's name, `programs/apertrus
 
 Why something is as it is, for a person who wants to understand rather than do. Short, no steps, linked from the reference pages and how-to's it explains.
 
-- **Two kinds of tools,** the deeper side of the tools intro: an edit is the processing tools' values and nothing else, which is why Copy edit, Apply edit and History hold only them, while a rating, a label or a metadata field sits beside the edit; why utility tools edit nothing of their own and where what they hold lives (Export's values in the settings, Metadata's in the photo's metadata, Collections' in the library); why a processing tool is on or off and some are always on; how darktable's modules became tools of two kinds, for people coming from darktable.
+- **Two kinds of tools,** the deeper side of the tools intro: an edit is the processing tools' values and nothing else, which is why Copy edit, Apply edit and History hold only them, while a rating, a label or a metadata field sits beside the edit; why utility tools edit nothing of their own and where what they hold lives (Export's values in the settings, Metadata's in the photo's metadata, Collections' in the library); why a processing tool is on or off and some are always on.
 - Scene-referred editing; the edit file (`.apxmp`) and non-destructive editing; why the processing order is fixed; the two white balances, White balance and Colour calibration; tone mappers, one per edit; folders and Libraries; history; why Apertrust needs a GPU.
 
 ## Heading ids
