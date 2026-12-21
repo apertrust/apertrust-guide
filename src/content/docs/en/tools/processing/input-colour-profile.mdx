@@ -1,0 +1,29 @@
+---
+title: Input colour profile
+description: Take the camera's colours into the colour space every later tool works in.
+topics:
+  - tools/processing/input_colour_profile
+tab: raw
+---
+
+Take the camera's colours into the colour space every later tool works in. A camera records colours in its own way, and this tool says how to read them. It is always on, and its default is the camera's own matrix, so most people never change it.
+
+{/* screenshot: Input colour profile open in the Raw tab with IMG9028.CR3, showing Input profile on Standard colour matrix, Working profile and Gamut clipping. */}
+
+## When to reach for it \{#when}
+
+- To try another reading of the camera's colours.
+- To limit colours to the range of a particular profile, with **Gamut clipping**.
+
+## Controls \{#controls}
+
+**Input profile** is how the camera's colours are read. The list starts with the photo's own matrix, **Embedded matrix** on a DNG that has one or **Standard colour matrix** on another raw, which is the default. Then come the built-in profiles. **Linear Rec709 RGB** and **Linear Rec2020 RGB** work now. The others, such as sRGB, Adobe RGB (compatible) and Display P3 RGB, are drawn disabled and come in a later version.
+
+**Working profile** is the colour space every tool after this one works in. It is drawn disabled, at **Linear Rec2020 RGB**, which is the only one for now. The rest of the list comes in a later version.
+
+**Gamut clipping** cuts colours that fall outside the range of a profile. **Off** is the default, and you can choose **sRGB**, **Adobe RGB (compatible)**, **Linear Rec709 RGB** or **Linear Rec2020 RGB**. Each clamps every colour channel to that profile's range, which can remove colour outside it.
+
+## See also \{#see-also}
+
+- [Output colour profile](../output-colour-profile/): the colours of the file you export.
+- [Scene-referred editing](../../../concepts/scene-referred-editing/): why tools work in a wide colour space.

@@ -1,0 +1,35 @@
+---
+title: Highlight reconstruction
+description: Keep clipped highlights from turning magenta and try to recover their colour.
+topics:
+  - tools/processing/highlight_reconstruction
+tab: raw
+---
+
+Keep clipped highlights from turning magenta and try to recover their colour. When a sensor is overexposed, its colours clip at different brightnesses, and the brightest areas turn flat or tinted. This tool works on the raw's data, before any colours are made, so it can fill them in from what the sensor did record.
+
+{/* screenshot: Highlight reconstruction open in the Raw tab with DSC0535.NEF, showing Method on Inpaint opposed and the Clipping threshold slider. */}
+
+## When to reach for it \{#when}
+
+- When bright areas such as skies, lamps or reflections look flat, grey or tinted.
+- When bright edges turn pink or magenta.
+
+It runs on every raw and its default suits most photos. A change here runs Demosaic again, so the photo can take a moment longer to update. You can turn the tool off with the switch in its header.
+
+## How-to's that use it \{#how-tos}
+
+- [Recover blown highlights](../../../how-to/recover-blown-highlights/)
+
+## Controls \{#controls}
+
+**Method** is how the highlights are rebuilt. **Inpaint opposed** is the default. **Reconstruct in LCh**, **Clip highlights**, **Segmentation based** and **Guided laplacians** are drawn disabled and come in a later version.
+
+**Clipping threshold** sets where clipping starts, from 0 to 2, in steps of 0.01. It starts at the photo's own value, which is never more than 1. Lower it if bright edges turn pink or magenta, since more of the brightest area then counts as clipped and gets rebuilt. It helps too when the camera's white point is wrong.
+
+Segmentation based and Guided laplacians have more controls of their own, and they show once those methods can be chosen.
+
+## See also \{#see-also}
+
+- [Raw black/white point](../raw-black-white-point/): the levels clipping is measured against.
+- [Demosaic](../demosaic/): the step that follows.
