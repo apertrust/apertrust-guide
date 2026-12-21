@@ -1,0 +1,51 @@
+---
+title: Colour calibration
+description: Set the colour of the light, mix the colour channels, or turn the photo black and white as film would.
+topics:
+  - tools/processing/colour_calibration
+tab: adjust
+---
+
+Set the colour of the light, mix the colour channels, or turn the photo black and white as film would. Reach for it to remove a colour cast.
+
+{/* screenshot: Colour calibration open in the Adjust tab with DSC09071.ARW, showing the Adaptation tab with Method, Light and its picker */}
+
+## When to reach for it \{#when}
+
+- A photo lit by two kinds of light needs a light that [White balance](../white-balance/) cannot give.
+- You want to mix the colour channels, or change how colourful or bright each one is.
+- You want a black and white photo in which you choose how much each colour contributes.
+
+For an ordinary cast, set the light in White balance first. Colour calibration follows it, as **From White balance** in its Light row, unless you choose a light here. Setting the light in both would balance the photo twice, and the tool warns you with **White balance applied twice**. **Show Tool** shows White balance, where it is fixed.
+
+## Adaptation \{#adaptation}
+
+**Method** is how the light is adapted to white. **Best (CAT16)**, the default, is the most robust. Classic (Bradford), Original (Bradford) and Simple (XYZ) are the older ways, and **None** turns the adaptation off.
+
+**Light** is the light the scene was lit by, which the adaptation turns into white. Choose **From White balance** (the default), **As shot**, a standard light such as **Daylight** or **Tungsten**, **Fluorescent**, **LED (LED light)**, **Black body** or **Custom**. Under it a swatch shows the light's colour and its temperature. What follows depends on the light:
+
+- Fluorescent and LED each have a **type** row.
+- Daylight and Black body have a **Temperature**.
+- Custom has **Hue** and **Chroma**.
+
+The picker at the end of the readout row sets a custom light from an area you drag over. The closed **Picker** group says what the pick makes of the area: **Target** is **Neutral** (grey), **Colour** (the **Hue**, **Chroma** and **Lightness** you set) or **Reference** (an area measured on another photo, set with the picker on the Reference row). **Include the Mixer** counts the mix in the pick.
+
+**Gamut compression** pulls back colours too intense to show, such as neon and stage lights. **Clip out-of-range colours** clips the negative values the adaptation can leave.
+
+The wand in the header sets the light from the photo, as it does in White balance. It is unavailable while Method is None.
+
+The group for calibrating with a colour checker is drawn disabled and comes in a later version.
+
+## Mixer \{#mixer}
+
+Six closed groups, each with a weight for the red, green and blue of the input. **Balanced** in each keeps the weights adding up to 1.
+
+- **Red**, **Green** and **Blue** set what each output channel takes from each input channel, each −2 to 2. The identity, where a channel takes only itself, is the default.
+- **Colourfulness** makes colours more or less colourful, keeping their brightness. 0 is untouched.
+- **Brightness** brightens or darkens each pixel by its channels. 0 is untouched.
+- **Black & white** turns the photo grey. Any weight off 0 does it. Set the weights to choose how bright each colour comes out, as a colour filter on film would.
+
+## See also \{#see-also}
+
+- [White balance](../white-balance/)
+- [Fix a colour cast](../../../how-to/fix-a-colour-cast/)

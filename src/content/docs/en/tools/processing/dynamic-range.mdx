@@ -1,0 +1,67 @@
+---
+title: Dynamic range
+description: Fit the scene's light into what a screen or a print can show, with natural highlights and colours.
+topics:
+  - tools/processing/dynamic_range
+tab: adjust
+---
+
+Dynamic range is the photo's base rendering. It fits the scene's light into what a screen or a print can show, with natural highlights and colours. Its two methods are tone mappers, **Sigmoid**, the simpler, and **AgX**. A photo uses one at a time.
+
+{/* screenshot: Dynamic range open in the Adjust tab with DSC3697.NEF, showing the Method row set to Sigmoid and its Tones tab */}
+
+## When to reach for it \{#when}
+
+- Highlights look grey, clipped or harsh, or the photo looks flat.
+- You want more or less contrast across the whole range of tones.
+
+For overall brightness use [Exposure](../exposure/) first. The tone mapper turns what Exposure leaves into the picture.
+
+## Method \{#method}
+
+**Method** is the row above the tabs. A new photo starts on **Sigmoid**, unless **Default tone mapper** in [Settings › Processing](../../../settings/processing/) says AgX. Switching keeps the other method's values. Each method has a **Tones** and a **Colours** tab, and the header's presets set a method with its values.
+
+## Sigmoid \{#sigmoid}
+
+One smooth curve, set by two sliders.
+
+**Tones**
+
+- **Contrast** is the curve's slope around middle grey. Higher brings highlights and shadows in sooner. 0.1 to 10, default 1.5.
+- **Contrast balance** moves the contrast towards the highlights (+) or the shadows (−). −1 to 1, default 0.
+- **Output**, a closed group, has **Output white** and **Output black**: the brightest and darkest the curve goes, as a share of the display's white. Raise the black for a faded look.
+
+**Colours**
+
+- **Bright colours** is **Fade to white**, where colours pale as they brighten, or **Keep colour**, which keeps them.
+- **Keep hues** brings hues closer to the original where Fade to white twists them.
+- A **fade** and a **hue shift** for each of red, green and blue, and **Restore**, which brings back some of the purity the fades took. These show with Fade to white.
+
+## AgX \{#agx}
+
+Natural highlights and colours, with a curve you shape.
+
+**Tones**
+
+- **Fit to photo** sets White point and Black point from an area. Click its picker and drag over an area, or use the wand below.
+- **White point** and **Black point** are where the curve reaches white and black, in EV from middle grey. Each has a picker. Defaults 6.5 EV and −10 EV.
+- **Contrast** is the curve's steepness around the subject. 0.1 to 10, default 3.
+- **Highlight roll-off** and **Shadow roll-off** set how the ends ease into white and black.
+- The closed **Look** and **Curve** groups hold the finer controls: gain, saturation, the subject's exposure and the curve's shape.
+
+**Colours**
+
+- **Colour style** sets where the colour adjustments start: **Blender-like**, **Smooth** or **Unmodified**. It says **Custom** once you change one.
+- **Colour adjustments**, when on, applies each primary's **fade** and **hue shift** before the curve, and **Restore** and **Hue back** after it. **Reverse all** undoes the fades and shifts completely.
+
+AgX's **⋯** also holds **Match Exposure**, which sets White point and Black point from the Exposure tool, for a photo whose Exposure changed after the range was set.
+
+## Auto adjust \{#auto}
+
+With AgX, the wand in the header, and **Auto adjust** on the Toolbar, fit White point and Black point to the photo. Sigmoid has no fit: its wand is unavailable and says only AgX can fit itself.
+
+## See also \{#see-also}
+
+- [Exposure](../exposure/)
+- [Tone equalizer](../tone-equalizer/)
+- [Scene-referred editing](../../../concepts/scene-referred-editing/)

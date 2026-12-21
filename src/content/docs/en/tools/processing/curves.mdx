@@ -1,0 +1,56 @@
+---
+title: Curves
+description: Reshape the photo's tones and colours with curves, brightening or darkening any range of them.
+tab: adjust
+---
+
+Curves reshapes the photo's tones and colours by drawing a curve: where it rises above the straight line, those tones get brighter, and where it falls below, darker. Reach for it to fine-tune contrast or tint a range of tones.
+
+{/* screenshot: Curves open in the Adjust tab with DSC3697.NEF, showing the Luma tab with a gentle S-shaped curve, its Input and Output readout and the Point and Area pickers */}
+
+## When to reach for it \{#when}
+
+- To add or take away contrast in a particular range of tones, such as deeper shadows or softer highlights.
+- To tint shadows or highlights by bending one colour channel.
+- To start from a preset such as a contrast curve and adjust it.
+
+## Controls \{#controls}
+
+Curves has five tabs, **Luma**, **RGB**, **Red**, **Green** and **Blue**, and all of them apply at once. A dot after a tab's name shows that its curve is off the straight line. Curves is off until you change a control.
+
+### The curves \{#curves}
+
+A straight line leaves the photo untouched. Across is the tone going in, up is the tone coming out. Each curve starts with two points, at the bottom left and the top right.
+
+- Press on the curve to add a point, and drag a point to move it. A curve holds two to 20 points.
+- Double-click a point, or select it and press <kbd>Delete</kbd>, to remove it. An end point goes back to its corner instead.
+- <kbd>Shift+Delete</kbd> resets the curve to its two end points. Press <kbd>Up</kbd> or <kbd>Down</kbd> to nudge the selected point.
+
+Each tab acts differently:
+
+| Tab | What the curve moves |
+| --- | --- |
+| Luma | Each tone to the height you draw it at, keeping colours. |
+| RGB | The red, green and blue of each pixel alike. |
+| Red, Green, Blue | That channel alone. |
+
+### Pickers \{#pickers}
+
+Under the curve, **Input** and **Output** show the point under the pointer. Two pickers, **Point** and **Area**, find a tone on the curve from the photo. Click a spot, or draw an area, and Curves selects the point at that tone, adding one where there is none. They stay on, so you can drag the point afterwards.
+
+### Options \{#options}
+
+The Options group at the foot of each tab holds:
+
+- **Works on**: **Captured light** (the default), before Dynamic range, or **Final tones**, after it, on the tones you see.
+- **Curve shape**: **Smooth**, **Balanced** or **No overshoot** (the default). It sets how the curve bends between its points. No overshoot never swings past a point.
+- **Middle grey in the centre**: scales the curve so middle grey sits at its centre. The photo stays as it is.
+
+## Presets \{#presets}
+
+The presets button in the header lists ten curves for the Luma tab, among them **Contrast | Medium (linear)**, **Contrast | High (linear)**, **Contrast | Compression**, **Linear (gamma 1.0)**, and the non-contrast curves Gamma 2.0, Gamma 0.5, Logarithm and Exponential.
+
+## See also \{#see-also}
+
+- [Levels](../levels/): set black, grey and white with three handles.
+- [Processing order](../../../concepts/processing-order/)
