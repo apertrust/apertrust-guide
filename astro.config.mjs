@@ -27,15 +27,24 @@ const group = (label, translations, directory) => {
 
 // The pages of the app's places, in this order, those written yet: the window as a whole
 // first, then its parts. Each lives at the Help topic the app opens, `the-window` or
-// `tools-panel` at the top of the pages, so the group lists them by name. Settings is `settings/index`, with a page for each of the
-// Settings window's pages beside it, `settings/storage`. Read once as the config loads:
-// `npm run dev` shows a new one after a restart.
+// `tools-panel` at the top of the pages, so the group lists them by name. Settings is a
+// group of its own under them: `settings/index`, its overview, then a page for each of the
+// Settings window's pages, `settings/storage`. Read once as the config loads: `npm run dev`
+// shows a new one after a restart.
 const place = (path) =>
   [".md", ".mdx", "/index.md", "/index.mdx"].some((ending) =>
     existsSync(new URL(`./src/content/docs/en/${path}${ending}`, import.meta.url)),
   );
 const places = ["the-window", "browser", "viewer", "toolbar", "tools-panel", "import"].filter(place);
-const settings = place("settings") ? [{ autogenerate: { directory: "settings" } }] : [];
+const settings = place("settings")
+  ? [
+      {
+        label: "Settings",
+        translations: { uk: "Налаштування", pl: "Ustawienia" },
+        items: [{ autogenerate: { directory: "settings" } }],
+      },
+    ]
+  : [];
 
 export default defineConfig({
   site: "https://guide.apertrust.org",

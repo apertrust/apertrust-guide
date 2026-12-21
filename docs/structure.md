@@ -182,7 +182,7 @@ Built in `astro.config.mjs` from the folders and the `goal` and `tab` front matt
 
 - **Getting started**
 - **How-to's,** by goal: Light and tone, Colour, Geometry, Detail, Organise, Export, Troubleshoot
-- **The app:** Browser, Viewer, Toolbar, Tools panel, Import, Settings with its pages
+- **The app:** Browser, Viewer, Toolbar, Tools panel, Import, then a Settings group: its overview, then its pages in the window's order
 - **Tools:** the intro, then Processing by tab (Adjust, Detail, Geometry, Effects, Raw), then Utility
 - **Programs:** `apertrust`, `apertrust-cli`, `apertrust-mcp`
 - **Concepts**
