@@ -2,6 +2,7 @@
 title: Settings
 description: The Settings window, how to find a setting in it, and what each of its pages holds.
 sidebar:
+  label: Overview
   order: 0
 ---
 
