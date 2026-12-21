@@ -3,8 +3,9 @@ name: Check
 # A pull request builds the Guide as its branch's version, and its pages' topics are
 # read, so a page that breaks the build, two pages claiming one topic, a page claiming
 # another page's path, a translation losing a heading's fixed id or a page using one id
-# twice never merge. The app has no Help yet, so its topics, and those no page claims,
-# are not checked until `apertrust --list-help-topics` exists.
+# twice never merge. Every Help topic the app opens must have a page: the app's nightly
+# for Linux lists them (`--list-help-topics`, no display needed), and a topic no page
+# claims fails the check, so a tool added to the app can't ship without its page.
 on:
   pull_request:
 
@@ -30,5 +31,15 @@ jobs:
           cache: npm
       - run: npm ci --no-fund --no-audit
       - run: npm run topics
+      - name: Every Help topic the app opens has a page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download nightly --repo apertrust/apertrust \
+            --pattern 'apertrust-nightly-*-linux-x86_64.tar.gz' --dir "$RUNNER_TEMP/app"
+          tar -xzf "$RUNNER_TEMP"/app/*.tar.gz -C "$RUNNER_TEMP/app"
+          "$RUNNER_TEMP"/app/apertrust-nightly-*/bin/apertrust-nightly --list-help-topics \
+            > "$RUNNER_TEMP/app-topics.txt"
+          npm run topics -- --check "$RUNNER_TEMP/app-topics.txt"
       - run: npm run build
       - run: npm run heading-ids
