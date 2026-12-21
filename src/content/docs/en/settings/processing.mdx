@@ -1,0 +1,44 @@
+---
+title: Processing
+description: "Settings › Processing: the graphics card and graphics API, rendering while you drag, the tone mapper new edits start with, and the pixel interpolator."
+sidebar:
+  order: 5
+---
+
+import Screenshot from "../../../../components/Screenshot.astro";
+import shot from "./processing.png";
+
+<Screenshot
+  src={shot}
+  alt="Settings on its Processing page, on Linux: Hardware acceleration with Graphics card set to AMD Radeon 780M Graphics (RADV PHOENIX), marked as changed and after a restart, and In use showing that card with Vulkan; Warps with Pixel interpolator (warp) Bicubic; While dragging with Adaptive resolution while dragging on; New edits with Default tone mapper Sigmoid; then the start of the Storage page."
+  caption="Settings › Processing on Linux, with a graphics card chosen"
+/>
+
+## Hardware acceleration \{#hardware-acceleration}
+
+Apertrust processes photos on the graphics card. Under these settings it shows the card and graphics API in use.
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Graphics card** · after a restart | The card that renders and processes your photos. Choose one yourself if Automatic picks badly or a driver misbehaves. **CPU (no graphics card)** renders on the processor, which works without a card but is much slower. Not on Android. | Automatic |
+| **Graphics API** · after a restart | The graphics system that talks to the card: Automatic, Direct3D 12 or Vulkan. Try another if Automatic gives problems with your driver. Windows only. | Automatic |
+
+If Apertrust doesn't start after you change them, start it once with [`--safe-mode`](../../programs/apertrust/#options), which uses Automatic for both for that run.
+
+## Warps \{#warps}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Pixel interpolator (warp)** | How Rotate and perspective samples the photo as it moves its pixels: Bilinear is the softest, Lanczos2 and Lanczos3 the sharpest, and Lanczos3 can leave light and dark halos at hard edges. A photo renders the same on every computer with the same choice. | Bicubic |
+
+## While dragging \{#while-dragging}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Adaptive resolution while dragging** | When a tool is too slow to redraw at full resolution, the photo renders at a lower resolution while you drag its slider, so the drag stays smooth, and is sharp again as soon as you let go. Most tools never need it. Off, it always renders at full resolution, however slow. | On |
+
+## New edits \{#new-edits}
+
+| Setting | What it does | Default |
+| ------- | ------------ | ------- |
+| **Default tone mapper** | The method Dynamic range starts on in a photo with no edit: Sigmoid or AgX. The photo's edit then keeps it, and photos with an edit keep their own. | Sigmoid |
