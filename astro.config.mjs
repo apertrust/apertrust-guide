@@ -123,6 +123,8 @@ export default defineConfig({
             ...group("Utility tools", { uk: "Допоміжні інструменти", pl: "Narzędzia pomocnicze" }, "tools/utility"),
           ],
         },
+        // Every program Apertrust installs, the app first: how each is started and its options.
+        ...group("Programs", { uk: "Програми", pl: "Programy" }, "programs"),
         ...group("Concepts", { uk: "Поняття", pl: "Pojęcia" }, "concepts"),
       ],
     }),
