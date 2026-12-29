@@ -9,12 +9,12 @@ Lamps, shade or fluorescent tubes can tint a whole photo orange, blue or green. 
 ## Pick something white {#steps}
 
 1. Open the photo and choose the Adjust tab in the [Tools panel](../../tools-panel/).
-2. Click **[White balance](../../tools/processing/white-balance/)**'s header to open it. It is the first tool in the tab.
+2. Click **[White Balance](../../tools/processing/white-balance/)**'s header to open it. It is the first tool in the tab.
 3. Click the picker at the end of the **Light** row. You can also choose **Pick an area…** from Light's list.
 4. Drag over something that should be white or grey: the mug on the table. The colours change so that it comes out neutral.
 5. Press <kbd>Esc</kbd> to turn the picker off.
 
-<!-- screenshot: White balance open in the Adjust tab, Light set to Pick an area…, and a box dragged over the mug -->
+<!-- screenshot: White Balance open in the Adjust tab, Light set to Pick an area…, and a box dragged over the mug -->
 
 Light now says **Pick an area…**, and **Temperature** and **Tint** show the light you picked.
 
