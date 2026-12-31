@@ -1,0 +1,57 @@
+---
+title: Lens Correction
+description: Correct the lens's distortion, colour fringes and dark corners, from the corrections the raw carries.
+topics:
+  - tools/processing/lens_correction
+tab: geometry
+---
+
+Correct the lens's distortion, colour fringes and dark corners, from the corrections the camera stored in the raw. Straight lines bow less, edges lose their coloured outlines, and the corners come up to the brightness of the centre.
+
+{/* screenshot: Lens Correction open in the Geometry tab with DSCF8379.RAF, Correction method on Embedded metadata, Corrections on All, and the Fine-tuning and Manual vignette correction groups closed */}
+
+## When to reach for it \{#when}
+
+- Straight lines near the edges bend outwards or inwards, such as a horizon or a doorframe.
+- Edges of high contrast show red, green, blue or purple fringes towards the corners.
+- The corners are darker than the centre, and you want them even.
+
+Lens Correction is off on a new photo. Changing any of its controls turns it on. It is the first tool in the Geometry tab, so it corrects the lens before [Rotate and Perspective](../rotate-and-perspective/) and [Crop](../crop/) work on the photo.
+
+## Correction method \{#method}
+
+**Correction method** says where the corrections come from:
+
+| Method | What it does |
+| --- | --- |
+| **Embedded metadata** | Uses the corrections the camera stored in the raw. Sony, Fujifilm, Olympus and OM System raws and DNGs carry them, and Panasonic raws their distortion. It is listed only for a raw that carries them, and is then the default. |
+| **Lensfun database** | Uses a database of lens profiles. It is greyed out: it comes in a later version. |
+| **Only manual vignette** | Applies only the manual vignette correction below. |
+
+## Corrections \{#corrections}
+
+**Corrections** chooses which corrections apply: **All**, the default, **None**, or any of distortion, TCA (the colour fringes) and vignetting, alone or in pairs. A monochrome photo has no colour fringes, so it starts on **Distortion & vignetting**.
+
+## Fine-tuning \{#fine-tuning}
+
+A group, closed at first, shown with Embedded metadata. Each slider scales one correction, from 0 to 2. At 1, the default, the correction is as the camera stored it; at 0 it is off, and at 2 it is twice as strong.
+
+- **Distortion** tunes the warp and the correction of colour fringes.
+- **Vignetting** tunes the correction of dark corners.
+- **TCA red** and **TCA blue** tune the fringe correction of each colour.
+- **Image scale** enlarges or shrinks the corrected photo, from 0.1 to 2, 1 by default.
+
+A slider the raw's corrections can't move is greyed out. On a Panasonic raw, which carries only distortion, Vignetting and both TCA sliders are greyed out.
+
+## Manual vignette correction \{#manual-vignette}
+
+A group, closed at first, under every method, to brighten dark corners by hand:
+
+- **Strength:** how much the corners are brightened, 0% by default, so off.
+- **Radius:** how much of the centre stays uncorrected, 50% by default.
+- **Steepness:** how quickly the correction rises outside that radius, 50% by default.
+
+## See also \{#see-also}
+
+- [Rotate and Perspective](../rotate-and-perspective/): level the photo and straighten converging lines.
+- [Vignetting](../vignetting/): darken or lighten the corners as an effect.
