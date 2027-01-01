@@ -1,6 +1,6 @@
 # The Guide's structure
 
-How the Guide is organised, how the app reaches its pages, and what each kind of page holds. Read it before adding or moving a page. The site's rules (topics, versions, screenshots, the theme, the names the app uses) are in [AGENTS.md](../AGENTS.md) and [README.md](../README.md); the app's side is its decision 97, [Help topics and the Apertrust Guide](https://github.com/apertrust/apertrust/blob/main/docs/decisions/0097-help-topics-and-the-apertrust-guide.md).
+How the Guide is organised, how the app reaches its pages, and what each kind of page holds. Read it before adding or moving a page. The site's rules (topics, versions, screenshots, the theme, the names the app uses) are in [AGENTS.md](../AGENTS.md) and [standards/](../standards/README.md); the app's side is its decision 97, [Help topics and the Apertrust Guide](https://github.com/apertrust/apertrust/blob/main/docs/decisions/0097-help-topics-and-the-apertrust-guide.md).
 
 Most of the pages below are still to be written. A topic with no page yet lands on the 404 page, which says the page may not exist or not be written yet, with the sidebar and a link to the start page.
 
@@ -178,7 +178,7 @@ guide.apertrust.org/{version}/{language}/
   ```
 
 - **Paths never hold anything that changes.** How-to's are flat, `how-to/fix-a-colour-cast`, their goal in front matter (`goal: colour`), so regrouping never moves a page. A processing tool's path holds no tab, since workspaces move tools between tabs; its tab in the Complete workspace, the app's default, is front matter (`tab: adjust`). Tones is in no tab of Complete, so hidden there, and its page says `tab: hidden`.
-- **A page that moves** keeps its old path among its `topics`, as AGENTS.md says.
+- **A page that moves** keeps its old path among its `topics`, as [standards/pages.md](../standards/pages.md#topics) says.
 
 ### The sidebar
 
