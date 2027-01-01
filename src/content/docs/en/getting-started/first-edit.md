@@ -27,18 +27,18 @@ Apertrust never changes the raw file. It saves your edit beside it, in `DSC3697.
 
 <!-- screenshot: Exposure open in the Adjust tab, Exposure at +1.300 EV -->
 
-Exposure brightens every part of the photo by the same amount, like letting more light into the camera. Dynamic range then fits that light to the screen, so the bright tiles behind the bread fade smoothly into white. [Scene-referred editing](../../concepts/scene-referred-editing/) explains how, and [Exposure](../../tools/processing/exposure/) describes the tool.
+Exposure brightens every part of the photo by the same amount, like letting more light into the camera. Dynamic Range then fits that light to the screen, so the bright tiles behind the bread fade smoothly into white. [Scene-referred editing](../../concepts/scene-referred-editing/) explains how, and [Exposure](../../tools/processing/exposure/) describes the tool.
 
 ## Fix its colour {#colour}
 
-The lamp's warm light turns the white counter and tiles orange. White balance sets the colour of the light, so that white comes out white.
+The lamp's warm light turns the white counter and tiles orange. White Balance sets the colour of the light, so that white comes out white.
 
-1. In the Adjust tab, click **White balance**'s header. It is the first tool in the tab.
+1. In the Adjust tab, click **White Balance**'s header. It is the first tool in the tab.
 2. Click the picker at the end of the **Light** row. A box appears over the photo.
-3. Drag over the white counter in front of the bread. White balance makes that area neutral, and the rest of the photo follows.
+3. Drag over the white counter in front of the bread. White Balance makes that area neutral, and the rest of the photo follows.
 4. Press <kbd>Esc</kbd> to turn the picker off.
 
-<!-- screenshot: White balance open in the Adjust tab with its picker on, and a box dragged over the counter in front of the bread -->
+<!-- screenshot: White Balance open in the Adjust tab with its picker on, and a box dragged over the counter in front of the bread -->
 
 If the colour looks wrong, press <kbd>Mod+Z</kbd> to undo the pick. Then turn the picker on again and drag over another area that should be white or grey. [Fix a colour cast](../../how-to/fix-a-colour-cast/) has more ways to set the light.
 
@@ -55,6 +55,6 @@ The JPEG goes into a new folder beside the raw: `Apertrust Sample Photos/apertru
 ## What next {#next}
 
 - [Make a photo brighter](../../how-to/brighten-a-photo/): more on Exposure.
-- [Fix a colour cast](../../how-to/fix-a-colour-cast/): more on White balance.
+- [Fix a colour cast](../../how-to/fix-a-colour-cast/): more on White Balance.
 - [Tools panel](../../tools-panel/): its tabs, and how to find a tool.
 - [Export](../../tools/utility/export/): a smaller copy for sharing, or a PNG.

@@ -9,12 +9,12 @@ The camera was held a little crooked, and the sea or the skyline slopes. The exa
 ## Draw along the horizon {#steps}
 
 1. Open the photo and choose the Geometry tab in the [Tools panel](../../tools-panel/).
-2. Click **[Rotate and perspective](../../tools/processing/rotate-and-perspective/)**'s header to open it.
+2. Click **[Rotate and Perspective](../../tools/processing/rotate-and-perspective/)**'s header to open it.
 3. Click **Straighten**, the button at the end of the **Rotation** row. The Viewer shows the whole photo, with the crop drawn over it.
 4. <span class="guide-keys-pc">Right-drag</span><span class="guide-keys-mac"><kbd>Ctrl</kbd>-drag</span> along the far edge of the sea, from one end to the other. When you let go, the photo turns so that the line is level.
 5. Press <kbd>Esc</kbd>. The Viewer shows the photo cropped again.
 
-<!-- screenshot: Rotate and perspective open in the Geometry tab, Straighten on, the whole photo with the crop drawn over it and a line along the sea's far edge -->
+<!-- screenshot: Rotate and Perspective open in the Geometry tab, Straighten on, the whole photo with the crop drawn over it and a line along the sea's far edge -->
 
 A line that is closer to upright, such as a wall or a mast, is turned upright instead.
 

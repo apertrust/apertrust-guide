@@ -9,7 +9,7 @@ Everything in the [Tools panel](../tools-panel/) is a tool. There are two kinds.
 
 ## Processing tools \{#processing}
 
-A processing tool edits the photo, such as [Exposure](processing/exposure/), White balance or Crop. Its header starts with an on/off switch: turned off, the tool leaves the photo as it was and keeps its values for when you turn it on again. A few tools, such as Demosaic, are always on, so their switch doesn't move.
+A processing tool edits the photo, such as [Exposure](processing/exposure/), White Balance or Crop. Its header starts with an on/off switch: turned off, the tool leaves the photo as it was and keeps its values for when you turn it on again. A few tools, such as Demosaic, are always on, so their switch doesn't move.
 
 [Processing tools](processing/) lists their pages.
 
